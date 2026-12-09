@@ -1,0 +1,780 @@
+{
+  "generated": "2026-12-08",
+  "data_backend": "bigquery",
+  "spec": {
+    "specification": "main",
+    "own_lag": true,
+    "graph_window": "fit",
+    "topk_window": "fit",
+    "retail_mode": "aggregate"
+  },
+  "own_lag": true,
+  "graph_window": "fit",
+  "topk_window": "fit",
+  "main_k": 12,
+  "k_values": [
+    10,
+    12,
+    15
+  ],
+  "by_k": {
+    "10": {
+      "k": 10,
+      "spec": {
+        "specification": "main",
+        "own_lag": true,
+        "graph_window": "fit",
+        "topk_window": "fit",
+        "retail_mode": "aggregate"
+      },
+      "own_lag": true,
+      "graph_window": "fit",
+      "topk_window": "fit",
+      "entities": [
+        "Aave",
+        "Binance",
+        "Bitfinex",
+        "Bybit",
+        "Coinbase",
+        "Crypto.com",
+        "Ethena",
+        "HTX",
+        "Kraken",
+        "Lido",
+        "MakerSky",
+        "OKX",
+        "retail"
+      ],
+      "n_entities": 13,
+      "n_edges": 69,
+      "n_fit_hours": 600,
+      "n_event_hours": 48,
+      "stress_components": {
+        "Aave": {
+          "used": [
+            "flow",
+            "drawdown:AAVE"
+          ],
+          "dropped": {},
+          "fit_std": 0.7681065284345561
+        },
+        "Binance": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.6623965687443808
+        },
+        "Bitfinex": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.9842294310275456
+        },
+        "Bybit": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.798092284673742
+        },
+        "Coinbase": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7072215106619728
+        },
+        "Crypto.com": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7883432057549741
+        },
+        "Ethena": {
+          "used": [
+            "flow",
+            "peg:USDe"
+          ],
+          "dropped": {},
+          "fit_std": 0.7062099917733811
+        },
+        "HTX": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.8305775098630469
+        },
+        "Kraken": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7693252699619268
+        },
+        "Lido": {
+          "used": [
+            "discount:stETH/ETH",
+            "lido_redeem"
+          ],
+          "dropped": {},
+          "fit_std": 0.7618449555877678
+        },
+        "MakerSky": {
+          "used": [
+            "flow",
+            "peg:DAI"
+          ],
+          "dropped": {},
+          "fit_std": 0.6487822985492784
+        },
+        "OKX": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7345437620497005
+        },
+        "retail": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.777578833493429
+        }
+      },
+      "oc_ranking": [
+        {
+          "entity": "retail",
+          "exported_risk": 44.04001579314347
+        },
+        {
+          "entity": "MakerSky",
+          "exported_risk": 29.005880415625715
+        },
+        {
+          "entity": "Coinbase",
+          "exported_risk": 26.859521977795023
+        },
+        {
+          "entity": "Bitfinex",
+          "exported_risk": 24.850801936819217
+        },
+        {
+          "entity": "Crypto.com",
+          "exported_risk": 24.62679822682838
+        },
+        {
+          "entity": "Kraken",
+          "exported_risk": 21.532540894226912
+        },
+        {
+          "entity": "Binance",
+          "exported_risk": 20.289626616446014
+        },
+        {
+          "entity": "OKX",
+          "exported_risk": 15.730020913633311
+        },
+        {
+          "entity": "Bybit",
+          "exported_risk": 14.384255264381565
+        },
+        {
+          "entity": "HTX",
+          "exported_risk": 7.604497506133228
+        },
+        {
+          "entity": "Lido",
+          "exported_risk": 3.452531873655648
+        },
+        {
+          "entity": "Aave",
+          "exported_risk": 1.8525766175954494
+        },
+        {
+          "entity": "Ethena",
+          "exported_risk": 0.8322409260083923
+        }
+      ],
+      "H1_rmse": {
+        "observed_onchain": 1.133950891817242,
+        "estimated_granger": 1.1262668150365944,
+        "estimated_partial_corr": 1.1408007840187784
+      },
+      "top_channels": [
+        {
+          "i": "Kraken",
+          "j": "retail",
+          "share": 0.1341048248806435,
+          "attribution": 1.802243865351409
+        },
+        {
+          "i": "MakerSky",
+          "j": "retail",
+          "share": 0.13309384757829856,
+          "attribution": 1.7886572726036665
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Binance",
+          "share": 0.09071953692366629,
+          "attribution": 1.7109511824438997
+        },
+        {
+          "i": "Bitfinex",
+          "j": "retail",
+          "share": 0.08836549430448735,
+          "attribution": 1.1875498898771841
+        },
+        {
+          "i": "MakerSky",
+          "j": "Coinbase",
+          "share": 0.0797124005850057,
+          "attribution": 0.9810035423725267
+        }
+      ]
+    },
+    "12": {
+      "k": 12,
+      "spec": {
+        "specification": "main",
+        "own_lag": true,
+        "graph_window": "fit",
+        "topk_window": "fit",
+        "retail_mode": "aggregate"
+      },
+      "own_lag": true,
+      "graph_window": "fit",
+      "topk_window": "fit",
+      "entities": [
+        "Aave",
+        "Binance",
+        "Bitfinex",
+        "Bullish",
+        "Bybit",
+        "Coinbase",
+        "Copper",
+        "Crypto.com",
+        "Ethena",
+        "HTX",
+        "Kraken",
+        "Lido",
+        "MakerSky",
+        "OKX",
+        "retail"
+      ],
+      "n_entities": 15,
+      "n_edges": 88,
+      "n_fit_hours": 600,
+      "n_event_hours": 48,
+      "stress_components": {
+        "Aave": {
+          "used": [
+            "flow",
+            "drawdown:AAVE"
+          ],
+          "dropped": {},
+          "fit_std": 0.7681065284345561
+        },
+        "Binance": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.6623965687443808
+        },
+        "Bitfinex": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.9842294310275456
+        },
+        "Bullish": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.6710935282142455
+        },
+        "Bybit": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.798092284673742
+        },
+        "Coinbase": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7072215106619729
+        },
+        "Copper": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7822206695619337
+        },
+        "Crypto.com": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7883432057549741
+        },
+        "Ethena": {
+          "used": [
+            "flow",
+            "peg:USDe"
+          ],
+          "dropped": {},
+          "fit_std": 0.7062099917733811
+        },
+        "HTX": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.8305775098630469
+        },
+        "Kraken": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.769325269961927
+        },
+        "Lido": {
+          "used": [
+            "discount:stETH/ETH",
+            "lido_redeem"
+          ],
+          "dropped": {},
+          "fit_std": 0.7618449555877678
+        },
+        "MakerSky": {
+          "used": [
+            "flow",
+            "peg:DAI"
+          ],
+          "dropped": {},
+          "fit_std": 0.6487822985492784
+        },
+        "OKX": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7345437620497005
+        },
+        "retail": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7784557067270628
+        }
+      },
+      "oc_ranking": [
+        {
+          "entity": "retail",
+          "exported_risk": 55.93780534167418
+        },
+        {
+          "entity": "MakerSky",
+          "exported_risk": 34.488528660613
+        },
+        {
+          "entity": "Coinbase",
+          "exported_risk": 34.129392035303994
+        },
+        {
+          "entity": "Bitfinex",
+          "exported_risk": 32.35246085324198
+        },
+        {
+          "entity": "Kraken",
+          "exported_risk": 31.08197135155377
+        },
+        {
+          "entity": "Crypto.com",
+          "exported_risk": 29.280878787795675
+        },
+        {
+          "entity": "Binance",
+          "exported_risk": 25.621632571605073
+        },
+        {
+          "entity": "Bullish",
+          "exported_risk": 18.46145798982148
+        },
+        {
+          "entity": "OKX",
+          "exported_risk": 16.52533887837495
+        },
+        {
+          "entity": "Bybit",
+          "exported_risk": 16.401334039813587
+        },
+        {
+          "entity": "HTX",
+          "exported_risk": 8.903493885388787
+        },
+        {
+          "entity": "Copper",
+          "exported_risk": 5.49282089502222
+        },
+        {
+          "entity": "Lido",
+          "exported_risk": 3.7992774989095075
+        },
+        {
+          "entity": "Aave",
+          "exported_risk": 2.8355631182817227
+        },
+        {
+          "entity": "Ethena",
+          "exported_risk": 0.7434985344745542
+        }
+      ],
+      "H1_rmse": {
+        "observed_onchain": 1.13363231479626,
+        "estimated_granger": 1.1258818771867953,
+        "estimated_partial_corr": 1.140840593436856
+      },
+      "top_channels": [
+        {
+          "i": "MakerSky",
+          "j": "retail",
+          "share": 0.1555286931307194,
+          "attribution": 2.2603169734389983
+        },
+        {
+          "i": "Kraken",
+          "j": "retail",
+          "share": 0.14223913650250192,
+          "attribution": 2.0671782682163435
+        },
+        {
+          "i": "retail",
+          "j": "Bullish",
+          "share": 0.1409315306159419,
+          "attribution": 1.2924643767240909
+        },
+        {
+          "i": "Coinbase",
+          "j": "retail",
+          "share": 0.10497605571741231,
+          "attribution": 1.525629488465615
+        },
+        {
+          "i": "retail",
+          "j": "Coinbase",
+          "share": 0.09139919078193606,
+          "attribution": 1.1248303810828624
+        }
+      ]
+    },
+    "15": {
+      "k": 15,
+      "spec": {
+        "specification": "main",
+        "own_lag": true,
+        "graph_window": "fit",
+        "topk_window": "fit",
+        "retail_mode": "aggregate"
+      },
+      "own_lag": true,
+      "graph_window": "fit",
+      "topk_window": "fit",
+      "entities": [
+        "Aave",
+        "Binance",
+        "Bitfinex",
+        "Bitget",
+        "Bullish",
+        "Bybit",
+        "Ceffu",
+        "Coinbase",
+        "Copper",
+        "Crypto.com",
+        "Ethena",
+        "FalconX",
+        "HTX",
+        "Kraken",
+        "Lido",
+        "MakerSky",
+        "OKX",
+        "retail"
+      ],
+      "n_entities": 18,
+      "n_edges": 110,
+      "n_fit_hours": 600,
+      "n_event_hours": 48,
+      "stress_components": {
+        "Aave": {
+          "used": [
+            "flow",
+            "drawdown:AAVE"
+          ],
+          "dropped": {},
+          "fit_std": 0.7681065284345561
+        },
+        "Binance": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.662396568744381
+        },
+        "Bitfinex": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.9842294310275456
+        },
+        "Bitget": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.8625446114523647
+        },
+        "Bullish": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.6710935282142455
+        },
+        "Bybit": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7980922846737422
+        },
+        "Ceffu": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7261298110595655
+        },
+        "Coinbase": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7072215106619734
+        },
+        "Copper": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7822206695619337
+        },
+        "Crypto.com": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7883432057549741
+        },
+        "Ethena": {
+          "used": [
+            "flow",
+            "peg:USDe"
+          ],
+          "dropped": {},
+          "fit_std": 0.7062099917733811
+        },
+        "FalconX": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7691248658772041
+        },
+        "HTX": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.8305775098630469
+        },
+        "Kraken": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.769325269961927
+        },
+        "Lido": {
+          "used": [
+            "discount:stETH/ETH",
+            "lido_redeem"
+          ],
+          "dropped": {},
+          "fit_std": 0.7618449555877678
+        },
+        "MakerSky": {
+          "used": [
+            "flow",
+            "peg:DAI"
+          ],
+          "dropped": {},
+          "fit_std": 0.6487822985492784
+        },
+        "OKX": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7345437620497005
+        },
+        "retail": {
+          "used": [
+            "flow"
+          ],
+          "dropped": {},
+          "fit_std": 0.7705785413074719
+        }
+      },
+      "oc_ranking": [
+        {
+          "entity": "retail",
+          "exported_risk": 64.92566664345185
+        },
+        {
+          "entity": "MakerSky",
+          "exported_risk": 39.43067408991884
+        },
+        {
+          "entity": "Coinbase",
+          "exported_risk": 34.7992616381261
+        },
+        {
+          "entity": "Crypto.com",
+          "exported_risk": 34.51938201940263
+        },
+        {
+          "entity": "Bitfinex",
+          "exported_risk": 33.73189328903431
+        },
+        {
+          "entity": "Kraken",
+          "exported_risk": 31.43293707650973
+        },
+        {
+          "entity": "Binance",
+          "exported_risk": 30.666885832796567
+        },
+        {
+          "entity": "Bitget",
+          "exported_risk": 19.43698868434628
+        },
+        {
+          "entity": "OKX",
+          "exported_risk": 19.305027550549443
+        },
+        {
+          "entity": "FalconX",
+          "exported_risk": 19.106496317559692
+        },
+        {
+          "entity": "Bullish",
+          "exported_risk": 18.849835983165466
+        },
+        {
+          "entity": "Bybit",
+          "exported_risk": 17.45980250601198
+        },
+        {
+          "entity": "HTX",
+          "exported_risk": 10.225646974803666
+        },
+        {
+          "entity": "Aave",
+          "exported_risk": 4.647214652824864
+        },
+        {
+          "entity": "Copper",
+          "exported_risk": 4.148504898934169
+        },
+        {
+          "entity": "Lido",
+          "exported_risk": 3.8573403656446494
+        },
+        {
+          "entity": "Ceffu",
+          "exported_risk": 0.8164123509271235
+        },
+        {
+          "entity": "Ethena",
+          "exported_risk": 0.646992430512153
+        }
+      ],
+      "H1_rmse": {
+        "observed_onchain": 1.1331565434453106,
+        "estimated_granger": 1.125133911520397,
+        "estimated_partial_corr": 1.139740642437388
+      },
+      "top_channels": [
+        {
+          "i": "MakerSky",
+          "j": "retail",
+          "share": 0.16143500528360383,
+          "attribution": 2.3245107032260393
+        },
+        {
+          "i": "retail",
+          "j": "Bullish",
+          "share": 0.1469398643081916,
+          "attribution": 1.3475660081813272
+        },
+        {
+          "i": "Kraken",
+          "j": "retail",
+          "share": 0.14070574453421944,
+          "attribution": 2.02602904246568
+        },
+        {
+          "i": "Coinbase",
+          "j": "retail",
+          "share": 0.11373847798842136,
+          "attribution": 1.6377260247135332
+        },
+        {
+          "i": "Bitget",
+          "j": "OKX",
+          "share": 0.09932754481015159,
+          "attribution": 1.0569398185710295
+        }
+      ]
+    }
+  },
+  "vs_main": {
+    "10": {
+      "spearman_common": 0.9945054945054945,
+      "n_common": 13,
+      "top3_overlap": 3,
+      "top5_overlap": 4
+    },
+    "15": {
+      "spearman_common": 0.9749999999999999,
+      "n_common": 15,
+      "top3_overlap": 3,
+      "top5_overlap": 4
+    }
+  }
+}

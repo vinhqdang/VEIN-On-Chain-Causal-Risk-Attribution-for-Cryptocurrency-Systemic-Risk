@@ -1,0 +1,2934 @@
+{
+  "generated": "2026-12-08",
+  "data_backend": "bigquery",
+  "spec": {
+    "specification": "main",
+    "own_lag": true,
+    "graph_window": "fit",
+    "topk_window": "fit",
+    "retail_mode": "aggregate"
+  },
+  "own_lag": true,
+  "graph_window": "fit",
+  "topk_window": "fit",
+  "B": 2000,
+  "seed": 7,
+  "block_len": 24,
+  "convention": {
+    "F1": "gain = 1 - SSE(ar_network)/SSE(ar); positive = network better",
+    "F2": "statistic = squared error of the alternative graph minus that of the true graph; positive = true graph better",
+    "p_two_sided": "min(1, 2 min(P*(x <= 0), P*(x >= 0)))"
+  },
+  "F1_network_over_ar": {
+    "episodes": {
+      "oct2025": {
+        "gain": -0.013908309661054163,
+        "ci95_24h": [
+          -0.038972542773440116,
+          0.014773274569486405
+        ],
+        "n_event_hours": 48,
+        "n_blocks_24h": 2,
+        "p_two_sided": 0.362,
+        "draws_mean": -0.013591900889667503,
+        "draws_file": null
+      },
+      "ftx": {
+        "gain": -0.011795436971565154,
+        "ci95_24h": [
+          -0.05969896593178042,
+          0.020387824913086553
+        ],
+        "n_event_hours": 96,
+        "n_blocks_24h": 4,
+        "p_two_sided": 0.551,
+        "draws_mean": -0.013405916544742371,
+        "draws_file": null
+      },
+      "svb": {
+        "gain": 0.06645170827656743,
+        "ci95_24h": [
+          0.007831723197507679,
+          0.09959730636110581
+        ],
+        "n_event_hours": 96,
+        "n_blocks_24h": 4,
+        "p_two_sided": 0.031,
+        "draws_mean": 0.06336884798095327,
+        "draws_file": null
+      }
+    },
+    "holm_p": {
+      "svb": 0.093,
+      "oct2025": 0.724,
+      "ftx": 0.724
+    },
+    "family_size": 3,
+    "oct_check": {
+      "recomputed_gain": -0.013908309661054163,
+      "stored_draws_mean": -0.013591900889667503,
+      "recomputed_draws_mean": -0.013591900889667503,
+      "stored_two_sided_p": 0.362
+    }
+  },
+  "F2_falsification": {
+    "episodes": {
+      "oct2025": {
+        "reversed_minus_true": {
+          "mean_diff": -0.009612519069486588,
+          "ci95": [
+            -0.016396963291193948,
+            -0.0026748521931850965
+          ],
+          "p_two_sided": 0.0,
+          "n_cells": 720
+        },
+        "symmetric_minus_true": {
+          "mean_diff": -0.0044787965239946334,
+          "ci95": [
+            -0.007123760461390999,
+            -0.0016968306902257506
+          ],
+          "p_two_sided": 0.0,
+          "n_cells": 720
+        }
+      },
+      "ftx": {
+        "reversed_minus_true": {
+          "mean_diff": 0.0021199555756335454,
+          "ci95": [
+            -0.0016570657494991866,
+            0.007092980826283402
+          ],
+          "p_two_sided": 0.445,
+          "n_cells": 1344
+        },
+        "symmetric_minus_true": {
+          "mean_diff": 0.0031057163139965164,
+          "ci95": [
+            6.239813596891909e-05,
+            0.006962150258972934
+          ],
+          "p_two_sided": 0.041,
+          "n_cells": 1344
+        }
+      },
+      "svb": {
+        "reversed_minus_true": {
+          "mean_diff": 0.005727820776068467,
+          "ci95": [
+            -0.000538539079030926,
+            0.014198240445791032
+          ],
+          "p_two_sided": 0.102,
+          "n_cells": 1344
+        },
+        "symmetric_minus_true": {
+          "mean_diff": 0.00399206885662079,
+          "ci95": [
+            0.00013593159853799857,
+            0.008430424088606597
+          ],
+          "p_two_sided": 0.036,
+          "n_cells": 1344
+        }
+      }
+    },
+    "holm_p": {
+      "oct2025:reversed_minus_true": 0.0,
+      "oct2025:symmetric_minus_true": 0.0,
+      "svb:symmetric_minus_true": 0.144,
+      "ftx:symmetric_minus_true": 0.144,
+      "svb:reversed_minus_true": 0.204,
+      "ftx:reversed_minus_true": 0.445
+    },
+    "family_size": 6,
+    "oct_check": {
+      "recomputed_mean_reversed": -0.009612519069486588,
+      "stored_mean_reversed": -0.009612519069486588,
+      "recomputed_mean_symmetric": -0.0044787965239946334,
+      "stored_mean_symmetric": -0.0044787965239946334
+    },
+    "p_raw": {
+      "oct2025:reversed_minus_true": 0.0,
+      "oct2025:symmetric_minus_true": 0.0,
+      "ftx:reversed_minus_true": 0.445,
+      "ftx:symmetric_minus_true": 0.041,
+      "svb:reversed_minus_true": 0.102,
+      "svb:symmetric_minus_true": 0.036
+    }
+  },
+  "F3_placebos": {
+    "rolling": {
+      "oct2025": {
+        "p_value": 0.2857142857142857,
+        "source": "results/final_results.json placebo.rolling_temporal"
+      },
+      "ftx": {
+        "p_value": 0.125,
+        "source": "results/multievent.json placebo_rolling"
+      },
+      "svb": {
+        "p_value": 0.03225806451612903,
+        "source": "results/multievent.json placebo_rolling"
+      }
+    },
+    "time_shift": {
+      "p_value": 0.009900990099009901,
+      "B": 100,
+      "source": "results/final_results.json"
+    },
+    "holm_p": {
+      "timeshift:oct2025": 0.039603960396039604,
+      "rolling:svb": 0.0967741935483871,
+      "rolling:ftx": 0.25,
+      "rolling:oct2025": 0.2857142857142857
+    },
+    "family_size": 4,
+    "p_raw": {
+      "rolling:oct2025": 0.2857142857142857,
+      "rolling:ftx": 0.125,
+      "rolling:svb": 0.03225806451612903,
+      "timeshift:oct2025": 0.009900990099009901
+    }
+  },
+  "channels_BH": {
+    "q": 0.1,
+    "B_stored_draws": 300,
+    "m": 210,
+    "n_rejected": 46,
+    "channels": {
+      "Aave->Binance": {
+        "attribution_point": 0.042643009975279256,
+        "share_point": 0.0022610546447402575,
+        "attribution_ci95": [
+          -0.17417539926474476,
+          0.3157419776130641
+        ],
+        "P_attr_positive": 0.6533333333333333,
+        "p_one_minus_P": 0.3466666666666667,
+        "p_two_sided": 0.6933333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.051428571428571435
+      },
+      "Aave->Bitfinex": {
+        "attribution_point": 0.01221469697435218,
+        "share_point": 0.001361259673201546,
+        "attribution_ci95": [
+          -0.10994547471769146,
+          0.05928167700778334
+        ],
+        "P_attr_positive": 0.65,
+        "p_one_minus_P": 0.35,
+        "p_two_sided": 0.7,
+        "bh_reject": false,
+        "bh_threshold": 0.052857142857142866
+      },
+      "Aave->Bullish": {
+        "attribution_point": 0.06860293070491785,
+        "share_point": 0.0074805280540799135,
+        "attribution_ci95": [
+          -0.24391072758457186,
+          0.4097642232574875
+        ],
+        "P_attr_positive": 0.6566666666666666,
+        "p_one_minus_P": 0.3433333333333334,
+        "p_two_sided": 0.6866666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.05
+      },
+      "Aave->Bybit": {
+        "attribution_point": -0.002476085345886503,
+        "share_point": -0.00011431257668988146,
+        "attribution_ci95": [
+          -0.1281381147958191,
+          0.10027829900109751
+        ],
+        "P_attr_positive": 0.4633333333333333,
+        "p_one_minus_P": 0.5366666666666666,
+        "p_two_sided": 0.9266666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.0680952380952381
+      },
+      "Aave->Coinbase": {
+        "attribution_point": 0.05138384787350958,
+        "share_point": 0.004175244724791009,
+        "attribution_ci95": [
+          -0.19500095695668787,
+          0.38210252196245
+        ],
+        "P_attr_positive": 0.6633333333333333,
+        "p_one_minus_P": 0.33666666666666667,
+        "p_two_sided": 0.6733333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.049523809523809526
+      },
+      "Aave->Copper": {
+        "attribution_point": 0.05028662184003352,
+        "share_point": 0.005120243760787828,
+        "attribution_ci95": [
+          -0.20529650631318547,
+          0.32925915138247025
+        ],
+        "P_attr_positive": 0.6466666666666666,
+        "p_one_minus_P": 0.3533333333333334,
+        "p_two_sided": 0.7066666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.05333333333333334
+      },
+      "Aave->Crypto.com": {
+        "attribution_point": 0.05413982724651589,
+        "share_point": 0.003644763772144055,
+        "attribution_ci95": [
+          -0.18278093413700663,
+          0.3212595228928188
+        ],
+        "P_attr_positive": 0.6166666666666667,
+        "p_one_minus_P": 0.3833333333333333,
+        "p_two_sided": 0.7666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.057619047619047625
+      },
+      "Aave->Ethena": {
+        "attribution_point": 0.0023495676564646573,
+        "share_point": 0.00017331082384111732,
+        "attribution_ci95": [
+          -0.06728701812443307,
+          0.06524425123557419
+        ],
+        "P_attr_positive": 0.4866666666666667,
+        "p_one_minus_P": 0.5133333333333333,
+        "p_two_sided": 0.9733333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.06666666666666667
+      },
+      "Aave->HTX": {
+        "attribution_point": -0.001548308935596765,
+        "share_point": -0.0002654670847928861,
+        "attribution_ci95": [
+          -1.317985786461357,
+          0.018355433960046994
+        ],
+        "P_attr_positive": 0.2966666666666667,
+        "p_one_minus_P": 0.7033333333333334,
+        "p_two_sided": 0.5933333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.08476190476190476
+      },
+      "Aave->Kraken": {
+        "attribution_point": 0.04421034403470614,
+        "share_point": 0.002455807308470822,
+        "attribution_ci95": [
+          -0.15640166891759577,
+          0.27642247090892613
+        ],
+        "P_attr_positive": 0.7,
+        "p_one_minus_P": 0.30000000000000004,
+        "p_two_sided": 0.6,
+        "bh_reject": false,
+        "bh_threshold": 0.04666666666666667
+      },
+      "Aave->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09333333333333334
+      },
+      "Aave->MakerSky": {
+        "attribution_point": -0.008720219206519886,
+        "share_point": -0.00044593529081793403,
+        "attribution_ci95": [
+          -0.1721225490303933,
+          0.1562528214453767
+        ],
+        "P_attr_positive": 0.5,
+        "p_one_minus_P": 0.5,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.06523809523809525
+      },
+      "Aave->OKX": {
+        "attribution_point": 0.009558858769334933,
+        "share_point": 0.0008983084524421478,
+        "attribution_ci95": [
+          -0.1871997071720033,
+          0.22550866984282492
+        ],
+        "P_attr_positive": 0.56,
+        "p_one_minus_P": 0.43999999999999995,
+        "p_two_sided": 0.88,
+        "bh_reject": false,
+        "bh_threshold": 0.06095238095238095
+      },
+      "Aave->retail": {
+        "attribution_point": 0.43459449945115836,
+        "share_point": 0.029903732678076084,
+        "attribution_ci95": [
+          -1.7795561098709824,
+          2.602903788611115
+        ],
+        "P_attr_positive": 0.6466666666666666,
+        "p_one_minus_P": 0.3533333333333334,
+        "p_two_sided": 0.7066666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.053809523809523814
+      },
+      "Binance->Aave": {
+        "attribution_point": 0.0074949957582717275,
+        "share_point": 0.00021136865329278974,
+        "attribution_ci95": [
+          -0.19148211113519978,
+          0.2820137439385729
+        ],
+        "P_attr_positive": 0.5233333333333333,
+        "p_one_minus_P": 0.4766666666666667,
+        "p_two_sided": 0.9533333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.06428571428571428
+      },
+      "Binance->Bitfinex": {
+        "attribution_point": 0.02987282061782537,
+        "share_point": 0.0033291588090326786,
+        "attribution_ci95": [
+          -0.976028653888141,
+          0.1206275326595557
+        ],
+        "P_attr_positive": 0.38666666666666666,
+        "p_one_minus_P": 0.6133333333333333,
+        "p_two_sided": 0.7733333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.07428571428571429
+      },
+      "Binance->Bullish": {
+        "attribution_point": 0.6192847708990463,
+        "share_point": 0.06752739357595226,
+        "attribution_ci95": [
+          0.230171749632674,
+          1.0365934282207176
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.0004761904761904762
+      },
+      "Binance->Bybit": {
+        "attribution_point": 1.4961244469519315,
+        "share_point": 0.06907106043978765,
+        "attribution_ci95": [
+          0.7021156488106823,
+          1.9420892488638997
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.0009523809523809524
+      },
+      "Binance->Coinbase": {
+        "attribution_point": 0.4834291573845384,
+        "share_point": 0.03928150815308132,
+        "attribution_ci95": [
+          0.097482762490457,
+          0.9506197378147196
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.01
+      },
+      "Binance->Copper": {
+        "attribution_point": 0.03432822812096248,
+        "share_point": 0.0034953410951802807,
+        "attribution_ci95": [
+          -0.05591185698516851,
+          0.15288453059067938
+        ],
+        "P_attr_positive": 0.8166666666666667,
+        "p_one_minus_P": 0.18333333333333335,
+        "p_two_sided": 0.36666666666666664,
+        "bh_reject": false,
+        "bh_threshold": 0.03857142857142857
+      },
+      "Binance->Crypto.com": {
+        "attribution_point": 0.463306637933103,
+        "share_point": 0.031190407048096135,
+        "attribution_ci95": [
+          0.10778357861329156,
+          0.9677123534624998
+        ],
+        "P_attr_positive": 0.9966666666666667,
+        "p_one_minus_P": 0.0033333333333332993,
+        "p_two_sided": 0.006666666666666667,
+        "bh_reject": true,
+        "bh_threshold": 0.009047619047619047
+      },
+      "Binance->Ethena": {
+        "attribution_point": 0.2143252605110959,
+        "share_point": 0.015809243614219315,
+        "attribution_ci95": [
+          -0.5500282377985315,
+          1.2305901052962511
+        ],
+        "P_attr_positive": 0.6833333333333333,
+        "p_one_minus_P": 0.31666666666666665,
+        "p_two_sided": 0.6333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.0480952380952381
+      },
+      "Binance->HTX": {
+        "attribution_point": 0.005764810470651582,
+        "share_point": 0.000988412192711096,
+        "attribution_ci95": [
+          -0.032172939029486126,
+          0.01760528120680863
+        ],
+        "P_attr_positive": 0.68,
+        "p_one_minus_P": 0.31999999999999995,
+        "p_two_sided": 0.64,
+        "bh_reject": false,
+        "bh_threshold": 0.04857142857142858
+      },
+      "Binance->Kraken": {
+        "attribution_point": 0.5627877533193129,
+        "share_point": 0.03126187565141913,
+        "attribution_ci95": [
+          0.24962523339133674,
+          0.7579544927776035
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.0014285714285714288
+      },
+      "Binance->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09380952380952383
+      },
+      "Binance->MakerSky": {
+        "attribution_point": -0.006094165125404061,
+        "share_point": -0.00031164392008146865,
+        "attribution_ci95": [
+          -0.06853238379387809,
+          0.04305369884101566
+        ],
+        "P_attr_positive": 0.45666666666666667,
+        "p_one_minus_P": 0.5433333333333333,
+        "p_two_sided": 0.9133333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.06904761904761905
+      },
+      "Binance->OKX": {
+        "attribution_point": 0.7548830247626661,
+        "share_point": 0.07094129310967724,
+        "attribution_ci95": [
+          0.08456859938617103,
+          1.183929857225348
+        ],
+        "P_attr_positive": 0.9866666666666667,
+        "p_one_minus_P": 0.013333333333333308,
+        "p_two_sided": 0.02666666666666667,
+        "bh_reject": true,
+        "bh_threshold": 0.01904761904761905
+      },
+      "Binance->retail": {
+        "attribution_point": 0.2802801585536354,
+        "share_point": 0.019285616700030588,
+        "attribution_ci95": [
+          -0.7893699011181825,
+          1.1141369065683955
+        ],
+        "P_attr_positive": 0.76,
+        "p_one_minus_P": 0.24,
+        "p_two_sided": 0.48,
+        "bh_reject": false,
+        "bh_threshold": 0.04047619047619048
+      },
+      "Bitfinex->Aave": {
+        "attribution_point": 0.07606841083930505,
+        "share_point": 0.002145228373142415,
+        "attribution_ci95": [
+          -0.35770301647113756,
+          0.528419176443253
+        ],
+        "P_attr_positive": 0.62,
+        "p_one_minus_P": 0.38,
+        "p_two_sided": 0.76,
+        "bh_reject": false,
+        "bh_threshold": 0.055714285714285716
+      },
+      "Bitfinex->Binance": {
+        "attribution_point": 0.16148294398947982,
+        "share_point": 0.008562288655641579,
+        "attribution_ci95": [
+          -0.40398529231463076,
+          0.579983797439266
+        ],
+        "P_attr_positive": 0.71,
+        "p_one_minus_P": 0.29000000000000004,
+        "p_two_sided": 0.58,
+        "bh_reject": false,
+        "bh_threshold": 0.04571428571428572
+      },
+      "Bitfinex->Bullish": {
+        "attribution_point": 0.6039600745301001,
+        "share_point": 0.06585637427793938,
+        "attribution_ci95": [
+          0.22094938667827982,
+          1.0574184076714048
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.010476190476190477
+      },
+      "Bitfinex->Bybit": {
+        "attribution_point": -0.2206664111812664,
+        "share_point": -0.010187429965992648,
+        "attribution_ci95": [
+          -0.8548843547955598,
+          0.3134721969444967
+        ],
+        "P_attr_positive": 0.22333333333333333,
+        "p_one_minus_P": 0.7766666666666666,
+        "p_two_sided": 0.44666666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.08857142857142858
+      },
+      "Bitfinex->Coinbase": {
+        "attribution_point": 0.5718997629518743,
+        "share_point": 0.04647027358192571,
+        "attribution_ci95": [
+          0.0013298432020241208,
+          1.0395129284124758
+        ],
+        "P_attr_positive": 0.9733333333333334,
+        "p_one_minus_P": 0.026666666666666616,
+        "p_two_sided": 0.05333333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.02285714285714286
+      },
+      "Bitfinex->Copper": {
+        "attribution_point": 0.10633535960146467,
+        "share_point": 0.010827193031230403,
+        "attribution_ci95": [
+          0.020424303752881203,
+          0.19675151320657172
+        ],
+        "P_attr_positive": 0.99,
+        "p_one_minus_P": 0.010000000000000009,
+        "p_two_sided": 0.02,
+        "bh_reject": true,
+        "bh_threshold": 0.016666666666666666
+      },
+      "Bitfinex->Crypto.com": {
+        "attribution_point": 0.06517051366035354,
+        "share_point": 0.004387363966266846,
+        "attribution_ci95": [
+          -0.013132559925253905,
+          0.13097119317807696
+        ],
+        "P_attr_positive": 0.96,
+        "p_one_minus_P": 0.040000000000000036,
+        "p_two_sided": 0.08,
+        "bh_reject": false,
+        "bh_threshold": 0.02523809523809524
+      },
+      "Bitfinex->Ethena": {
+        "attribution_point": 0.016322646146733177,
+        "share_point": 0.0012040050190399438,
+        "attribution_ci95": [
+          -0.08710059787688124,
+          0.1768656892298025
+        ],
+        "P_attr_positive": 0.6933333333333334,
+        "p_one_minus_P": 0.30666666666666664,
+        "p_two_sided": 0.6133333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.047619047619047616
+      },
+      "Bitfinex->HTX": {
+        "attribution_point": 0.012781642950704608,
+        "share_point": 0.0021914912553800446,
+        "attribution_ci95": [
+          -0.00230074958741695,
+          0.05242468035633381
+        ],
+        "P_attr_positive": 0.92,
+        "p_one_minus_P": 0.07999999999999996,
+        "p_two_sided": 0.16,
+        "bh_reject": false,
+        "bh_threshold": 0.030476190476190476
+      },
+      "Bitfinex->Kraken": {
+        "attribution_point": 0.864326826417873,
+        "share_point": 0.048011843915037135,
+        "attribution_ci95": [
+          0.21540116048391758,
+          1.4472939569179684
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.010952380952380953
+      },
+      "Bitfinex->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09428571428571429
+      },
+      "Bitfinex->MakerSky": {
+        "attribution_point": -0.025993504961277836,
+        "share_point": -0.0013292580059934998,
+        "attribution_ci95": [
+          -0.1761238641654467,
+          0.1087628110839135
+        ],
+        "P_attr_positive": 0.36,
+        "p_one_minus_P": 0.64,
+        "p_two_sided": 0.72,
+        "bh_reject": false,
+        "bh_threshold": 0.0780952380952381
+      },
+      "Bitfinex->OKX": {
+        "attribution_point": 0.14715808105986028,
+        "share_point": 0.013829406967003103,
+        "attribution_ci95": [
+          0.006250892893746855,
+          0.30225924005328675
+        ],
+        "P_attr_positive": 0.98,
+        "p_one_minus_P": 0.020000000000000018,
+        "p_two_sided": 0.04,
+        "bh_reject": true,
+        "bh_threshold": 0.020952380952380955
+      },
+      "Bitfinex->retail": {
+        "attribution_point": 1.3168250213812733,
+        "share_point": 0.09060856378283015,
+        "attribution_ci95": [
+          0.31568446252654603,
+          2.2080238204487337
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.0019047619047619048
+      },
+      "Bullish->Aave": {
+        "attribution_point": 0.012728588709862265,
+        "share_point": 0.0003589627987383652,
+        "attribution_ci95": [
+          -0.05435546806526794,
+          0.09101717609978513
+        ],
+        "P_attr_positive": 0.61,
+        "p_one_minus_P": 0.39,
+        "p_two_sided": 0.78,
+        "bh_reject": false,
+        "bh_threshold": 0.05857142857142857
+      },
+      "Bullish->Binance": {
+        "attribution_point": 0.06632988285461394,
+        "share_point": 0.0035170005541458,
+        "attribution_ci95": [
+          -0.017330455801694098,
+          0.19607767335902626
+        ],
+        "P_attr_positive": 0.93,
+        "p_one_minus_P": 0.06999999999999995,
+        "p_two_sided": 0.14,
+        "bh_reject": false,
+        "bh_threshold": 0.02857142857142857
+      },
+      "Bullish->Bitfinex": {
+        "attribution_point": -0.0026516686087738606,
+        "share_point": -0.0002955136383160044,
+        "attribution_ci95": [
+          -0.019924924456926573,
+          0.003369329670790354
+        ],
+        "P_attr_positive": 0.3,
+        "p_one_minus_P": 0.7,
+        "p_two_sided": 0.6,
+        "bh_reject": false,
+        "bh_threshold": 0.08333333333333333
+      },
+      "Bullish->Bybit": {
+        "attribution_point": 0.026617853672224356,
+        "share_point": 0.0012288572541657703,
+        "attribution_ci95": [
+          -0.06408227229325894,
+          0.09255553213391478
+        ],
+        "P_attr_positive": 0.72,
+        "p_one_minus_P": 0.28,
+        "p_two_sided": 0.56,
+        "bh_reject": false,
+        "bh_threshold": 0.04523809523809524
+      },
+      "Bullish->Coinbase": {
+        "attribution_point": 0.01324416719917565,
+        "share_point": 0.0010761677359923134,
+        "attribution_ci95": [
+          -0.1034850027128837,
+          0.06608912253679815
+        ],
+        "P_attr_positive": 0.5966666666666667,
+        "p_one_minus_P": 0.4033333333333333,
+        "p_two_sided": 0.8066666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.05952380952380952
+      },
+      "Bullish->Copper": {
+        "attribution_point": -0.009369018705017496,
+        "share_point": -0.0009539646493191102,
+        "attribution_ci95": [
+          -0.03306456932657005,
+          0.00826960425542777
+        ],
+        "P_attr_positive": 0.21333333333333335,
+        "p_one_minus_P": 0.7866666666666666,
+        "p_two_sided": 0.4266666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.08904761904761904
+      },
+      "Bullish->Crypto.com": {
+        "attribution_point": 0.02409902188673385,
+        "share_point": 0.0016223775801302866,
+        "attribution_ci95": [
+          0.0028274987740295023,
+          0.05242954105079854
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.01142857142857143
+      },
+      "Bullish->Ethena": {
+        "attribution_point": 0.004711972604656722,
+        "share_point": 0.00034756856300048237,
+        "attribution_ci95": [
+          -0.03132054017784665,
+          0.028345647533402737
+        ],
+        "P_attr_positive": 0.6533333333333333,
+        "p_one_minus_P": 0.3466666666666667,
+        "p_two_sided": 0.6933333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.051904761904761905
+      },
+      "Bullish->HTX": {
+        "attribution_point": -0.005003541790445709,
+        "share_point": -0.0008578879978090695,
+        "attribution_ci95": [
+          -0.01897481248972339,
+          0.0015825855460127785
+        ],
+        "P_attr_positive": 0.14666666666666667,
+        "p_one_minus_P": 0.8533333333333333,
+        "p_two_sided": 0.29333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.09142857142857144
+      },
+      "Bullish->Kraken": {
+        "attribution_point": -0.053843036214090034,
+        "share_point": -0.002990886516083642,
+        "attribution_ci95": [
+          -0.2704889527901558,
+          0.04082241458795558
+        ],
+        "P_attr_positive": 0.14333333333333334,
+        "p_one_minus_P": 0.8566666666666667,
+        "p_two_sided": 0.2866666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.0919047619047619
+      },
+      "Bullish->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09476190476190477
+      },
+      "Bullish->MakerSky": {
+        "attribution_point": -0.005944201171981689,
+        "share_point": -0.00030397505103152406,
+        "attribution_ci95": [
+          -0.029412549113813212,
+          0.03647319832025762
+        ],
+        "P_attr_positive": 0.37666666666666665,
+        "p_one_minus_P": 0.6233333333333333,
+        "p_two_sided": 0.7533333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.07523809523809524
+      },
+      "Bullish->OKX": {
+        "attribution_point": 0.08219021654622871,
+        "share_point": 0.007723951991882465,
+        "attribution_ci95": [
+          7.543914265407134e-06,
+          0.16824783864236054
+        ],
+        "P_attr_positive": 0.9733333333333334,
+        "p_one_minus_P": 0.026666666666666616,
+        "p_two_sided": 0.05333333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.023333333333333334
+      },
+      "Bullish->retail": {
+        "attribution_point": 0.33250683481351473,
+        "share_point": 0.022879248390059313,
+        "attribution_ci95": [
+          -0.0694992225401537,
+          0.6855066778855761
+        ],
+        "P_attr_positive": 0.94,
+        "p_one_minus_P": 0.06000000000000005,
+        "p_two_sided": 0.12,
+        "bh_reject": false,
+        "bh_threshold": 0.028095238095238097
+      },
+      "Bybit->Aave": {
+        "attribution_point": 0.054285662459243156,
+        "share_point": 0.0015309264657626751,
+        "attribution_ci95": [
+          -0.3705294829125119,
+          0.5191670902592724
+        ],
+        "P_attr_positive": 0.54,
+        "p_one_minus_P": 0.45999999999999996,
+        "p_two_sided": 0.92,
+        "bh_reject": false,
+        "bh_threshold": 0.06333333333333334
+      },
+      "Bybit->Binance": {
+        "attribution_point": 1.1063839023013458,
+        "share_point": 0.05866364645963121,
+        "attribution_ci95": [
+          0.4444084751102567,
+          1.753019844933894
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.011904761904761904
+      },
+      "Bybit->Bitfinex": {
+        "attribution_point": 0.25510308688080485,
+        "share_point": 0.02842981249630938,
+        "attribution_ci95": [
+          -0.011199405400487713,
+          0.5722214240688005
+        ],
+        "P_attr_positive": 0.9633333333333334,
+        "p_one_minus_P": 0.036666666666666625,
+        "p_two_sided": 0.07333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.02428571428571429
+      },
+      "Bybit->Bullish": {
+        "attribution_point": 0.5433740358545762,
+        "share_point": 0.05925001566700414,
+        "attribution_ci95": [
+          -0.2706905289916085,
+          1.1727343424749441
+        ],
+        "P_attr_positive": 0.8966666666666666,
+        "p_one_minus_P": 0.10333333333333339,
+        "p_two_sided": 0.20666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.03333333333333333
+      },
+      "Bybit->Coinbase": {
+        "attribution_point": 0.5231712144487144,
+        "share_point": 0.04251078779982979,
+        "attribution_ci95": [
+          -0.23648885993904178,
+          1.0103768060649192
+        ],
+        "P_attr_positive": 0.91,
+        "p_one_minus_P": 0.08999999999999997,
+        "p_two_sided": 0.18,
+        "bh_reject": false,
+        "bh_threshold": 0.03142857142857143
+      },
+      "Bybit->Copper": {
+        "attribution_point": 0.09263800685281787,
+        "share_point": 0.00943251225164511,
+        "attribution_ci95": [
+          -0.06681899948454317,
+          0.2193729815425559
+        ],
+        "P_attr_positive": 0.8833333333333333,
+        "p_one_minus_P": 0.1166666666666667,
+        "p_two_sided": 0.23333333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.034761904761904765
+      },
+      "Bybit->Crypto.com": {
+        "attribution_point": 0.26617935087032585,
+        "share_point": 0.01791954101603489,
+        "attribution_ci95": [
+          -0.38350633547864105,
+          0.779767215692304
+        ],
+        "P_attr_positive": 0.8233333333333334,
+        "p_one_minus_P": 0.17666666666666664,
+        "p_two_sided": 0.35333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.0380952380952381
+      },
+      "Bybit->Ethena": {
+        "attribution_point": 0.040378817306903514,
+        "share_point": 0.0029784569403373895,
+        "attribution_ci95": [
+          -0.12022869625510192,
+          0.23727953796857257
+        ],
+        "P_attr_positive": 0.7333333333333333,
+        "p_one_minus_P": 0.2666666666666667,
+        "p_two_sided": 0.5333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.04380952380952381
+      },
+      "Bybit->HTX": {
+        "attribution_point": 0.0068090817496759826,
+        "share_point": 0.0011674589228578137,
+        "attribution_ci95": [
+          -0.01050178994366555,
+          0.03373237217202578
+        ],
+        "P_attr_positive": 0.75,
+        "p_one_minus_P": 0.25,
+        "p_two_sided": 0.5,
+        "bh_reject": false,
+        "bh_threshold": 0.04285714285714286
+      },
+      "Bybit->Kraken": {
+        "attribution_point": 0.3811707904426882,
+        "share_point": 0.021173370924458493,
+        "attribution_ci95": [
+          -1.0902255990249607,
+          1.7666608055171715
+        ],
+        "P_attr_positive": 0.6966666666666667,
+        "p_one_minus_P": 0.30333333333333334,
+        "p_two_sided": 0.6066666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.047142857142857146
+      },
+      "Bybit->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09523809523809523
+      },
+      "Bybit->MakerSky": {
+        "attribution_point": -0.015448453200971102,
+        "share_point": -0.000790004277152982,
+        "attribution_ci95": [
+          -0.13703592018570135,
+          0.06231369408363433
+        ],
+        "P_attr_positive": 0.3566666666666667,
+        "p_one_minus_P": 0.6433333333333333,
+        "p_two_sided": 0.7133333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.08
+      },
+      "Bybit->OKX": {
+        "attribution_point": 0.45809883727603307,
+        "share_point": 0.04305054269649096,
+        "attribution_ci95": [
+          -0.12672000699036112,
+          0.8682743445495992
+        ],
+        "P_attr_positive": 0.9466666666666667,
+        "p_one_minus_P": 0.053333333333333344,
+        "p_two_sided": 0.10666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.027142857142857142
+      },
+      "Bybit->retail": {
+        "attribution_point": 0.8043264351505091,
+        "share_point": 0.055344379031547854,
+        "attribution_ci95": [
+          -0.49871764983548045,
+          1.7298335926755737
+        ],
+        "P_attr_positive": 0.89,
+        "p_one_minus_P": 0.10999999999999999,
+        "p_two_sided": 0.22,
+        "bh_reject": false,
+        "bh_threshold": 0.03428571428571429
+      },
+      "Coinbase->Aave": {
+        "attribution_point": 0.08720715174579396,
+        "share_point": 0.002459355390783952,
+        "attribution_ci95": [
+          -0.41685772110240593,
+          0.5272567435188813
+        ],
+        "P_attr_positive": 0.6233333333333333,
+        "p_one_minus_P": 0.3766666666666667,
+        "p_two_sided": 0.7533333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.055238095238095246
+      },
+      "Coinbase->Binance": {
+        "attribution_point": 0.36356687140279575,
+        "share_point": 0.0192773578538552,
+        "attribution_ci95": [
+          -0.33582591987625054,
+          1.0946108923588158
+        ],
+        "P_attr_positive": 0.8266666666666667,
+        "p_one_minus_P": 0.17333333333333334,
+        "p_two_sided": 0.3466666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.03761904761904762
+      },
+      "Coinbase->Bitfinex": {
+        "attribution_point": -0.0649439721870344,
+        "share_point": -0.007237642533528462,
+        "attribution_ci95": [
+          -0.37702583853180544,
+          0.08411142746248682
+        ],
+        "P_attr_positive": 0.2,
+        "p_one_minus_P": 0.8,
+        "p_two_sided": 0.4,
+        "bh_reject": false,
+        "bh_threshold": 0.09000000000000001
+      },
+      "Coinbase->Bullish": {
+        "attribution_point": 0.5466558809002056,
+        "share_point": 0.0596078711358699,
+        "attribution_ci95": [
+          0.12867014567277427,
+          1.0445025604656164
+        ],
+        "P_attr_positive": 0.99,
+        "p_one_minus_P": 0.010000000000000009,
+        "p_two_sided": 0.02,
+        "bh_reject": true,
+        "bh_threshold": 0.017142857142857144
+      },
+      "Coinbase->Bybit": {
+        "attribution_point": 0.30308947270465936,
+        "share_point": 0.01399262697063562,
+        "attribution_ci95": [
+          -0.18873518489931304,
+          0.7104434683348589
+        ],
+        "P_attr_positive": 0.8733333333333333,
+        "p_one_minus_P": 0.1266666666666667,
+        "p_two_sided": 0.25333333333333335,
+        "bh_reject": false,
+        "bh_threshold": 0.03523809523809524
+      },
+      "Coinbase->Copper": {
+        "attribution_point": 0.12694531259699282,
+        "share_point": 0.012925723005488325,
+        "attribution_ci95": [
+          0.024455332787551902,
+          0.22239043610248937
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.012380952380952381
+      },
+      "Coinbase->Crypto.com": {
+        "attribution_point": 0.08143021870957945,
+        "share_point": 0.005481988513909453,
+        "attribution_ci95": [
+          0.02052440603057173,
+          0.1759329149571809
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.012857142857142859
+      },
+      "Coinbase->Ethena": {
+        "attribution_point": 0.02116475668684714,
+        "share_point": 0.0015611729280073409,
+        "attribution_ci95": [
+          -0.1286306092953311,
+          0.13703641823656815
+        ],
+        "P_attr_positive": 0.6566666666666666,
+        "p_one_minus_P": 0.3433333333333334,
+        "p_two_sided": 0.6866666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.05047619047619048
+      },
+      "Coinbase->HTX": {
+        "attribution_point": -0.009027120261166033,
+        "share_point": -0.0015477552604079607,
+        "attribution_ci95": [
+          -0.04334773408167323,
+          0.0022516962355308085
+        ],
+        "P_attr_positive": 0.08333333333333333,
+        "p_one_minus_P": 0.9166666666666666,
+        "p_two_sided": 0.16666666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.0923809523809524
+      },
+      "Coinbase->Kraken": {
+        "attribution_point": 0.43329965122179104,
+        "share_point": 0.0240690379923981,
+        "attribution_ci95": [
+          0.12238908384555876,
+          0.7807681224872944
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.013333333333333334
+      },
+      "Coinbase->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09571428571428572
+      },
+      "Coinbase->MakerSky": {
+        "attribution_point": -0.03243400935086527,
+        "share_point": -0.0016586130520039825,
+        "attribution_ci95": [
+          -0.19567552132849525,
+          0.11360240668728694
+        ],
+        "P_attr_positive": 0.36,
+        "p_one_minus_P": 0.64,
+        "p_two_sided": 0.72,
+        "bh_reject": false,
+        "bh_threshold": 0.07857142857142857
+      },
+      "Coinbase->OKX": {
+        "attribution_point": 0.14480384323246476,
+        "share_point": 0.013608163846831386,
+        "attribution_ci95": [
+          -0.42644414498284805,
+          0.7039469172493571
+        ],
+        "P_attr_positive": 0.71,
+        "p_one_minus_P": 0.29000000000000004,
+        "p_two_sided": 0.58,
+        "bh_reject": false,
+        "bh_threshold": 0.0461904761904762
+      },
+      "Coinbase->retail": {
+        "attribution_point": 1.525629488465615,
+        "share_point": 0.10497605571741231,
+        "attribution_ci95": [
+          0.7513736779412499,
+          1.9005931018278759
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.002380952380952381
+      },
+      "Copper->Aave": {
+        "attribution_point": -0.004180259674818387,
+        "share_point": -0.00011788877357340381,
+        "attribution_ci95": [
+          -0.09437756915231822,
+          0.1309785779515708
+        ],
+        "P_attr_positive": 0.4533333333333333,
+        "p_one_minus_P": 0.5466666666666666,
+        "p_two_sided": 0.9066666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.06952380952380953
+      },
+      "Copper->Binance": {
+        "attribution_point": 0.21721598614978177,
+        "share_point": 0.011517414335444861,
+        "attribution_ci95": [
+          -0.1472400060169285,
+          0.5629609164771754
+        ],
+        "P_attr_positive": 0.8566666666666667,
+        "p_one_minus_P": 0.1433333333333333,
+        "p_two_sided": 0.2866666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.03619047619047619
+      },
+      "Copper->Bitfinex": {
+        "attribution_point": 0.017446628742554537,
+        "share_point": 0.0019443292118033132,
+        "attribution_ci95": [
+          -0.03442987597534715,
+          0.10022572956347144
+        ],
+        "P_attr_positive": 0.7566666666666667,
+        "p_one_minus_P": 0.2433333333333333,
+        "p_two_sided": 0.4866666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.04142857142857143
+      },
+      "Copper->Bullish": {
+        "attribution_point": -0.017666655671296994,
+        "share_point": -0.00192638874189428,
+        "attribution_ci95": [
+          -0.544198690641195,
+          0.27430327843683844
+        ],
+        "P_attr_positive": 0.38333333333333336,
+        "p_one_minus_P": 0.6166666666666667,
+        "p_two_sided": 0.7666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.07476190476190477
+      },
+      "Copper->Bybit": {
+        "attribution_point": -0.3707167266020086,
+        "share_point": -0.017114751036475948,
+        "attribution_ci95": [
+          -1.3690270883099507,
+          0.5417489292150075
+        ],
+        "P_attr_positive": 0.19666666666666666,
+        "p_one_minus_P": 0.8033333333333333,
+        "p_two_sided": 0.3933333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.09047619047619047
+      },
+      "Copper->Coinbase": {
+        "attribution_point": -0.013825137247954089,
+        "share_point": -0.0011233750245043576,
+        "attribution_ci95": [
+          -0.20793063103970208,
+          0.16348196744386093
+        ],
+        "P_attr_positive": 0.3233333333333333,
+        "p_one_minus_P": 0.6766666666666667,
+        "p_two_sided": 0.6466666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.08142857142857143
+      },
+      "Copper->Crypto.com": {
+        "attribution_point": 0.005540356427390591,
+        "share_point": 0.00037298401968244565,
+        "attribution_ci95": [
+          -0.03394079671333374,
+          0.05487986033931039
+        ],
+        "P_attr_positive": 0.58,
+        "p_one_minus_P": 0.42000000000000004,
+        "p_two_sided": 0.84,
+        "bh_reject": false,
+        "bh_threshold": 0.060000000000000005
+      },
+      "Copper->Ethena": {
+        "attribution_point": 0.0015843998034430484,
+        "share_point": 0.00011686985666188224,
+        "attribution_ci95": [
+          -0.01566401103239312,
+          0.01603020027041938
+        ],
+        "P_attr_positive": 0.5166666666666667,
+        "p_one_minus_P": 0.4833333333333333,
+        "p_two_sided": 0.9666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.06476190476190477
+      },
+      "Copper->HTX": {
+        "attribution_point": -0.0033919464720426618,
+        "share_point": -0.0005815700736491711,
+        "attribution_ci95": [
+          -0.03758674508369473,
+          0.007958481149933552
+        ],
+        "P_attr_positive": 0.30333333333333334,
+        "p_one_minus_P": 0.6966666666666667,
+        "p_two_sided": 0.6066666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.08285714285714287
+      },
+      "Copper->Kraken": {
+        "attribution_point": 0.6946131577398482,
+        "share_point": 0.038584546367664424,
+        "attribution_ci95": [
+          0.11930978440050365,
+          1.3975856576601695
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.013809523809523811
+      },
+      "Copper->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.0961904761904762
+      },
+      "Copper->MakerSky": {
+        "attribution_point": 0.0011379243819007456,
+        "share_point": 5.819127113138697e-05,
+        "attribution_ci95": [
+          -0.01724572594596534,
+          0.03035057498601596
+        ],
+        "P_attr_positive": 0.62,
+        "p_one_minus_P": 0.38,
+        "p_two_sided": 0.76,
+        "bh_reject": false,
+        "bh_threshold": 0.05619047619047619
+      },
+      "Copper->OKX": {
+        "attribution_point": 0.011253245608711993,
+        "share_point": 0.0010575410612972997,
+        "attribution_ci95": [
+          -0.2710973401025559,
+          0.2663230782542946
+        ],
+        "P_attr_positive": 0.44666666666666666,
+        "p_one_minus_P": 0.5533333333333333,
+        "p_two_sided": 0.8933333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.07
+      },
+      "Copper->retail": {
+        "attribution_point": 0.02280799922803034,
+        "share_point": 0.0015693809118572063,
+        "attribution_ci95": [
+          -0.5172470358124902,
+          0.4914776153640553
+        ],
+        "P_attr_positive": 0.46,
+        "p_one_minus_P": 0.54,
+        "p_two_sided": 0.92,
+        "bh_reject": false,
+        "bh_threshold": 0.06857142857142857
+      },
+      "Crypto.com->Aave": {
+        "attribution_point": 0.04361890516418754,
+        "share_point": 0.00123011000139461,
+        "attribution_ci95": [
+          -0.20306583937255487,
+          0.4422994506329377
+        ],
+        "P_attr_positive": 0.6066666666666667,
+        "p_one_minus_P": 0.3933333333333333,
+        "p_two_sided": 0.7866666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.05904761904761905
+      },
+      "Crypto.com->Binance": {
+        "attribution_point": 1.6541440473170255,
+        "share_point": 0.08770745975539256,
+        "attribution_ci95": [
+          0.25188244740567395,
+          3.0077159696092273
+        ],
+        "P_attr_positive": 0.99,
+        "p_one_minus_P": 0.010000000000000009,
+        "p_two_sided": 0.02,
+        "bh_reject": true,
+        "bh_threshold": 0.01761904761904762
+      },
+      "Crypto.com->Bitfinex": {
+        "attribution_point": 0.2966450434754968,
+        "share_point": 0.033059431256151135,
+        "attribution_ci95": [
+          -0.17077470622914376,
+          0.5571691972901489
+        ],
+        "P_attr_positive": 0.8966666666666666,
+        "p_one_minus_P": 0.10333333333333339,
+        "p_two_sided": 0.20666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.03380952380952381
+      },
+      "Crypto.com->Bullish": {
+        "attribution_point": 0.7220528154877606,
+        "share_point": 0.07873331776475231,
+        "attribution_ci95": [
+          0.12761471111007197,
+          1.2750692308677933
+        ],
+        "P_attr_positive": 0.9866666666666667,
+        "p_one_minus_P": 0.013333333333333308,
+        "p_two_sided": 0.02666666666666667,
+        "bh_reject": true,
+        "bh_threshold": 0.019523809523809527
+      },
+      "Crypto.com->Bybit": {
+        "attribution_point": 0.8133768411870044,
+        "share_point": 0.037550887609923644,
+        "attribution_ci95": [
+          0.11502542308989883,
+          1.3583806646049694
+        ],
+        "P_attr_positive": 0.99,
+        "p_one_minus_P": 0.010000000000000009,
+        "p_two_sided": 0.02,
+        "bh_reject": true,
+        "bh_threshold": 0.018095238095238095
+      },
+      "Crypto.com->Coinbase": {
+        "attribution_point": 0.213150414265316,
+        "share_point": 0.017319745008958082,
+        "attribution_ci95": [
+          -0.24897489803062112,
+          0.7776240444213293
+        ],
+        "P_attr_positive": 0.8033333333333333,
+        "p_one_minus_P": 0.19666666666666666,
+        "p_two_sided": 0.3933333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.03952380952380953
+      },
+      "Crypto.com->Copper": {
+        "attribution_point": 0.07847079728397155,
+        "share_point": 0.007989990090713038,
+        "attribution_ci95": [
+          -0.018633528391732577,
+          0.20686088398394567
+        ],
+        "P_attr_positive": 0.9533333333333334,
+        "p_one_minus_P": 0.046666666666666634,
+        "p_two_sided": 0.09333333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.025714285714285717
+      },
+      "Crypto.com->Ethena": {
+        "attribution_point": 0.025186117962489263,
+        "share_point": 0.0018578000260722593,
+        "attribution_ci95": [
+          -0.06932995256281282,
+          0.16517055479355655
+        ],
+        "P_attr_positive": 0.7233333333333334,
+        "p_one_minus_P": 0.2766666666666666,
+        "p_two_sided": 0.5533333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.04476190476190477
+      },
+      "Crypto.com->HTX": {
+        "attribution_point": -0.00012957686941383884,
+        "share_point": -2.221675079761915e-05,
+        "attribution_ci95": [
+          -0.005900174029993188,
+          0.002721899334969735
+        ],
+        "P_attr_positive": 0.42,
+        "p_one_minus_P": 0.5800000000000001,
+        "p_two_sided": 0.84,
+        "bh_reject": false,
+        "bh_threshold": 0.07285714285714286
+      },
+      "Crypto.com->Kraken": {
+        "attribution_point": 0.7574935293650213,
+        "share_point": 0.04207744106387481,
+        "attribution_ci95": [
+          0.04122756635295559,
+          1.2768590438636496
+        ],
+        "P_attr_positive": 0.9833333333333333,
+        "p_one_minus_P": 0.01666666666666672,
+        "p_two_sided": 0.03333333333333333,
+        "bh_reject": true,
+        "bh_threshold": 0.02
+      },
+      "Crypto.com->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09666666666666666
+      },
+      "Crypto.com->MakerSky": {
+        "attribution_point": -0.021597302208714808,
+        "share_point": -0.0011044446261310947,
+        "attribution_ci95": [
+          -0.16291380308546266,
+          0.07854125327658794
+        ],
+        "P_attr_positive": 0.36666666666666664,
+        "p_one_minus_P": 0.6333333333333333,
+        "p_two_sided": 0.7333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.07714285714285714
+      },
+      "Crypto.com->OKX": {
+        "attribution_point": 0.31195865553602786,
+        "share_point": 0.029316794383394774,
+        "attribution_ci95": [
+          0.025617171959306087,
+          0.6224900060251841
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.014285714285714285
+      },
+      "Crypto.com->retail": {
+        "attribution_point": 0.7673595293245867,
+        "share_point": 0.052800747045523996,
+        "attribution_ci95": [
+          -0.09101324691413387,
+          1.6608200115650613
+        ],
+        "P_attr_positive": 0.9633333333333334,
+        "p_one_minus_P": 0.036666666666666625,
+        "p_two_sided": 0.07333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.024761904761904763
+      },
+      "Ethena->Aave": {
+        "attribution_point": -0.9943155194729059,
+        "share_point": -0.02804099416162595,
+        "attribution_ci95": [
+          -3.5419985390959052,
+          1.5021749236664081
+        ],
+        "P_attr_positive": 0.22666666666666666,
+        "p_one_minus_P": 0.7733333333333333,
+        "p_two_sided": 0.4533333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.08761904761904762
+      },
+      "Ethena->Binance": {
+        "attribution_point": 0.1433845080953695,
+        "share_point": 0.0076026576970240995,
+        "attribution_ci95": [
+          -0.6678195989618972,
+          0.7542938397315975
+        ],
+        "P_attr_positive": 0.6433333333333333,
+        "p_one_minus_P": 0.3566666666666667,
+        "p_two_sided": 0.7133333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.054285714285714284
+      },
+      "Ethena->Bitfinex": {
+        "attribution_point": -0.06131474773628476,
+        "share_point": -0.006833185763116886,
+        "attribution_ci95": [
+          -0.2984803758896551,
+          0.16047878494563622
+        ],
+        "P_attr_positive": 0.2733333333333333,
+        "p_one_minus_P": 0.7266666666666667,
+        "p_two_sided": 0.5466666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.08619047619047619
+      },
+      "Ethena->Bullish": {
+        "attribution_point": -0.07221288210353372,
+        "share_point": -0.007874160548110888,
+        "attribution_ci95": [
+          -0.35716346206948446,
+          0.18550650806428023
+        ],
+        "P_attr_positive": 0.3,
+        "p_one_minus_P": 0.7,
+        "p_two_sided": 0.6,
+        "bh_reject": false,
+        "bh_threshold": 0.08380952380952382
+      },
+      "Ethena->Bybit": {
+        "attribution_point": 0.07041194549638874,
+        "share_point": 0.0032506839607977854,
+        "attribution_ci95": [
+          -0.12275650039478955,
+          0.33695532383683974
+        ],
+        "P_attr_positive": 0.7533333333333333,
+        "p_one_minus_P": 0.2466666666666667,
+        "p_two_sided": 0.49333333333333335,
+        "bh_reject": false,
+        "bh_threshold": 0.04238095238095238
+      },
+      "Ethena->Coinbase": {
+        "attribution_point": -0.06966939792676108,
+        "share_point": -0.005661054946471586,
+        "attribution_ci95": [
+          -0.3404638266736761,
+          0.1505724188109281
+        ],
+        "P_attr_positive": 0.29,
+        "p_one_minus_P": 0.71,
+        "p_two_sided": 0.58,
+        "bh_reject": false,
+        "bh_threshold": 0.08571428571428572
+      },
+      "Ethena->Copper": {
+        "attribution_point": -0.025508438968737224,
+        "share_point": -0.0025972996534266058,
+        "attribution_ci95": [
+          -0.10867824332465692,
+          0.03188330649407838
+        ],
+        "P_attr_positive": 0.22666666666666666,
+        "p_one_minus_P": 0.7733333333333333,
+        "p_two_sided": 0.4533333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.0880952380952381
+      },
+      "Ethena->Crypto.com": {
+        "attribution_point": -0.03425619463680185,
+        "share_point": -0.0023061716952886254,
+        "attribution_ci95": [
+          -0.20676679481124158,
+          0.085918005469683
+        ],
+        "P_attr_positive": 0.3233333333333333,
+        "p_one_minus_P": 0.6766666666666667,
+        "p_two_sided": 0.6466666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.0819047619047619
+      },
+      "Ethena->HTX": {
+        "attribution_point": -0.015564218641086924,
+        "share_point": -0.0026685809625815573,
+        "attribution_ci95": [
+          -0.12966224644112415,
+          0.013709558600679635
+        ],
+        "P_attr_positive": 0.26666666666666666,
+        "p_one_minus_P": 0.7333333333333334,
+        "p_two_sided": 0.5333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.08714285714285715
+      },
+      "Ethena->Kraken": {
+        "attribution_point": -0.03461326532631759,
+        "share_point": -0.0019227063669009388,
+        "attribution_ci95": [
+          -0.2161116948512567,
+          0.17264538816537375
+        ],
+        "P_attr_positive": 0.37,
+        "p_one_minus_P": 0.63,
+        "p_two_sided": 0.74,
+        "bh_reject": false,
+        "bh_threshold": 0.0761904761904762
+      },
+      "Ethena->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09714285714285716
+      },
+      "Ethena->MakerSky": {
+        "attribution_point": 0.009970436379060033,
+        "share_point": 0.0005098689999620144,
+        "attribution_ci95": [
+          -0.12019779222614052,
+          0.0682423940808615
+        ],
+        "P_attr_positive": 0.47333333333333333,
+        "p_one_minus_P": 0.5266666666666666,
+        "p_two_sided": 0.9466666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.06714285714285714
+      },
+      "Ethena->OKX": {
+        "attribution_point": -0.03824932906218237,
+        "share_point": -0.0035945395183603203,
+        "attribution_ci95": [
+          -0.2442419267768609,
+          0.15058564920291742
+        ],
+        "P_attr_positive": 0.3466666666666667,
+        "p_one_minus_P": 0.6533333333333333,
+        "p_two_sided": 0.6933333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.08047619047619049
+      },
+      "Ethena->retail": {
+        "attribution_point": -0.5702804530569008,
+        "share_point": -0.03924005996689387,
+        "attribution_ci95": [
+          -2.331451736991565,
+          0.9001672700683251
+        ],
+        "P_attr_positive": 0.21333333333333335,
+        "p_one_minus_P": 0.7866666666666666,
+        "p_two_sided": 0.4266666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.08952380952380953
+      },
+      "HTX->Aave": {
+        "attribution_point": 0.16534315690086743,
+        "share_point": 0.004662892619618177,
+        "attribution_ci95": [
+          -0.31675921623245135,
+          0.9022437175489338
+        ],
+        "P_attr_positive": 0.7866666666666666,
+        "p_one_minus_P": 0.21333333333333337,
+        "p_two_sided": 0.4266666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.04
+      },
+      "HTX->Binance": {
+        "attribution_point": 0.00739083244734573,
+        "share_point": 0.00039188312558742245,
+        "attribution_ci95": [
+          -0.010295847889839305,
+          0.026733507113456314
+        ],
+        "P_attr_positive": 0.7566666666666667,
+        "p_one_minus_P": 0.2433333333333333,
+        "p_two_sided": 0.4866666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.04190476190476191
+      },
+      "HTX->Bitfinex": {
+        "attribution_point": 0.17956216901166577,
+        "share_point": 0.020011199624634535,
+        "attribution_ci95": [
+          -0.36570704009532967,
+          0.43974690403049477
+        ],
+        "P_attr_positive": 0.76,
+        "p_one_minus_P": 0.24,
+        "p_two_sided": 0.48,
+        "bh_reject": false,
+        "bh_threshold": 0.04095238095238095
+      },
+      "HTX->Bullish": {
+        "attribution_point": -0.004978316142720374,
+        "share_point": -0.0005428402720560311,
+        "attribution_ci95": [
+          -0.02214939997933474,
+          0.016417760017644098
+        ],
+        "P_attr_positive": 0.3,
+        "p_one_minus_P": 0.7,
+        "p_two_sided": 0.6,
+        "bh_reject": false,
+        "bh_threshold": 0.08428571428571428
+      },
+      "HTX->Bybit": {
+        "attribution_point": 0.012350277699297862,
+        "share_point": 0.0005701710035915024,
+        "attribution_ci95": [
+          -0.050456643440187764,
+          0.08563708663455107
+        ],
+        "P_attr_positive": 0.56,
+        "p_one_minus_P": 0.43999999999999995,
+        "p_two_sided": 0.88,
+        "bh_reject": false,
+        "bh_threshold": 0.06142857142857143
+      },
+      "HTX->Coinbase": {
+        "attribution_point": -0.002319014246630502,
+        "share_point": -0.00018843376665356526,
+        "attribution_ci95": [
+          -0.038539767425966875,
+          0.027000131792388006
+        ],
+        "P_attr_positive": 0.49666666666666665,
+        "p_one_minus_P": 0.5033333333333334,
+        "p_two_sided": 0.9933333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.06571428571428571
+      },
+      "HTX->Copper": {
+        "attribution_point": 0.018726985600546087,
+        "share_point": 0.0019068039902259554,
+        "attribution_ci95": [
+          -0.0061352704272355394,
+          0.04976280626792329
+        ],
+        "P_attr_positive": 0.91,
+        "p_one_minus_P": 0.08999999999999997,
+        "p_two_sided": 0.18,
+        "bh_reject": false,
+        "bh_threshold": 0.03190476190476191
+      },
+      "HTX->Crypto.com": {
+        "attribution_point": -0.025790887821774078,
+        "share_point": -0.0017362762011820573,
+        "attribution_ci95": [
+          -0.12984750186513533,
+          0.0685923302393451
+        ],
+        "P_attr_positive": 0.3333333333333333,
+        "p_one_minus_P": 0.6666666666666667,
+        "p_two_sided": 0.6666666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.08095238095238096
+      },
+      "HTX->Ethena": {
+        "attribution_point": 0.002871575337929144,
+        "share_point": 0.00021181560197639749,
+        "attribution_ci95": [
+          -0.029012635478419833,
+          0.032819359659052784
+        ],
+        "P_attr_positive": 0.6333333333333333,
+        "p_one_minus_P": 0.3666666666666667,
+        "p_two_sided": 0.7333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.05476190476190476
+      },
+      "HTX->Kraken": {
+        "attribution_point": 0.054393791842741734,
+        "share_point": 0.003021480028248182,
+        "attribution_ci95": [
+          -0.051692951189506425,
+          0.12915217732624895
+        ],
+        "P_attr_positive": 0.8066666666666666,
+        "p_one_minus_P": 0.19333333333333336,
+        "p_two_sided": 0.38666666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.03904761904761905
+      },
+      "HTX->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09761904761904762
+      },
+      "HTX->MakerSky": {
+        "attribution_point": -0.0048049505544156546,
+        "share_point": -0.0002457159587510252,
+        "attribution_ci95": [
+          -0.034056167734742,
+          0.026772015683529993
+        ],
+        "P_attr_positive": 0.37,
+        "p_one_minus_P": 0.63,
+        "p_two_sided": 0.74,
+        "bh_reject": false,
+        "bh_threshold": 0.07666666666666667
+      },
+      "HTX->OKX": {
+        "attribution_point": -0.06215451324968768,
+        "share_point": -0.005841065963725564,
+        "attribution_ci95": [
+          -0.2145199514048551,
+          0.06310072113810516
+        ],
+        "P_attr_positive": 0.15666666666666668,
+        "p_one_minus_P": 0.8433333333333333,
+        "p_two_sided": 0.31333333333333335,
+        "bh_reject": false,
+        "bh_threshold": 0.09095238095238097
+      },
+      "HTX->retail": {
+        "attribution_point": 0.11566071959463109,
+        "share_point": 0.007958423874392518,
+        "attribution_ci95": [
+          -0.030829959929791293,
+          0.2272050791200867
+        ],
+        "P_attr_positive": 0.93,
+        "p_one_minus_P": 0.06999999999999995,
+        "p_two_sided": 0.14,
+        "bh_reject": false,
+        "bh_threshold": 0.02904761904761905
+      },
+      "Kraken->Aave": {
+        "attribution_point": 0.10484237771447624,
+        "share_point": 0.002956691758106185,
+        "attribution_ci95": [
+          -0.4298646486561754,
+          0.6663112391372183
+        ],
+        "P_attr_positive": 0.6166666666666667,
+        "p_one_minus_P": 0.3833333333333333,
+        "p_two_sided": 0.7666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.0580952380952381
+      },
+      "Kraken->Binance": {
+        "attribution_point": 0.20381781462558024,
+        "share_point": 0.010807004869195074,
+        "attribution_ci95": [
+          -0.17680099461665327,
+          0.4927273926455671
+        ],
+        "P_attr_positive": 0.9033333333333333,
+        "p_one_minus_P": 0.09666666666666668,
+        "p_two_sided": 0.19333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.032857142857142856
+      },
+      "Kraken->Bitfinex": {
+        "attribution_point": 0.6028018132679325,
+        "share_point": 0.06717889122074802,
+        "attribution_ci95": [
+          -0.91538614266574,
+          1.2740917307381743
+        ],
+        "P_attr_positive": 0.8533333333333334,
+        "p_one_minus_P": 0.1466666666666666,
+        "p_two_sided": 0.29333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.03666666666666667
+      },
+      "Kraken->Bullish": {
+        "attribution_point": 0.3850047719864875,
+        "share_point": 0.04198128226019217,
+        "attribution_ci95": [
+          0.1671098423343756,
+          0.7665636605449777
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.0028571428571428576
+      },
+      "Kraken->Bybit": {
+        "attribution_point": 0.4388400896597986,
+        "share_point": 0.020259778802523398,
+        "attribution_ci95": [
+          -0.03615942100288922,
+          0.7988594032317629
+        ],
+        "P_attr_positive": 0.9533333333333334,
+        "p_one_minus_P": 0.046666666666666634,
+        "p_two_sided": 0.09333333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.02619047619047619
+      },
+      "Kraken->Coinbase": {
+        "attribution_point": 0.38884909008716484,
+        "share_point": 0.03159631244672158,
+        "attribution_ci95": [
+          -0.10631563158554068,
+          0.798079975309615
+        ],
+        "P_attr_positive": 0.9266666666666666,
+        "p_one_minus_P": 0.07333333333333336,
+        "p_two_sided": 0.14666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.029523809523809525
+      },
+      "Kraken->Copper": {
+        "attribution_point": 0.16527651191918125,
+        "share_point": 0.016828651398596288,
+        "attribution_ci95": [
+          0.024454288587729068,
+          0.3398602827093573
+        ],
+        "P_attr_positive": 0.99,
+        "p_one_minus_P": 0.010000000000000009,
+        "p_two_sided": 0.02,
+        "bh_reject": true,
+        "bh_threshold": 0.018571428571428572
+      },
+      "Kraken->Crypto.com": {
+        "attribution_point": 0.18222750560317813,
+        "share_point": 0.012267793313902452,
+        "attribution_ci95": [
+          -0.29889099729584234,
+          0.5832042054957888
+        ],
+        "P_attr_positive": 0.75,
+        "p_one_minus_P": 0.25,
+        "p_two_sided": 0.5,
+        "bh_reject": false,
+        "bh_threshold": 0.043333333333333335
+      },
+      "Kraken->Ethena": {
+        "attribution_point": 0.017678578929658073,
+        "share_point": 0.0013040224954617504,
+        "attribution_ci95": [
+          -0.091035764684989,
+          0.15260470851826172
+        ],
+        "P_attr_positive": 0.6766666666666666,
+        "p_one_minus_P": 0.32333333333333336,
+        "p_two_sided": 0.6466666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.04904761904761905
+      },
+      "Kraken->HTX": {
+        "attribution_point": 0.026768802103815048,
+        "share_point": 0.0045896756742274435,
+        "attribution_ci95": [
+          -0.016094979251630857,
+          0.07440668622216028
+        ],
+        "P_attr_positive": 0.9233333333333333,
+        "p_one_minus_P": 0.07666666666666666,
+        "p_two_sided": 0.15333333333333332,
+        "bh_reject": false,
+        "bh_threshold": 0.030000000000000002
+      },
+      "Kraken->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.0980952380952381
+      },
+      "Kraken->MakerSky": {
+        "attribution_point": -0.020279846264187995,
+        "share_point": -0.0010370724551054947,
+        "attribution_ci95": [
+          -0.10468193962086829,
+          0.07384535843497742
+        ],
+        "P_attr_positive": 0.36,
+        "p_one_minus_P": 0.64,
+        "p_two_sided": 0.72,
+        "bh_reject": false,
+        "bh_threshold": 0.07904761904761906
+      },
+      "Kraken->OKX": {
+        "attribution_point": 0.2142295872606823,
+        "share_point": 0.020132554904653443,
+        "attribution_ci95": [
+          -0.0029288818134912773,
+          0.3155541063249779
+        ],
+        "P_attr_positive": 0.9733333333333334,
+        "p_one_minus_P": 0.026666666666666616,
+        "p_two_sided": 0.05333333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.023809523809523808
+      },
+      "Kraken->retail": {
+        "attribution_point": 2.0671782682163435,
+        "share_point": 0.14223913650250192,
+        "attribution_ci95": [
+          1.0008496120153954,
+          2.840784445552623
+        ],
+        "P_attr_positive": 0.9966666666666667,
+        "p_one_minus_P": 0.0033333333333332993,
+        "p_two_sided": 0.006666666666666667,
+        "bh_reject": true,
+        "bh_threshold": 0.009523809523809525
+      },
+      "Lido->Aave": {
+        "attribution_point": -0.05698044601049901,
+        "share_point": -0.0016069228757027195,
+        "attribution_ci95": [
+          -0.2613448403392825,
+          0.14704453729939168
+        ],
+        "P_attr_positive": 0.2733333333333333,
+        "p_one_minus_P": 0.7266666666666667,
+        "p_two_sided": 0.5466666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.08666666666666667
+      },
+      "Lido->Binance": {
+        "attribution_point": -6.49991938921346e-05,
+        "share_point": -3.4464436103216486e-06,
+        "attribution_ci95": [
+          -0.001058015898611675,
+          0.0008033301312143393
+        ],
+        "P_attr_positive": 0.44333333333333336,
+        "p_one_minus_P": 0.5566666666666666,
+        "p_two_sided": 0.8866666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.07047619047619048
+      },
+      "Lido->Bitfinex": {
+        "attribution_point": -0.0002302774532676466,
+        "share_point": -2.5663134455075256e-05,
+        "attribution_ci95": [
+          -0.003811541943957586,
+          0.0019266655935003577
+        ],
+        "P_attr_positive": 0.4066666666666667,
+        "p_one_minus_P": 0.5933333333333333,
+        "p_two_sided": 0.8133333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.07333333333333333
+      },
+      "Lido->Bullish": {
+        "attribution_point": -9.729427667437562e-05,
+        "share_point": -1.0609059389818546e-05,
+        "attribution_ci95": [
+          -0.0017517639632541825,
+          0.000770920151537524
+        ],
+        "P_attr_positive": 0.43333333333333335,
+        "p_one_minus_P": 0.5666666666666667,
+        "p_two_sided": 0.8666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.07142857142857142
+      },
+      "Lido->Bybit": {
+        "attribution_point": 4.006783493792909e-05,
+        "share_point": 1.8497978923661374e-06,
+        "attribution_ci95": [
+          -0.000782881140268099,
+          0.0020307749504301993
+        ],
+        "P_attr_positive": 0.5366666666666666,
+        "p_one_minus_P": 0.4633333333333334,
+        "p_two_sided": 0.9266666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.06380952380952382
+      },
+      "Lido->Coinbase": {
+        "attribution_point": -0.0001520323100034915,
+        "share_point": -1.2353533777822029e-05,
+        "attribution_ci95": [
+          -0.0033395248338849103,
+          0.0013729050171632728
+        ],
+        "P_attr_positive": 0.42333333333333334,
+        "p_one_minus_P": 0.5766666666666667,
+        "p_two_sided": 0.8466666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.07238095238095238
+      },
+      "Lido->Copper": {
+        "attribution_point": -0.00017051609856366667,
+        "share_point": -1.7362152354593613e-05,
+        "attribution_ci95": [
+          -0.004047819138408081,
+          0.0018362004267171192
+        ],
+        "P_attr_positive": 0.43333333333333335,
+        "p_one_minus_P": 0.5666666666666667,
+        "p_two_sided": 0.8666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.07190476190476192
+      },
+      "Lido->Crypto.com": {
+        "attribution_point": 6.309280178129484e-05,
+        "share_point": 4.24748969309517e-06,
+        "attribution_ci95": [
+          -0.00041314893219932534,
+          0.000881056858185757
+        ],
+        "P_attr_positive": 0.56,
+        "p_one_minus_P": 0.43999999999999995,
+        "p_two_sided": 0.88,
+        "bh_reject": false,
+        "bh_threshold": 0.06190476190476191
+      },
+      "Lido->Ethena": {
+        "attribution_point": -2.9923779596430222e-06,
+        "share_point": -2.2072634852748916e-07,
+        "attribution_ci95": [
+          -0.00014759218238626914,
+          0.0001691907973125232
+        ],
+        "P_attr_positive": 0.4666666666666667,
+        "p_one_minus_P": 0.5333333333333333,
+        "p_two_sided": 0.9333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.06761904761904762
+      },
+      "Lido->HTX": {
+        "attribution_point": -0.0005325239347797606,
+        "share_point": -9.130450215604596e-05,
+        "attribution_ci95": [
+          -0.004724546531585494,
+          0.002056656744377071
+        ],
+        "P_attr_positive": 0.36333333333333334,
+        "p_one_minus_P": 0.6366666666666667,
+        "p_two_sided": 0.7266666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.07761904761904763
+      },
+      "Lido->Kraken": {
+        "attribution_point": -0.0003184006755958535,
+        "share_point": -1.7686600799498662e-05,
+        "attribution_ci95": [
+          -0.004530310130302429,
+          0.002349253945192139
+        ],
+        "P_attr_positive": 0.4,
+        "p_one_minus_P": 0.6,
+        "p_two_sided": 0.8,
+        "bh_reject": false,
+        "bh_threshold": 0.07380952380952381
+      },
+      "Lido->MakerSky": {
+        "attribution_point": 1.9160392085382227e-05,
+        "share_point": 9.79825714747195e-07,
+        "attribution_ci95": [
+          -0.000555426381407198,
+          0.0008840838064156017
+        ],
+        "P_attr_positive": 0.5466666666666666,
+        "p_one_minus_P": 0.45333333333333337,
+        "p_two_sided": 0.9066666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.06285714285714286
+      },
+      "Lido->OKX": {
+        "attribution_point": -1.566954132670162e-05,
+        "share_point": -1.4725692427660974e-06,
+        "attribution_ci95": [
+          -0.0006747399250423669,
+          0.0004745531215095235
+        ],
+        "P_attr_positive": 0.49,
+        "p_one_minus_P": 0.51,
+        "p_two_sided": 0.98,
+        "bh_reject": false,
+        "bh_threshold": 0.06619047619047619
+      },
+      "Lido->retail": {
+        "attribution_point": -0.0012384657069368643,
+        "share_point": -8.521678824277581e-05,
+        "attribution_ci95": [
+          -0.02346525268330044,
+          0.012405959417521602
+        ],
+        "P_attr_positive": 0.43666666666666665,
+        "p_one_minus_P": 0.5633333333333334,
+        "p_two_sided": 0.8733333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.07095238095238095
+      },
+      "MakerSky->Aave": {
+        "attribution_point": 0.19165163655527095,
+        "share_point": 0.005404826050146801,
+        "attribution_ci95": [
+          -0.8215836817993607,
+          1.2518844151117159
+        ],
+        "P_attr_positive": 0.62,
+        "p_one_minus_P": 0.38,
+        "p_two_sided": 0.76,
+        "bh_reject": false,
+        "bh_threshold": 0.05666666666666667
+      },
+      "MakerSky->Binance": {
+        "attribution_point": 0.43528546933361767,
+        "share_point": 0.023080083530578072,
+        "attribution_ci95": [
+          0.0627646985004712,
+          0.9052250595599094
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.014761904761904763
+      },
+      "MakerSky->Bitfinex": {
+        "attribution_point": -0.10509316252362844,
+        "share_point": -0.011712045282254635,
+        "attribution_ci95": [
+          -0.24546393280465742,
+          -0.016181208654771757
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 0.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09857142857142859
+      },
+      "MakerSky->Bullish": {
+        "attribution_point": 0.6724020099535988,
+        "share_point": 0.07331934725519013,
+        "attribution_ci95": [
+          0.2741001998928277,
+          1.2155916371225497
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.0033333333333333335
+      },
+      "MakerSky->Bybit": {
+        "attribution_point": 0.03842760233650466,
+        "share_point": 0.0017740738405473805,
+        "attribution_ci95": [
+          -0.15682539850512142,
+          0.24276439217059415
+        ],
+        "P_attr_positive": 0.5766666666666667,
+        "p_one_minus_P": 0.42333333333333334,
+        "p_two_sided": 0.8466666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.06047619047619048
+      },
+      "MakerSky->Coinbase": {
+        "attribution_point": 1.0060141850835862,
+        "share_point": 0.08174466477627534,
+        "attribution_ci95": [
+          0.5952092359054997,
+          1.484629983354474
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.0038095238095238095
+      },
+      "MakerSky->Copper": {
+        "attribution_point": 0.2471401515845688,
+        "share_point": 0.025164104743732034,
+        "attribution_ci95": [
+          0.06508632581118037,
+          0.44546022111077865
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.015238095238095238
+      },
+      "MakerSky->Crypto.com": {
+        "attribution_point": 0.2893953898882664,
+        "share_point": 0.019482475037970064,
+        "attribution_ci95": [
+          0.012083392524203164,
+          0.6711190313680783
+        ],
+        "P_attr_positive": 0.9766666666666667,
+        "p_one_minus_P": 0.023333333333333317,
+        "p_two_sided": 0.04666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.022380952380952383
+      },
+      "MakerSky->Ethena": {
+        "attribution_point": 0.02406069785476106,
+        "share_point": 0.0017747858232247372,
+        "attribution_ci95": [
+          -0.14839214260681194,
+          0.23757837824653663
+        ],
+        "P_attr_positive": 0.6566666666666666,
+        "p_one_minus_P": 0.3433333333333334,
+        "p_two_sided": 0.6866666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.05095238095238096
+      },
+      "MakerSky->HTX": {
+        "attribution_point": -0.04476346182121915,
+        "share_point": -0.0076749706997825675,
+        "attribution_ci95": [
+          -0.15440155767109365,
+          0.0018144308927737361
+        ],
+        "P_attr_positive": 0.043333333333333335,
+        "p_one_minus_P": 0.9566666666666667,
+        "p_two_sided": 0.08666666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.09285714285714286
+      },
+      "MakerSky->Kraken": {
+        "attribution_point": 0.13428889498711527,
+        "share_point": 0.007459513309757046,
+        "attribution_ci95": [
+          0.05468204333566264,
+          0.2703084672390347
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.004285714285714286
+      },
+      "MakerSky->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09904761904761905
+      },
+      "MakerSky->OKX": {
+        "attribution_point": 0.3039131154399435,
+        "share_point": 0.028560702380449776,
+        "attribution_ci95": [
+          0.08319371590427155,
+          0.49096617917039387
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.004761904761904762
+      },
+      "MakerSky->retail": {
+        "attribution_point": 2.2603169734389983,
+        "share_point": 0.1555286931307194,
+        "attribution_ci95": [
+          1.578101832495926,
+          3.043657743232385
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.005238095238095239
+      },
+      "OKX->Aave": {
+        "attribution_point": 0.030509869134860423,
+        "share_point": 0.0008604180921727081,
+        "attribution_ci95": [
+          -0.2630817922490841,
+          0.25093744859018174
+        ],
+        "P_attr_positive": 0.55,
+        "p_one_minus_P": 0.44999999999999996,
+        "p_two_sided": 0.9,
+        "bh_reject": false,
+        "bh_threshold": 0.06238095238095239
+      },
+      "OKX->Binance": {
+        "attribution_point": 0.5497960253314567,
+        "share_point": 0.029151761506893525,
+        "attribution_ci95": [
+          0.05658071610434484,
+          1.1264818846510756
+        ],
+        "P_attr_positive": 0.9833333333333333,
+        "p_one_minus_P": 0.01666666666666672,
+        "p_two_sided": 0.03333333333333333,
+        "bh_reject": true,
+        "bh_threshold": 0.020476190476190474
+      },
+      "OKX->Bitfinex": {
+        "attribution_point": 0.12411635597533888,
+        "share_point": 0.013832073814742935,
+        "attribution_ci95": [
+          0.010519767013506032,
+          0.30979674896432374
+        ],
+        "P_attr_positive": 0.98,
+        "p_one_minus_P": 0.020000000000000018,
+        "p_two_sided": 0.04,
+        "bh_reject": true,
+        "bh_threshold": 0.02142857142857143
+      },
+      "OKX->Bullish": {
+        "attribution_point": 0.26979855475273773,
+        "share_point": 0.029419088033703952,
+        "attribution_ci95": [
+          0.05674637594387719,
+          0.5988010392714613
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.005714285714285715
+      },
+      "OKX->Bybit": {
+        "attribution_point": -0.12989060952454778,
+        "share_point": -0.005996614893439507,
+        "attribution_ci95": [
+          -0.6869299597424233,
+          0.5738387325091764
+        ],
+        "P_attr_positive": 0.2966666666666667,
+        "p_one_minus_P": 0.7033333333333334,
+        "p_two_sided": 0.5933333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.08523809523809525
+      },
+      "OKX->Coinbase": {
+        "attribution_point": 0.25593738872115424,
+        "share_point": 0.020796442391105778,
+        "attribution_ci95": [
+          -0.038531564695445115,
+          0.5607638797008583
+        ],
+        "P_attr_positive": 0.9533333333333334,
+        "p_one_minus_P": 0.046666666666666634,
+        "p_two_sided": 0.09333333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.02666666666666667
+      },
+      "OKX->Copper": {
+        "attribution_point": 0.047845291386209965,
+        "share_point": 0.00487166458472037,
+        "attribution_ci95": [
+          -0.006991810084214345,
+          0.13706917623610493
+        ],
+        "P_attr_positive": 0.9433333333333334,
+        "p_one_minus_P": 0.05666666666666664,
+        "p_two_sided": 0.11333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.027619047619047623
+      },
+      "OKX->Crypto.com": {
+        "attribution_point": 0.568848926114649,
+        "share_point": 0.03829565152258865,
+        "attribution_ci95": [
+          0.08482511159579045,
+          1.1178359308708545
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.015714285714285715
+      },
+      "OKX->Ethena": {
+        "attribution_point": 0.023239446796411656,
+        "share_point": 0.001714207998572057,
+        "attribution_ci95": [
+          -0.05828433339582122,
+          0.16094055075378239
+        ],
+        "P_attr_positive": 0.7333333333333333,
+        "p_one_minus_P": 0.2666666666666667,
+        "p_two_sided": 0.5333333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.04428571428571429
+      },
+      "OKX->HTX": {
+        "attribution_point": 0.003862727041111569,
+        "share_point": 0.0006622882962044706,
+        "attribution_ci95": [
+          -0.0033004175196438943,
+          0.015354230864876613
+        ],
+        "P_attr_positive": 0.8633333333333333,
+        "p_one_minus_P": 0.13666666666666671,
+        "p_two_sided": 0.2733333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.03571428571428571
+      },
+      "OKX->Kraken": {
+        "attribution_point": 0.3727251089262431,
+        "share_point": 0.020704228083660407,
+        "attribution_ci95": [
+          -0.11898979986616122,
+          0.8437554291041279
+        ],
+        "P_attr_positive": 0.91,
+        "p_one_minus_P": 0.08999999999999997,
+        "p_two_sided": 0.18,
+        "bh_reject": false,
+        "bh_threshold": 0.032380952380952385
+      },
+      "OKX->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.09952380952380953
+      },
+      "OKX->MakerSky": {
+        "attribution_point": -0.010044111194012828,
+        "share_point": -0.0005136365887409029,
+        "attribution_ci95": [
+          -0.09487700205882917,
+          0.031197274415453256
+        ],
+        "P_attr_positive": 0.30666666666666664,
+        "p_one_minus_P": 0.6933333333333334,
+        "p_two_sided": 0.6133333333333333,
+        "bh_reject": false,
+        "bh_threshold": 0.08238095238095239
+      },
+      "OKX->retail": {
+        "attribution_point": 0.52670892616608,
+        "share_point": 0.03624197486879856,
+        "attribution_ci95": [
+          -0.18445308886803316,
+          1.2409786640716622
+        ],
+        "P_attr_positive": 0.92,
+        "p_one_minus_P": 0.07999999999999996,
+        "p_two_sided": 0.16,
+        "bh_reject": false,
+        "bh_threshold": 0.030952380952380953
+      },
+      "retail->Aave": {
+        "attribution_point": 0.6593504932609306,
+        "share_point": 0.018594543653302344,
+        "attribution_ci95": [
+          -2.6930963455604338,
+          4.179919970809438
+        ],
+        "P_attr_positive": 0.62,
+        "p_one_minus_P": 0.38,
+        "p_two_sided": 0.76,
+        "bh_reject": false,
+        "bh_threshold": 0.05714285714285714
+      },
+      "retail->Binance": {
+        "attribution_point": 0.8824852547762347,
+        "share_point": 0.046791898259136155,
+        "attribution_ci95": [
+          0.24690314959531784,
+          1.5461615152418886
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.006190476190476191
+      },
+      "retail->Bitfinex": {
+        "attribution_point": 0.3423725236549675,
+        "share_point": 0.03815550321406705,
+        "attribution_ci95": [
+          0.18606351816883665,
+          0.47583292149520484
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.006666666666666667
+      },
+      "retail->Bullish": {
+        "attribution_point": 1.2924643767240909,
+        "share_point": 0.1409315306159419,
+        "attribution_ci95": [
+          0.7015731264900835,
+          1.789634506532289
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.007142857142857143
+      },
+      "retail->Bybit": {
+        "attribution_point": -0.0928664684997429,
+        "share_point": -0.004287334166381324,
+        "attribution_ci95": [
+          -0.9618643467170411,
+          0.8395214877983271
+        ],
+        "P_attr_positive": 0.37333333333333335,
+        "p_one_minus_P": 0.6266666666666667,
+        "p_two_sided": 0.7466666666666667,
+        "bh_reject": false,
+        "bh_threshold": 0.07571428571428572
+      },
+      "retail->Coinbase": {
+        "attribution_point": 1.1248303810828624,
+        "share_point": 0.09139919078193606,
+        "attribution_ci95": [
+          0.6839999197813101,
+          1.729962052145106
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.007619047619047619
+      },
+      "retail->Copper": {
+        "attribution_point": 0.7345309606757304,
+        "share_point": 0.07479081773417633,
+        "attribution_ci95": [
+          0.2121018112129108,
+          1.2708042294393578
+        ],
+        "P_attr_positive": 0.9933333333333333,
+        "p_one_minus_P": 0.00666666666666671,
+        "p_two_sided": 0.013333333333333334,
+        "bh_reject": true,
+        "bh_threshold": 0.016190476190476193
+      },
+      "retail->Crypto.com": {
+        "attribution_point": 0.30352727385226963,
+        "share_point": 0.020433851895336322,
+        "attribution_ci95": [
+          0.0097855468795121,
+          0.6337681108063735
+        ],
+        "P_attr_positive": 0.98,
+        "p_one_minus_P": 0.020000000000000018,
+        "p_two_sided": 0.04,
+        "bh_reject": true,
+        "bh_threshold": 0.021904761904761906
+      },
+      "retail->Ethena": {
+        "attribution_point": 0.08566794672010047,
+        "share_point": 0.00631911253203825,
+        "attribution_ci95": [
+          -0.4948700994425334,
+          0.7646126146412333
+        ],
+        "P_attr_positive": 0.6533333333333333,
+        "p_one_minus_P": 0.3466666666666667,
+        "p_two_sided": 0.6933333333333334,
+        "bh_reject": false,
+        "bh_threshold": 0.05238095238095238
+      },
+      "retail->HTX": {
+        "attribution_point": 0.059989319099814864,
+        "share_point": 0.010285537526785639,
+        "attribution_ci95": [
+          -0.09554523015816412,
+          0.06826279442887084
+        ],
+        "P_attr_positive": 0.8366666666666667,
+        "p_one_minus_P": 0.16333333333333333,
+        "p_two_sided": 0.32666666666666666,
+        "bh_reject": false,
+        "bh_threshold": 0.037142857142857144
+      },
+      "retail->Kraken": {
+        "attribution_point": 1.1304728973450615,
+        "share_point": 0.06279579279339668,
+        "attribution_ci95": [
+          0.6595556398435685,
+          1.55493967316306
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.008095238095238096
+      },
+      "retail->Lido": {
+        "attribution_point": 0.0,
+        "share_point": 0.0,
+        "attribution_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_attr_positive": 0.0,
+        "p_one_minus_P": 1.0,
+        "p_two_sided": 1.0,
+        "bh_reject": false,
+        "bh_threshold": 0.1
+      },
+      "retail->MakerSky": {
+        "attribution_point": -0.14766552508120512,
+        "share_point": -0.0075513318313874854,
+        "attribution_ci95": [
+          -0.7615304721287995,
+          0.5599349294623416
+        ],
+        "P_attr_positive": 0.36,
+        "p_one_minus_P": 0.64,
+        "p_two_sided": 0.72,
+        "bh_reject": false,
+        "bh_threshold": 0.07952380952380952
+      },
+      "retail->OKX": {
+        "attribution_point": 0.7972038460535433,
+        "share_point": 0.07491845737136177,
+        "attribution_ci95": [
+          0.32208185120585603,
+          1.1221244195453688
+        ],
+        "P_attr_positive": 1.0,
+        "p_one_minus_P": 0.0,
+        "p_two_sided": 0.0,
+        "bh_reject": true,
+        "bh_threshold": 0.008571428571428572
+      }
+    },
+    "p_definition": "1 - P*(attribution > 0), stored coefficient-bootstrap draws (24 h)"
+  }
+}

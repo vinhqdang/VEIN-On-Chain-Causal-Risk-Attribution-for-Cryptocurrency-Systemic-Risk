@@ -1,0 +1,435 @@
+{
+  "generated": "2026-12-08",
+  "label_fingerprints": {
+    "e2025": "01a146143068",
+    "eftx_ext": "02390ac46ff0",
+    "esvb_ext": "843694a512bc"
+  },
+  "bq_source": "bigquery-public-data.crypto_ethereum",
+  "bq_project": "vein-bq2-12072322",
+  "bq_dataset": "vein",
+  "extracts": {
+    "core_daily": {
+      "window": [
+        "2025-01-01",
+        "2026-06-30"
+      ],
+      "tokens": [
+        "USDe",
+        "sUSDe",
+        "wBETH"
+      ],
+      "bucket": "day",
+      "epoch": "e2025"
+    },
+    "oct25_hourly": {
+      "window": [
+        "2025-09-15",
+        "2025-10-25"
+      ],
+      "tokens": [
+        "USDe",
+        "sUSDe",
+        "wBETH",
+        "USDC",
+        "USDT",
+        "WETH"
+      ],
+      "bucket": "hour",
+      "epoch": "e2025"
+    },
+    "ftx_hourly": {
+      "window": [
+        "2022-11-01",
+        "2022-11-16"
+      ],
+      "tokens": [
+        "USDC",
+        "USDT",
+        "WETH"
+      ],
+      "bucket": "hour",
+      "epoch": "eftx"
+    },
+    "svb_hourly": {
+      "window": [
+        "2023-03-01",
+        "2023-03-16"
+      ],
+      "tokens": [
+        "USDC",
+        "USDT",
+        "WETH"
+      ],
+      "bucket": "hour",
+      "epoch": "esvb"
+    },
+    "oct25_lido": {
+      "window": [
+        "2025-09-15",
+        "2025-10-25"
+      ],
+      "tokens": [
+        "stETH"
+      ],
+      "bucket": "hour",
+      "epoch": "e2025"
+    },
+    "ftx_ext": {
+      "window": [
+        "2022-10-01",
+        "2022-11-16"
+      ],
+      "tokens": [
+        "USDC",
+        "USDT",
+        "WETH"
+      ],
+      "bucket": "hour",
+      "epoch": "eftx_ext"
+    },
+    "svb_ext": {
+      "window": [
+        "2023-02-01",
+        "2023-03-16"
+      ],
+      "tokens": [
+        "USDC",
+        "USDT",
+        "WETH"
+      ],
+      "bucket": "hour",
+      "epoch": "esvb_ext"
+    }
+  },
+  "episodes": {
+    "oct25": [
+      "2025-09-15",
+      "2025-10-25"
+    ],
+    "ftx": [
+      "2022-10-01",
+      "2022-11-16"
+    ],
+    "svb": [
+      "2023-02-01",
+      "2023-03-16"
+    ]
+  },
+  "price_margin_days": 0,
+  "total_bytes": 21512978,
+  "total_rows": 1661261,
+  "size_limit_mb": 50,
+  "commit_ready": true,
+  "files": {
+    "flows_raw_oct25.csv.gz": {
+      "sha256": "5f1eef72602b1a9861b9f1a19821f6a41d028fd3695931fc474713a1dbfbea76",
+      "bytes": 3099098,
+      "rows": 235819,
+      "kind": "flows_raw",
+      "extract": "oct25_hourly",
+      "window": [
+        "2025-09-15",
+        "2025-10-25"
+      ],
+      "requests": [
+        "hour|USDe,sUSDe,wBETH,USDC,USDT|2025-09-15|2025-10-25",
+        "day|USDC,USDT,WETH|2025-10-01|2025-10-22"
+      ],
+      "epoch": "e2025",
+      "label_fingerprint": "01a146143068",
+      "sql_hashes": [
+        "62356afbb563a3fa",
+        "a9c8ce594435d706"
+      ]
+    },
+    "flows_raw_ftx_ext.csv.gz": {
+      "sha256": "563e07680b523681bf18a7f3b3c0496670870529add2513c6f208983565e0a49",
+      "bytes": 2854625,
+      "rows": 229897,
+      "kind": "flows_raw",
+      "extract": "ftx_ext",
+      "window": [
+        "2022-10-01",
+        "2022-11-16"
+      ],
+      "requests": [
+        "hour|USDC,USDT,WETH|2022-10-01|2022-11-16",
+        "day|USDC,USDT,WETH|2022-10-01|2022-11-16"
+      ],
+      "epoch": "eftx_ext",
+      "label_fingerprint": "02390ac46ff0",
+      "sql_hashes": [
+        "40bf191fad154638",
+        "3450ae6ebfa20048"
+      ]
+    },
+    "flows_raw_svb_ext.csv.gz": {
+      "sha256": "f66d59b6e7d5a638bd8d204e3a0501c9581f02bb0cb4e3704843cf16013012d7",
+      "bytes": 2853313,
+      "rows": 229636,
+      "kind": "flows_raw",
+      "extract": "svb_ext",
+      "window": [
+        "2023-02-01",
+        "2023-03-16"
+      ],
+      "requests": [
+        "hour|USDC,USDT,WETH|2023-02-01|2023-03-16",
+        "day|USDC,USDT,WETH|2023-02-01|2023-03-16"
+      ],
+      "epoch": "esvb_ext",
+      "label_fingerprint": "843694a512bc",
+      "sql_hashes": [
+        "6919a211d889519c",
+        "204d49ffddc90baa"
+      ]
+    },
+    "flows_raw_core_daily.csv.gz": {
+      "sha256": "9cb0fcf541facb60f03589e6fbfa257a26c8221014fe18c6b2438a4758b4b598",
+      "bytes": 218024,
+      "rows": 16031,
+      "kind": "flows_raw",
+      "extract": "core_daily",
+      "window": [
+        "2025-01-01",
+        "2026-06-30"
+      ],
+      "requests": [
+        "day|USDe,sUSDe,wBETH|2025-01-01|2026-06-30"
+      ],
+      "epoch": "e2025",
+      "label_fingerprint": "01a146143068",
+      "sql_hashes": [
+        "a3c0b71fbeb88e37"
+      ]
+    },
+    "lido_oct25.csv.gz": {
+      "sha256": "813f24cf3940a378630e5cf345b8eac94dc1e29e8dca1762a9d90e34b9f117c8",
+      "bytes": 33237,
+      "rows": 960,
+      "kind": "lido_raw",
+      "extract": "oct25_lido",
+      "window": [
+        "2025-09-15",
+        "2025-10-25"
+      ]
+    },
+    "eth_daily.csv.gz": {
+      "sha256": "af0a526f34e762a3747e6ae1ba3398e5d4b5a2f3b16aa96c87482bde58641a61",
+      "bytes": 5474,
+      "rows": 552,
+      "kind": "eth_daily",
+      "requests": [
+        [
+          "2025-09-14",
+          "2025-10-25"
+        ],
+        [
+          "2022-09-30",
+          "2022-11-16"
+        ],
+        [
+          "2023-01-31",
+          "2023-03-16"
+        ],
+        [
+          "2024-12-31",
+          "2026-06-30"
+        ],
+        [
+          "2025-09-30",
+          "2025-10-22"
+        ]
+      ]
+    },
+    "prices_hourly_oct25.csv.gz": {
+      "sha256": "d625f8d5c3dfa4b307a3ee71763f972b872fac53a6ea026f9c1f0343c560f05a",
+      "bytes": 66459,
+      "rows": 6947,
+      "kind": "prices_hourly",
+      "episode": "oct25",
+      "window": [
+        "2025-09-15",
+        "2025-10-25"
+      ],
+      "assets_without_quotes": []
+    },
+    "prices_daily_oct25.csv.gz": {
+      "sha256": "59bc8ae65322f5de4c363bd32a87aae7a9d9b6825dc5054a25e15d1817e473b7",
+      "bytes": 3065,
+      "rows": 286,
+      "kind": "prices_daily",
+      "episode": "oct25",
+      "window": [
+        "2025-09-15",
+        "2025-10-25"
+      ],
+      "assets_without_quotes": []
+    },
+    "prices_hourly_ftx.csv.gz": {
+      "sha256": "7447b86c6c06bfaa173e8450485983504b15b8a90f5816162111947eaa36e880",
+      "bytes": 61746,
+      "rows": 6273,
+      "kind": "prices_hourly",
+      "episode": "ftx",
+      "window": [
+        "2022-10-01",
+        "2022-11-16"
+      ],
+      "assets_without_quotes": [
+        "USDe",
+        "ENA"
+      ]
+    },
+    "prices_daily_ftx.csv.gz": {
+      "sha256": "084a781e96122f87d2250ead229cf55475f342d188f3e7102d237716a72e99e1",
+      "bytes": 2911,
+      "rows": 268,
+      "kind": "prices_daily",
+      "episode": "ftx",
+      "window": [
+        "2022-10-01",
+        "2022-11-16"
+      ],
+      "assets_without_quotes": [
+        "USDe",
+        "ENA"
+      ]
+    },
+    "prices_hourly_svb.csv.gz": {
+      "sha256": "0887cee51e00f8eeb9a8a86fc84fb96111c96adc83e15fb798e16a34b0b01386",
+      "bytes": 44480,
+      "rows": 5934,
+      "kind": "prices_hourly",
+      "episode": "svb",
+      "window": [
+        "2023-02-01",
+        "2023-03-16"
+      ],
+      "assets_without_quotes": [
+        "USDe",
+        "ENA"
+      ]
+    },
+    "prices_daily_svb.csv.gz": {
+      "sha256": "b5a359888542d7fe251c9e9113fe51f5935c3eb448322915c4526830c0bc5dd5",
+      "bytes": 2058,
+      "rows": 239,
+      "kind": "prices_daily",
+      "episode": "svb",
+      "window": [
+        "2023-02-01",
+        "2023-03-16"
+      ],
+      "assets_without_quotes": [
+        "USDe",
+        "ENA"
+      ]
+    },
+    "retail_split_oct25.csv.gz": {
+      "sha256": "400c5852c090ea3084bb4337c7feb4d451dffdea88c38bd60e23affdf3f9991e",
+      "bytes": 4453377,
+      "rows": 333132,
+      "kind": "retail_split",
+      "episode": "oct25",
+      "extract": "oct25_hourly",
+      "window": [
+        "2025-09-15",
+        "2025-10-25"
+      ],
+      "fit_end": "2025-10-10",
+      "requests": [
+        "hour|USDe,sUSDe,wBETH,USDC,USDT|2025-09-15|2025-10-25|fit=2025-10-10"
+      ],
+      "label_fingerprint": "01a146143068",
+      "sql_hash": "c697089ebae4fe59",
+      "usd_per_unit": {
+        "USDe": 1.0,
+        "sUSDe": 1.0,
+        "wBETH": 4200.972241024306,
+        "USDC": 1.0,
+        "USDT": 1.0
+      },
+      "size_threshold": 10000.0,
+      "billed_bytes": 1893728256,
+      "dry_run_gib": 1.7630292000249028
+    },
+    "retail_split_ftx.csv.gz": {
+      "sha256": "a37e418b86ecdabe6b503973d0ed67c316f5d3686d6d743a1d6b2070233d69f9",
+      "bytes": 3649538,
+      "rows": 292572,
+      "kind": "retail_split",
+      "episode": "ftx",
+      "extract": "ftx_ext",
+      "window": [
+        "2022-10-01",
+        "2022-11-16"
+      ],
+      "fit_end": "2022-11-08",
+      "requests": [
+        "hour|USDC,USDT,WETH|2022-10-01|2022-11-16|fit=2022-11-08"
+      ],
+      "label_fingerprint": "02390ac46ff0",
+      "sql_hash": "8c2e3faaaf7f08cc",
+      "usd_per_unit": {
+        "USDC": 1.0,
+        "USDT": 1.0,
+        "WETH": 1383.5274605948998
+      },
+      "size_threshold": 10000.0,
+      "billed_bytes": 809500672,
+      "dry_run_gib": 0.753135041333735
+    },
+    "retail_split_svb.csv.gz": {
+      "sha256": "3b4f020060072a0b26c1665d9851e127fce533976eaabd44f5d9a35ce5b1a3fa",
+      "bytes": 3596710,
+      "rows": 286923,
+      "kind": "retail_split",
+      "episode": "svb",
+      "extract": "svb_ext",
+      "window": [
+        "2023-02-01",
+        "2023-03-16"
+      ],
+      "fit_end": "2023-03-10",
+      "requests": [
+        "hour|USDC,USDT,WETH|2023-02-01|2023-03-16|fit=2023-03-10"
+      ],
+      "label_fingerprint": "843694a512bc",
+      "sql_hash": "a4955fe7670d580f",
+      "usd_per_unit": {
+        "USDC": 1.0,
+        "USDT": 1.0,
+        "WETH": 1615.8201474914115
+      },
+      "size_threshold": 10000.0,
+      "billed_bytes": 883949568,
+      "dry_run_gib": 0.8226490011438727
+    },
+    "labelled_edges_oct25.csv.gz": {
+      "sha256": "1d54c68c965f905522ea9d23ae71a3a41190ff63e4bcc8fe6d5b360dc3c4f712",
+      "bytes": 568863,
+      "rows": 15792,
+      "kind": "labelled_edges",
+      "requests": [
+        "edges|USDe|2025-10-08|2025-10-14"
+      ],
+      "extracts": [
+        "oct25_hourly"
+      ],
+      "windows": [
+        [
+          "USDe",
+          "2025-10-08",
+          "2025-10-14"
+        ]
+      ],
+      "label_fingerprint": "77b961b160fd",
+      "sql_hashes": [
+        "f57848649ea42bc0"
+      ],
+      "billed_bytes": 1884291072
+    }
+  }
+}

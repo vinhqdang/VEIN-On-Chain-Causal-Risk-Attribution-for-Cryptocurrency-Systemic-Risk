@@ -1,0 +1,2762 @@
+{
+  "spec": "daily (results/results.json)",
+  "source": "results/results.json",
+  "T": 7,
+  "n_entities": 15,
+  "spectral_radius": 0.569088134199252,
+  "bounds": [
+    {
+      "entity": "FalconX",
+      "stored_E": 0.0,
+      "B_plus_per_unit": 0.05758700643666749,
+      "implied_min_s_star": 0.0,
+      "infinite_horizon_multiplier": 0.014108423027691441,
+      "status": "bounded"
+    },
+    {
+      "entity": "Binance",
+      "stored_E": 0.0012728716529109008,
+      "B_plus_per_unit": 0.004612642902083227,
+      "implied_min_s_star": 0.2759527845383454,
+      "infinite_horizon_multiplier": 0.0009323236455148516,
+      "status": "bounded"
+    },
+    {
+      "entity": "HTX",
+      "stored_E": 0.0,
+      "B_plus_per_unit": 0.0,
+      "implied_min_s_star": null,
+      "infinite_horizon_multiplier": 0.0,
+      "status": "zero_predicted_zero_observed"
+    },
+    {
+      "entity": "Bitfinex",
+      "stored_E": 0.0,
+      "B_plus_per_unit": 0.0,
+      "implied_min_s_star": null,
+      "infinite_horizon_multiplier": 0.0,
+      "status": "zero_predicted_zero_observed"
+    },
+    {
+      "entity": "Aave",
+      "stored_E": 6.456698135864283,
+      "B_plus_per_unit": 3.906200476829818,
+      "implied_min_s_star": 1.6529356785866736,
+      "infinite_horizon_multiplier": 0.682231344849381,
+      "status": "bounded"
+    },
+    {
+      "entity": "Coinbase",
+      "stored_E": 0.0,
+      "B_plus_per_unit": 0.0,
+      "implied_min_s_star": null,
+      "infinite_horizon_multiplier": 0.0,
+      "status": "zero_predicted_zero_observed"
+    },
+    {
+      "entity": "Lido",
+      "stored_E": 6.678017217259387,
+      "B_plus_per_unit": 3.1510772779152907,
+      "implied_min_s_star": 2.11928068666011,
+      "infinite_horizon_multiplier": 0.6746856084464151,
+      "status": "bounded"
+    },
+    {
+      "entity": "Copper",
+      "stored_E": 0.001552319622459386,
+      "B_plus_per_unit": 0.3653053941656607,
+      "implied_min_s_star": 0.004249375035933446,
+      "infinite_horizon_multiplier": 0.060874691796470586,
+      "status": "bounded"
+    },
+    {
+      "entity": "MakerSky",
+      "stored_E": 1.1611443466521738,
+      "B_plus_per_unit": 1.7804804122408564,
+      "implied_min_s_star": 0.6521522723132878,
+      "infinite_horizon_multiplier": 0.37275473661284064,
+      "status": "bounded"
+    },
+    {
+      "entity": "Kraken",
+      "stored_E": 0.0,
+      "B_plus_per_unit": 0.0,
+      "implied_min_s_star": null,
+      "infinite_horizon_multiplier": 0.0,
+      "status": "zero_predicted_zero_observed"
+    },
+    {
+      "entity": "Bybit",
+      "stored_E": 0.024047023302229853,
+      "B_plus_per_unit": 0.03429686072696684,
+      "implied_min_s_star": 0.7011435680269776,
+      "infinite_horizon_multiplier": 0.006810941881109327,
+      "status": "bounded"
+    },
+    {
+      "entity": "OKX",
+      "stored_E": 0.0,
+      "B_plus_per_unit": 0.0,
+      "implied_min_s_star": null,
+      "infinite_horizon_multiplier": 0.0,
+      "status": "zero_predicted_zero_observed"
+    },
+    {
+      "entity": "Ceffu",
+      "stored_E": 0.019239495197723944,
+      "B_plus_per_unit": 0.0369064070059011,
+      "implied_min_s_star": 0.5213050187911186,
+      "infinite_horizon_multiplier": 0.009053075286621125,
+      "status": "bounded"
+    },
+    {
+      "entity": "Ethena",
+      "stored_E": 0.04073836160752542,
+      "B_plus_per_unit": 0.24281541568561818,
+      "implied_min_s_star": 0.16777502158376484,
+      "infinite_horizon_multiplier": 0.04127757331794823,
+      "status": "bounded"
+    },
+    {
+      "entity": "retail",
+      "stored_E": 8.283584111224032,
+      "B_plus_per_unit": 4.41425186509807,
+      "implied_min_s_star": 1.876554479530134,
+      "infinite_horizon_multiplier": 0.7367495765686658,
+      "status": "bounded"
+    }
+  ],
+  "n_zero_predicted": 5,
+  "n_violations": 0,
+  "shapley_verification": {
+    "seed": 7,
+    "synthetic": true,
+    "targets": [
+      {
+        "target": "Bitfinex",
+        "players": [
+          "Binance",
+          "HTX",
+          "retail"
+        ],
+        "p": 3,
+        "phi_closed_form": {
+          "Binance": 0.0,
+          "HTX": 0.0,
+          "retail": 0.0
+        },
+        "phi_subsets": {
+          "Binance": 0.0,
+          "HTX": 0.0,
+          "retail": 0.0
+        },
+        "max_abs_diff_closed_vs_subsets": 0.0,
+        "efficiency_residual": 0.0,
+        "max_abs_diff_subsets_vs_permutations": 0.0,
+        "hinge_max_abs_diff_vs_linear": 0.0
+      },
+      {
+        "target": "Aave",
+        "players": [
+          "HTX",
+          "retail",
+          "Ethena",
+          "Lido"
+        ],
+        "p": 4,
+        "phi_closed_form": {
+          "HTX": 0.0,
+          "retail": 1.4446258643131973,
+          "Ethena": -0.08358621284953605,
+          "Lido": -0.2882391061684428
+        },
+        "phi_subsets": {
+          "HTX": 0.0,
+          "retail": 1.4446258643131968,
+          "Ethena": -0.08358621284953606,
+          "Lido": -0.2882391061684427
+        },
+        "max_abs_diff_closed_vs_subsets": 4.440892098500626e-16,
+        "efficiency_residual": 0.0,
+        "max_abs_diff_subsets_vs_permutations": 2.220446049250313e-16,
+        "hinge_max_abs_diff_vs_linear": 0.009797948609346505
+      },
+      {
+        "target": "Bybit",
+        "players": [
+          "Binance",
+          "Coinbase",
+          "Copper",
+          "HTX",
+          "OKX",
+          "retail"
+        ],
+        "p": 6,
+        "phi_closed_form": {
+          "Binance": -0.0008808498600656849,
+          "Coinbase": 0.0,
+          "Copper": 0.13579027400766225,
+          "HTX": 0.0,
+          "OKX": 0.0,
+          "retail": 0.11893489741568464
+        },
+        "phi_subsets": {
+          "Binance": -0.0008808498600656723,
+          "Coinbase": 0.0,
+          "Copper": 0.1357902740076623,
+          "HTX": 0.0,
+          "OKX": 0.0,
+          "retail": 0.11893489741568465
+        },
+        "max_abs_diff_closed_vs_subsets": 5.551115123125783e-17,
+        "efficiency_residual": 0.0,
+        "max_abs_diff_subsets_vs_permutations": 9.71445146547012e-16,
+        "hinge_max_abs_diff_vs_linear": 0.02861099379512011
+      },
+      {
+        "target": "OKX",
+        "players": [
+          "Binance",
+          "Bybit",
+          "Coinbase",
+          "Copper",
+          "Kraken",
+          "retail"
+        ],
+        "p": 6,
+        "phi_closed_form": {
+          "Binance": 0.0,
+          "Bybit": 0.0,
+          "Coinbase": 0.0,
+          "Copper": 0.0,
+          "Kraken": 0.0,
+          "retail": 0.0
+        },
+        "phi_subsets": {
+          "Binance": 0.0,
+          "Bybit": 0.0,
+          "Coinbase": 0.0,
+          "Copper": 0.0,
+          "Kraken": 0.0,
+          "retail": 0.0
+        },
+        "max_abs_diff_closed_vs_subsets": 0.0,
+        "efficiency_residual": 0.0,
+        "max_abs_diff_subsets_vs_permutations": 0.0,
+        "hinge_max_abs_diff_vs_linear": 0.0
+      }
+    ],
+    "skipped": [
+      {
+        "target": "Crypto.com",
+        "reason": "not an entity"
+      }
+    ],
+    "walk_vs_subsets_max": 4.440892098500626e-16,
+    "subsets_vs_permutations_max": 9.71445146547012e-16,
+    "efficiency_max": 0.0
+  },
+  "evaluation_counts": [
+    {
+      "p": 3,
+      "subsets": 8,
+      "permutations": 18
+    },
+    {
+      "p": 4,
+      "subsets": 16,
+      "permutations": 96
+    },
+    {
+      "p": 5,
+      "subsets": 32,
+      "permutations": 600
+    },
+    {
+      "p": 6,
+      "subsets": 64,
+      "permutations": 4320
+    },
+    {
+      "p": 7,
+      "subsets": 128,
+      "permutations": 35280
+    },
+    {
+      "p": 8,
+      "subsets": 256,
+      "permutations": 322560
+    },
+    {
+      "p": 9,
+      "subsets": 512,
+      "permutations": 3265920
+    },
+    {
+      "p": 10,
+      "subsets": 1024,
+      "permutations": 36288000
+    },
+    {
+      "p": 11,
+      "subsets": 2048,
+      "permutations": 439084800
+    },
+    {
+      "p": 12,
+      "subsets": 4096,
+      "permutations": 5748019200
+    },
+    {
+      "p": 13,
+      "subsets": 8192,
+      "permutations": 80951270400
+    }
+  ],
+  "retail_subset_timing_seconds": {
+    "target": "retail",
+    "p": 13,
+    "n_evaluations": 8192,
+    "seconds": 0.22306021900021733,
+    "machine_dependent": true,
+    "closed_vs_subsets_max": 3.3861802251067274e-15
+  },
+  "certified_radius": {
+    "Lambda": {
+      "FalconX": 0.05758700643666748,
+      "Binance": 0.004612642902083226,
+      "HTX": 0.0,
+      "Bitfinex": 0.0,
+      "Aave": 3.906200476829818,
+      "Coinbase": 0.0,
+      "Lido": 3.151077277915291,
+      "Copper": 0.36530539416566066,
+      "MakerSky": 1.7804804122408562,
+      "Kraken": 0.0,
+      "Bybit": 0.034296860726966846,
+      "OKX": 0.0,
+      "Ceffu": 0.0369064070059011,
+      "Ethena": 0.2428154156856182,
+      "retail": 4.414251865098069
+    },
+    "ranking": [
+      "retail",
+      "Aave",
+      "Lido",
+      "MakerSky",
+      "Copper"
+    ],
+    "pairs": [
+      {
+        "pair": [
+          "retail",
+          "Aave"
+        ],
+        "gap": 0.5080513882682509,
+        "eps_star": 0.047482805767256824,
+        "at_least_one": false
+      },
+      {
+        "pair": [
+          "Aave",
+          "Lido"
+        ],
+        "gap": 0.7551231989145268,
+        "eps_star": 0.06430951208351164,
+        "at_least_one": false
+      },
+      {
+        "pair": [
+          "Lido",
+          "MakerSky"
+        ],
+        "gap": 1.370596865674435,
+        "eps_star": 0.13370338488861455,
+        "at_least_one": false
+      },
+      {
+        "pair": [
+          "MakerSky",
+          "Copper"
+        ],
+        "gap": 1.4151750180751956,
+        "eps_star": 0.3050270553496393,
+        "at_least_one": false
+      }
+    ]
+  },
+  "hourly": {
+    "generated": "2026-12-08",
+    "spec": {
+      "specification": "main",
+      "own_lag": true,
+      "graph_window": "fit",
+      "topk_window": "fit",
+      "retail_mode": "aggregate"
+    },
+    "shapley_identities": {
+      "targets": [
+        {
+          "target": "Bitfinex",
+          "players": [
+            "Binance",
+            "Coinbase",
+            "Crypto.com",
+            "HTX",
+            "Kraken",
+            "retail"
+          ],
+          "p": 6,
+          "phi_closed_form": {
+            "Binance": 1.2926141834129692,
+            "Coinbase": 0.897547217286744,
+            "Crypto.com": 0.98829049396949,
+            "HTX": 0.12835551628589018,
+            "Kraken": 0.7922836645280227,
+            "retail": 2.222908733687456
+          },
+          "phi_subsets": {
+            "Binance": 1.29261418341297,
+            "Coinbase": 0.8975472172867442,
+            "Crypto.com": 0.9882904939694923,
+            "HTX": 0.1283555162858903,
+            "Kraken": 0.7922836645280221,
+            "retail": 2.222908733687457
+          },
+          "max_abs_diff_closed_vs_subsets": 2.3314683517128287e-15,
+          "efficiency_residual": 0.0,
+          "max_abs_diff_subsets_vs_permutations": 1.0658141036401503e-14,
+          "hinge_max_abs_diff_vs_linear": 1.6956609652007137
+        },
+        {
+          "target": "Aave",
+          "players": [
+            "HTX",
+            "retail",
+            "Ethena",
+            "Lido"
+          ],
+          "p": 4,
+          "phi_closed_form": {
+            "HTX": 0.30257938905326365,
+            "retail": 0.6008393136886256,
+            "Ethena": -1.4269267203635743,
+            "Lido": -0.10343150421690468
+          },
+          "phi_subsets": {
+            "HTX": 0.3025793890532634,
+            "retail": 0.600839313688626,
+            "Ethena": -1.426926720363574,
+            "Lido": -0.10343150421690465
+          },
+          "max_abs_diff_closed_vs_subsets": 3.3306690738754696e-16,
+          "efficiency_residual": 0.0,
+          "max_abs_diff_subsets_vs_permutations": 2.220446049250313e-16,
+          "hinge_max_abs_diff_vs_linear": 0.48932801160000683
+        },
+        {
+          "target": "Bybit",
+          "players": [
+            "Binance",
+            "Bitfinex",
+            "Bullish",
+            "Coinbase",
+            "Copper",
+            "Crypto.com",
+            "Kraken",
+            "OKX",
+            "retail"
+          ],
+          "p": 9,
+          "phi_closed_form": {
+            "Binance": 1.853597141246541,
+            "Bitfinex": -0.3396096540671739,
+            "Bullish": 0.004085566978814292,
+            "Coinbase": 0.3481639929091792,
+            "Copper": -0.4713753655139742,
+            "Crypto.com": 0.827511512196859,
+            "Kraken": 0.4533499792509968,
+            "OKX": -0.3103581233481808,
+            "retail": -0.3246197684756072
+          },
+          "phi_subsets": {
+            "Binance": 1.8535971412465504,
+            "Bitfinex": -0.3396096540671733,
+            "Bullish": 0.004085566978816239,
+            "Coinbase": 0.34816399290917804,
+            "Copper": -0.47137536551397796,
+            "Crypto.com": 0.8275115121968637,
+            "Kraken": 0.4533499792509954,
+            "OKX": -0.31035812334818014,
+            "retail": -0.32461976847560653
+          },
+          "max_abs_diff_closed_vs_subsets": 9.325873406851315e-15,
+          "efficiency_residual": 4.440892098500626e-16,
+          "hinge_max_abs_diff_vs_linear": 1.3761629160775195
+        },
+        {
+          "target": "Crypto.com",
+          "players": [
+            "Binance",
+            "Bybit",
+            "HTX",
+            "Kraken",
+            "OKX",
+            "retail"
+          ],
+          "p": 6,
+          "phi_closed_form": {
+            "Binance": 0.5952869273000887,
+            "Bybit": 0.8812866940121185,
+            "HTX": 0.09432556141302588,
+            "Kraken": 0.4434885596518626,
+            "OKX": 1.041808240344693,
+            "retail": 1.1193668495414495
+          },
+          "phi_subsets": {
+            "Binance": 0.5952869273000888,
+            "Bybit": 0.8812866940121171,
+            "HTX": 0.094325561413026,
+            "Kraken": 0.4434885596518639,
+            "OKX": 1.0418082403446918,
+            "retail": 1.11936684954145
+          },
+          "max_abs_diff_closed_vs_subsets": 1.3322676295501878e-15,
+          "efficiency_residual": 0.0,
+          "max_abs_diff_subsets_vs_permutations": 1.887379141862766e-15,
+          "hinge_max_abs_diff_vs_linear": 0.5693919279531521
+        },
+        {
+          "target": "OKX",
+          "players": [
+            "Binance",
+            "Bybit",
+            "Coinbase",
+            "Copper",
+            "HTX",
+            "Kraken",
+            "retail"
+          ],
+          "p": 7,
+          "phi_closed_form": {
+            "Binance": 0.8424292661391302,
+            "Bybit": 1.1643552561434904,
+            "Coinbase": 0.11453827447928878,
+            "Copper": -0.012820549531722757,
+            "HTX": -0.1324659732532525,
+            "Kraken": 0.6516771648741488,
+            "retail": 1.135026096178637
+          },
+          "phi_subsets": {
+            "Binance": 0.8424292661391293,
+            "Bybit": 1.1643552561434938,
+            "Coinbase": 0.11453827447928876,
+            "Copper": -0.012820549531722736,
+            "HTX": -0.13246597325325202,
+            "Kraken": 0.6516771648741484,
+            "retail": 1.1350260961786374
+          },
+          "max_abs_diff_closed_vs_subsets": 3.3306690738754696e-15,
+          "efficiency_residual": 0.0,
+          "max_abs_diff_subsets_vs_permutations": 2.353672812205332e-14,
+          "hinge_max_abs_diff_vs_linear": 0.7815581033455956
+        }
+      ],
+      "skipped": [],
+      "walk_vs_subsets_max": 9.325873406851315e-15,
+      "subsets_vs_permutations_max": 2.353672812205332e-14,
+      "efficiency_max": 4.440892098500626e-16,
+      "deviation_path": "observed Oct event stress minus fit-window pre-crisis median (main spec)",
+      "synthetic": false
+    },
+    "exact_subset_timing": {
+      "target": "retail",
+      "p": 13,
+      "n_evaluations": 8192,
+      "seconds": 0.6372967650004284,
+      "machine_dependent": true,
+      "closed_vs_subsets_max": 4.263256414560601e-14,
+      "deviation_path": "observed Oct event stress minus fit-window pre-crisis median (main spec)"
+    },
+    "source": {
+      "A": "results/hourly_scm_export.json (diagonal rho)",
+      "exported_risk_recomputed": "vein/episode_fit fit, 2000 shock paths, seed 7, 24 h blocks",
+      "exported_risk_stored": "results/final_results.json oc_covar_ranking"
+    },
+    "entities": [
+      "Aave",
+      "Binance",
+      "Bitfinex",
+      "Bullish",
+      "Bybit",
+      "Coinbase",
+      "Copper",
+      "Crypto.com",
+      "Ethena",
+      "HTX",
+      "Kraken",
+      "Lido",
+      "MakerSky",
+      "OKX",
+      "retail"
+    ],
+    "T": 48,
+    "n_entities": 15,
+    "export_vs_fit_max_abs_diff": 0.0,
+    "rho_diag": {
+      "Aave": 0.7664067270758492,
+      "Binance": 0.29359124074280163,
+      "Bitfinex": 0.16219206790879157,
+      "Bullish": 0.14479106243638765,
+      "Bybit": 0.13206877280103171,
+      "Coinbase": -0.22418341563932964,
+      "Copper": 0.15485755149737004,
+      "Crypto.com": 0.007796339699369144,
+      "Ethena": 0.2538926237496035,
+      "HTX": -0.002810245825920121,
+      "Kraken": 0.08032175019645653,
+      "Lido": 0.22451653946932287,
+      "MakerSky": 0.22465471629086742,
+      "OKX": 0.035093045224452495,
+      "retail": 0.012883536832991451
+    },
+    "spectral_radius": 0.7678858236279298,
+    "spectral_radius_export": 0.7678858236279298,
+    "multipliers": {
+      "finite_horizon_T": 48,
+      "infinite_horizon_per_entity": {
+        "Aave": 0.10051521871176514,
+        "Binance": 1.1395522819631883,
+        "Bitfinex": 0.5563289714286677,
+        "Bullish": 0.5953206709335653,
+        "Bybit": 0.4884507450458701,
+        "Coinbase": 1.0062143993796189,
+        "Copper": 0.20079998966318785,
+        "Crypto.com": 0.7217110344358817,
+        "Ethena": 0.028389153546764398,
+        "HTX": 0.3057817860698555,
+        "Kraken": 0.8774496182251139,
+        "Lido": 0.06336076587796674,
+        "MakerSky": 1.0149085329225693,
+        "OKX": 0.5821028444596883,
+        "retail": 1.5890740220433772
+      },
+      "inverse_diag": {
+        "Aave": 4.3008814046522055,
+        "Binance": 1.5038268526733238,
+        "Bitfinex": 1.2532156434973027,
+        "Bullish": 1.236169273809165,
+        "Bybit": 1.184673202848882,
+        "Coinbase": 0.8803240479949456,
+        "Copper": 1.1822027212530977,
+        "Crypto.com": 1.032818327820911,
+        "Ethena": 1.340353645080254,
+        "HTX": 1.0064106264355623,
+        "Kraken": 1.1659525608736332,
+        "Lido": 1.2895181533796767,
+        "MakerSky": 1.2808611479283232,
+        "OKX": 1.0597928704469586,
+        "retail": 1.1303227547026937
+      },
+      "inverse_max_abs": 4.3008814046522055
+    },
+    "certified_radius": {
+      "Lambda": {
+        "Aave": 4.648021146902603,
+        "Binance": 52.736367438893936,
+        "Bitfinex": 25.635333622832544,
+        "Bullish": 27.45527722406029,
+        "Bybit": 22.39232622143959,
+        "Coinbase": 46.30376087370987,
+        "Copper": 9.300393223275178,
+        "Crypto.com": 33.09015321879182,
+        "Ethena": 1.3286035776341243,
+        "HTX": 13.859178026581471,
+        "Kraken": 40.48825823256517,
+        "Lido": 2.7582909295373543,
+        "MakerSky": 46.38182626126344,
+        "OKX": 26.739769344426165,
+        "retail": 73.6668950768724
+      },
+      "ranking": [
+        "retail",
+        "Binance",
+        "MakerSky",
+        "Coinbase",
+        "Kraken"
+      ],
+      "pairs": [
+        {
+          "pair": [
+            "retail",
+            "Binance"
+          ],
+          "gap": 20.930527637978457,
+          "eps_star": 0.06120244513994699,
+          "at_least_one": false
+        },
+        {
+          "pair": [
+            "Binance",
+            "MakerSky"
+          ],
+          "gap": 6.3545411776304945,
+          "eps_star": 0.019879200206703525,
+          "at_least_one": false
+        },
+        {
+          "pair": [
+            "MakerSky",
+            "Coinbase"
+          ],
+          "gap": 0.07806538755357195,
+          "eps_star": 0.000278268459031116,
+          "at_least_one": false
+        },
+        {
+          "pair": [
+            "Coinbase",
+            "Kraken"
+          ],
+          "gap": 5.815502641144697,
+          "eps_star": 0.02630432422204165,
+          "at_least_one": false
+        }
+      ]
+    },
+    "prop2_bounds": {
+      "n_pairs": 210,
+      "violations_recomputed": 0,
+      "violations": [],
+      "E_recomputed": {
+        "Aave": 2.8355631182817227,
+        "Binance": 25.621632571605073,
+        "Bitfinex": 32.35246085324198,
+        "Bullish": 18.46145798982148,
+        "Bybit": 16.401334039813587,
+        "Coinbase": 34.129392035303994,
+        "Copper": 5.49282089502222,
+        "Crypto.com": 29.280878787795675,
+        "Ethena": 0.7434985344745542,
+        "HTX": 8.903493885388787,
+        "Kraken": 31.08197135155377,
+        "Lido": 3.7992774989095075,
+        "MakerSky": 34.488528660613,
+        "OKX": 16.52533887837495,
+        "retail": 55.93780534167418
+      },
+      "bound_per_entity": {
+        "Aave": 5.633119809632657,
+        "Binance": 49.27037343554779,
+        "Bitfinex": 54.81321256319615,
+        "Bullish": 33.19593088248169,
+        "Bybit": 31.486296923355244,
+        "Coinbase": 62.96095315632981,
+        "Copper": 10.91363587070457,
+        "Crypto.com": 53.870201160782926,
+        "Ethena": 1.8335908485793038,
+        "HTX": 15.341480475070668,
+        "Kraken": 57.50718051566329,
+        "Lido": 4.669221410264794,
+        "MakerSky": 56.418975629438435,
+        "OKX": 31.860301107587063,
+        "retail": 104.24799112009497
+      },
+      "E_stored": {
+        "retail": 55.93780534167418,
+        "MakerSky": 34.488528660613,
+        "Coinbase": 34.129392035303994,
+        "Bitfinex": 32.35246085324198,
+        "Kraken": 31.08197135155377,
+        "Crypto.com": 29.280878787795675,
+        "Binance": 25.621632571605073,
+        "Bullish": 18.46145798982148,
+        "OKX": 16.52533887837495,
+        "Bybit": 16.401334039813587,
+        "HTX": 8.903493885388787,
+        "Copper": 5.49282089502222,
+        "Lido": 3.7992774989095075,
+        "Aave": 2.8355631182817227,
+        "Ethena": 0.7434985344745542
+      },
+      "violations_stored": []
+    },
+    "prop2c_tightness": {
+      "counts": {
+        "at_multiplier": 0,
+        "at_bound": 0,
+        "interior": 196,
+        "zero_interval": 14
+      },
+      "pairs_nonzero_interval": [
+        {
+          "i": "Aave",
+          "j": "Binance",
+          "D": 0.05245934465061097,
+          "c": 0.1619720419751911,
+          "lower": 0.0,
+          "upper": 0.1619720419751911,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "Bitfinex",
+          "D": 0.11934011730993532,
+          "c": 0.35289630048833137,
+          "lower": 0.0,
+          "upper": 0.35289630048833137,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "Bullish",
+          "D": 0.14482847662842957,
+          "c": 0.2909150265338113,
+          "lower": 0.0,
+          "upper": 0.2909150265338113,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "Bybit",
+          "D": -0.0012879927107398714,
+          "c": -0.0020374389029270603,
+          "lower": -0.0023968166806178563,
+          "upper": 0.00035937777769079547,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "Coinbase",
+          "D": 0.15028725482082805,
+          "c": 0.256750595394739,
+          "lower": 0.0,
+          "upper": 0.256750595394739,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "Copper",
+          "D": 0.075467567178368,
+          "c": 0.15514344244336978,
+          "lower": 0.0,
+          "upper": 0.15514344244336978,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "Crypto.com",
+          "D": 0.06015053677019111,
+          "c": 0.1902242373740712,
+          "lower": 0.0,
+          "upper": 0.1902242373740712,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "Ethena",
+          "D": 0.008590925939131466,
+          "c": 0.01375370606753986,
+          "lower": 0.0,
+          "upper": 0.01375370606753986,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Aave",
+          "j": "HTX",
+          "D": 1.2658397468580453,
+          "c": 2.740243632804247,
+          "lower": 0.0,
+          "upper": 2.740243632804247,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "Kraken",
+          "D": 0.15261268145984275,
+          "c": 0.26922626339366434,
+          "lower": 0.0,
+          "upper": 0.26922626339366434,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "MakerSky",
+          "D": -0.012052309307289732,
+          "c": -0.02359843699757827,
+          "lower": -0.02359843699757827,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "OKX",
+          "D": 0.017560291802258376,
+          "c": 0.0319726569670651,
+          "lower": -0.00043678662717161617,
+          "upper": 0.03240944359423671,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Aave",
+          "j": "retail",
+          "D": 0.7884261748640817,
+          "c": 1.169225741785764,
+          "lower": 0.0,
+          "upper": 1.169225741785764,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "Aave",
+          "D": 0.026013906583997937,
+          "c": 0.025891542936698302,
+          "lower": -0.001814845896913619,
+          "upper": 0.027706388833611924,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "Binance",
+          "j": "Bitfinex",
+          "D": 2.738046069963012,
+          "c": 6.679079988338483,
+          "lower": 0.0,
+          "upper": 6.679079988338483,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "Bullish",
+          "D": 3.2921611871352425,
+          "c": 6.485635225687512,
+          "lower": 0.0,
+          "upper": 6.485635225687512,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "Bybit",
+          "D": 4.834134958653557,
+          "c": 9.2437053446992,
+          "lower": 0.0,
+          "upper": 9.2437053446992,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "Coinbase",
+          "D": 2.3228421519325373,
+          "c": 3.950357319713513,
+          "lower": 0.0,
+          "upper": 3.950357319713513,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "Copper",
+          "D": 0.13171612334993554,
+          "c": 0.364747252892955,
+          "lower": -0.0019199726762673544,
+          "upper": 0.3666672255692224,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "Crypto.com",
+          "D": 1.240143564584777,
+          "c": 3.5477570547219517,
+          "lower": 0.0,
+          "upper": 3.5477570547219517,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "Ethena",
+          "D": 0.697213877352695,
+          "c": 1.1545388259775675,
+          "lower": 0.0,
+          "upper": 1.1545388259775675,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Binance",
+          "j": "HTX",
+          "D": 0.0945912225482175,
+          "c": 0.2242155496542171,
+          "lower": -0.0013872173872991004,
+          "upper": 0.22560276704151624,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "Kraken",
+          "D": 5.876348555372196,
+          "c": 10.136195300766266,
+          "lower": 0.0,
+          "upper": 10.136195300766266,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "MakerSky",
+          "D": -0.028799718906022065,
+          "c": -0.055475784015191876,
+          "lower": -0.055744337899756885,
+          "upper": 0.00026855388456501053,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "OKX",
+          "D": 2.4085255737286495,
+          "c": 4.684661452147203,
+          "lower": 0.0,
+          "upper": 4.684661452147203,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "retail",
+          "D": 1.9598953804002548,
+          "c": 2.7515123385805564,
+          "lower": -0.01668564958661816,
+          "upper": 2.7681979881671746,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Aave",
+          "D": 0.506000736652485,
+          "c": 0.5609680283084407,
+          "lower": 0.0,
+          "upper": 0.5609680283084407,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Binance",
+          "D": 1.0858132794059685,
+          "c": 2.41861746141197,
+          "lower": 0.0,
+          "upper": 2.41861746141197,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Bullish",
+          "D": 6.978645824061477,
+          "c": 12.155833194321145,
+          "lower": 0.0,
+          "upper": 12.155833194321145,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Bybit",
+          "D": -0.9252951576962687,
+          "c": -2.1373917134966773,
+          "lower": -2.1373917134966773,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Coinbase",
+          "D": 4.745576173366224,
+          "c": 7.688436194032123,
+          "lower": 0.0,
+          "upper": 7.688436194032123,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Copper",
+          "D": 0.7203113126095388,
+          "c": 1.740154872154866,
+          "lower": 0.0,
+          "upper": 1.740154872154866,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Crypto.com",
+          "D": 0.6990821482289391,
+          "c": 1.896490866813464,
+          "lower": 0.0,
+          "upper": 1.896490866813464,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Ethena",
+          "D": 0.10286782467982647,
+          "c": 0.16943212057500137,
+          "lower": 0.0,
+          "upper": 0.16943212057500137,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Bitfinex",
+          "j": "HTX",
+          "D": 0.4565432883015106,
+          "c": 1.0893991468960842,
+          "lower": 0.0,
+          "upper": 1.0893991468960842,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Kraken",
+          "D": 6.456897038297381,
+          "c": 11.848330091232835,
+          "lower": 0.0,
+          "upper": 11.848330091232835,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "MakerSky",
+          "D": -0.14189747985446033,
+          "c": -0.26468985971915415,
+          "lower": -0.26468985971915415,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "OKX",
+          "D": 1.0847375608007823,
+          "c": 2.1308822318647187,
+          "lower": 0.0,
+          "upper": 2.1308822318647187,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "retail",
+          "D": 9.51598566683785,
+          "c": 13.1146683555855,
+          "lower": 0.0,
+          "upper": 13.1146683555855,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "Aave",
+          "D": 0.22850735070561967,
+          "c": 0.24915831996166918,
+          "lower": 0.0,
+          "upper": 0.24915831996166918,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "Bullish",
+          "j": "Binance",
+          "D": 0.7138946423596693,
+          "c": 1.7100406587402888,
+          "lower": 0.0,
+          "upper": 1.7100406587402888,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "Bitfinex",
+          "D": 1.1534214457013938,
+          "c": 2.9762783165708386,
+          "lower": 0.0,
+          "upper": 2.9762783165708386,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "Bybit",
+          "D": 1.76833398673012,
+          "c": 3.4173645277796374,
+          "lower": 0.0,
+          "upper": 3.4173645277796374,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "Coinbase",
+          "D": 5.123522670068869,
+          "c": 8.288923847379959,
+          "lower": 0.0,
+          "upper": 8.288923847379959,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "Copper",
+          "D": 0.3102575768109084,
+          "c": 0.77719768707732,
+          "lower": 0.0,
+          "upper": 0.77719768707732,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "Crypto.com",
+          "D": 0.3581456190376109,
+          "c": 1.0871880213478655,
+          "lower": 0.0,
+          "upper": 1.0871880213478655,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "Ethena",
+          "D": 0.056379292501457456,
+          "c": 0.09153563989776767,
+          "lower": 0.0,
+          "upper": 0.09153563989776767,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Bullish",
+          "j": "HTX",
+          "D": 0.18301144272304626,
+          "c": 0.48649923092370323,
+          "lower": 0.0,
+          "upper": 0.48649923092370323,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "Kraken",
+          "D": 3.9462720329463714,
+          "c": 6.963375408944182,
+          "lower": 0.0,
+          "upper": 6.963375408944182,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "MakerSky",
+          "D": -0.060599140173717814,
+          "c": -0.11821584595203002,
+          "lower": -0.11821584595203002,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "OKX",
+          "D": 0.641325430240812,
+          "c": 1.2902643094910882,
+          "lower": 0.0,
+          "upper": 1.2902643094910882,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "retail",
+          "D": 3.978386499995601,
+          "c": 5.858104914367372,
+          "lower": 0.0,
+          "upper": 5.858104914367372,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "Aave",
+          "D": 0.1371946252387488,
+          "c": 0.14968566833586772,
+          "lower": 0.0,
+          "upper": 0.14968566833586772,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "Bybit",
+          "j": "Binance",
+          "D": 4.676266605023603,
+          "c": 8.29236391119361,
+          "lower": 0.0,
+          "upper": 8.29236391119361,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "Bitfinex",
+          "D": 0.7744420371463043,
+          "c": 2.274377661544071,
+          "lower": 0.0,
+          "upper": 2.274377661544071,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "Bullish",
+          "D": 1.929219253127581,
+          "c": 3.9729345408724632,
+          "lower": 0.0,
+          "upper": 3.9729345408724632,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "Coinbase",
+          "D": 1.5926280997533695,
+          "c": 2.8526144369805855,
+          "lower": 0.0,
+          "upper": 2.8526144369805855,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "Copper",
+          "D": 0.2171006980810155,
+          "c": 0.5129284839748528,
+          "lower": 0.0,
+          "upper": 0.5129284839748528,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "Crypto.com",
+          "D": 1.0955631448853111,
+          "c": 3.0120162406959614,
+          "lower": 0.0,
+          "upper": 3.0120162406959614,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "Ethena",
+          "D": 0.13434308843606502,
+          "c": 0.24104344041888331,
+          "lower": 0.0,
+          "upper": 0.24104344041888331,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Bybit",
+          "j": "HTX",
+          "D": 0.13529570827011383,
+          "c": 0.32041211055542884,
+          "lower": 0.0,
+          "upper": 0.32041211055542884,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "Kraken",
+          "D": 1.1579345582020721,
+          "c": 2.224107970484953,
+          "lower": -0.014192079897808099,
+          "upper": 2.238300050382761,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "MakerSky",
+          "D": -0.04173022744051025,
+          "c": -0.07801831126458872,
+          "lower": -0.07801831126458872,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "OKX",
+          "D": 1.8643349916259524,
+          "c": 3.75300751580469,
+          "lower": 0.0,
+          "upper": 3.75300751580469,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "retail",
+          "D": 2.687011230023451,
+          "c": 3.8666128625960705,
+          "lower": 0.0,
+          "upper": 3.8666128625960705,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "Aave",
+          "D": 0.5164149107457945,
+          "c": 0.5672770656785371,
+          "lower": 0.0,
+          "upper": 0.5672770656785371,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "Coinbase",
+          "j": "Binance",
+          "D": 2.759997030215061,
+          "c": 5.602939971765372,
+          "lower": 0.0,
+          "upper": 5.602939971765372,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "Bitfinex",
+          "D": 5.683621316842601,
+          "c": 13.30525798585517,
+          "lower": 0.0,
+          "upper": 13.30525798585517,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "Bullish",
+          "D": 5.488245286200492,
+          "c": 10.0703129971039,
+          "lower": 0.0,
+          "upper": 10.0703129971039,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "Bybit",
+          "D": 2.661565262669143,
+          "c": 5.445295429441815,
+          "lower": 0.0,
+          "upper": 5.445295429441815,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "Copper",
+          "D": 0.7670653450503302,
+          "c": 1.7795547033294083,
+          "lower": 0.0,
+          "upper": 1.7795547033294083,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "Crypto.com",
+          "D": 0.7599974985492466,
+          "c": 2.137052130203817,
+          "lower": 0.0,
+          "upper": 2.137052130203817,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "Ethena",
+          "D": 0.15748322145763183,
+          "c": 0.25217859665435016,
+          "lower": 0.0,
+          "upper": 0.25217859665435016,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Coinbase",
+          "j": "HTX",
+          "D": 0.4669823816057139,
+          "c": 1.1137729240855523,
+          "lower": 0.0,
+          "upper": 1.1137729240855523,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "Kraken",
+          "D": 3.84990076913094,
+          "c": 6.809015180396028,
+          "lower": 0.0,
+          "upper": 6.809015180396028,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "MakerSky",
+          "D": -0.1557080949012395,
+          "c": -0.27068324656756326,
+          "lower": -0.27068324656756326,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "OKX",
+          "D": 1.226697896074274,
+          "c": 2.46690200693586,
+          "lower": 0.0,
+          "upper": 2.46690200693586,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "retail",
+          "D": 9.791421116762766,
+          "c": 13.411394164879995,
+          "lower": 0.0,
+          "upper": 13.411394164879995,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "Aave",
+          "D": -0.018791182122619432,
+          "c": -0.021328450927779914,
+          "lower": -0.021328450927779914,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "Copper",
+          "j": "Binance",
+          "D": 0.9422448161678219,
+          "c": 2.151278239855718,
+          "lower": 0.0,
+          "upper": 2.151278239855718,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "Bitfinex",
+          "D": 0.29020311364556406,
+          "c": 0.7697937544672436,
+          "lower": 0.0,
+          "upper": 0.7697937544672436,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "Bullish",
+          "D": 0.07326837118012364,
+          "c": 0.1344746766979313,
+          "lower": -0.022428787422312312,
+          "upper": 0.1569034641202436,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "Bybit",
+          "D": -1.0586425664957737,
+          "c": -2.53056875419553,
+          "lower": -2.53056875419553,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "Coinbase",
+          "D": 0.5361346719547981,
+          "c": 0.990465110064319,
+          "lower": 0.0,
+          "upper": 0.990465110064319,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "Crypto.com",
+          "D": 0.08992019894135339,
+          "c": 0.2480089187624312,
+          "lower": 0.0,
+          "upper": 0.2480089187624312,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "Ethena",
+          "D": 0.03182213275404422,
+          "c": 0.05102009818123646,
+          "lower": 0.0,
+          "upper": 0.05102009818123646,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Copper",
+          "j": "HTX",
+          "D": -0.012950652449706723,
+          "c": -0.032513315181672504,
+          "lower": -0.032513315181672504,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "Kraken",
+          "D": 3.4350789016192422,
+          "c": 6.367330172887674,
+          "lower": 0.0,
+          "upper": 6.367330172887674,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "MakerSky",
+          "D": 0.003877615271175472,
+          "c": 0.007852700023625281,
+          "lower": 0.0,
+          "upper": 0.007852700023625281,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "OKX",
+          "D": 0.09027107348809693,
+          "c": 0.1637991264175479,
+          "lower": -0.007184285924532969,
+          "upper": 0.17098341234208086,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "retail",
+          "D": -0.24102859186914927,
+          "c": -0.3879735590094155,
+          "lower": -0.3879735590094155,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Aave",
+          "D": 0.21321981719984606,
+          "c": 0.2317902631667222,
+          "lower": 0.0,
+          "upper": 0.2317902631667222,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Binance",
+          "D": 5.799810156418779,
+          "c": 9.954409153986946,
+          "lower": 0.0,
+          "upper": 9.954409153986946,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Bitfinex",
+          "D": 2.8529704426918236,
+          "c": 7.193401844940301,
+          "lower": 0.0,
+          "upper": 7.193401844940301,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Bullish",
+          "D": 4.34038852175852,
+          "c": 8.188797628673509,
+          "lower": 0.0,
+          "upper": 8.188797628673509,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Bybit",
+          "D": 2.9487542001018916,
+          "c": 5.976779828583551,
+          "lower": 0.0,
+          "upper": 5.976779828583551,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Coinbase",
+          "D": 1.4594535320260462,
+          "c": 2.571755829192146,
+          "lower": -0.009085742884030483,
+          "upper": 2.5808415720761766,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Copper",
+          "D": 0.3196770850062016,
+          "c": 0.7763734159299969,
+          "lower": 0.0,
+          "upper": 0.7763734159299969,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Ethena",
+          "D": 0.17469100430365714,
+          "c": 0.29935428261873004,
+          "lower": 0.0,
+          "upper": 0.29935428261873004,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Crypto.com",
+          "j": "HTX",
+          "D": 0.23109389687290616,
+          "c": 0.4852245055931136,
+          "lower": 0.0,
+          "upper": 0.4852245055931136,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Kraken",
+          "D": 5.717738534753302,
+          "c": 10.119176969422021,
+          "lower": 0.0,
+          "upper": 10.119176969422021,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "MakerSky",
+          "D": -0.06049792861330516,
+          "c": -0.11808773624562101,
+          "lower": -0.11808773624562101,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "OKX",
+          "D": 1.074389256573557,
+          "c": 2.2106967781904134,
+          "lower": 0.0,
+          "upper": 2.2106967781904134,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "retail",
+          "D": 4.148692340089145,
+          "c": 5.853354917601452,
+          "lower": 0.0,
+          "upper": 5.853354917601452,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "Aave",
+          "D": -4.512677552085311,
+          "c": -5.584466048724737,
+          "lower": -5.584466048724737,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Ethena",
+          "j": "Binance",
+          "D": 0.5360191036527553,
+          "c": 1.3425702514837288,
+          "lower": 0.0,
+          "upper": 1.3425702514837288,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "Bitfinex",
+          "D": -0.23902360328198924,
+          "c": -0.6350775144290762,
+          "lower": -0.6350775144290762,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "Bullish",
+          "D": -0.3142302326692139,
+          "c": -0.6321886836896901,
+          "lower": -0.6321886836896901,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "Bybit",
+          "D": 0.16461736111384795,
+          "c": 0.4165679600039875,
+          "lower": 0.0,
+          "upper": 0.4165679600039875,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "Coinbase",
+          "D": -0.3758113873955402,
+          "c": -0.6711863837953949,
+          "lower": -0.6711863837953949,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "Copper",
+          "D": -0.21007617701891235,
+          "c": -0.4894716281971349,
+          "lower": -0.4894716281971349,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "Crypto.com",
+          "D": -0.11116089126846873,
+          "c": -0.30108386559273337,
+          "lower": -0.30108386559273337,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "HTX",
+          "D": -0.17659086909081267,
+          "c": -0.5526828492525765,
+          "lower": -0.5526828492525765,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "Kraken",
+          "D": -0.14956652894947453,
+          "c": -0.3135972906391824,
+          "lower": -0.3135972906391824,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "MakerSky",
+          "D": 0.04286206970795092,
+          "c": 0.07445263709158748,
+          "lower": 0.0,
+          "upper": 0.07445263709158748,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "OKX",
+          "D": -0.12191262135667102,
+          "c": -0.23828883024199704,
+          "lower": -0.23828883024199704,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "retail",
+          "D": -2.3893112920639332,
+          "c": -3.6886105858315443,
+          "lower": -3.6886105858315443,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "Aave",
+          "D": 3.1609028992619628,
+          "c": 3.9347650910385306,
+          "lower": 0.0,
+          "upper": 3.9347650910385306,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "HTX",
+          "j": "Binance",
+          "D": 0.17168943051113317,
+          "c": 0.4202815282318056,
+          "lower": 0.0,
+          "upper": 0.4202815282318056,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "Bitfinex",
+          "D": 0.911065073920156,
+          "c": 2.275674278031333,
+          "lower": 0.0,
+          "upper": 2.275674278031333,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "Bullish",
+          "D": 0.5567891927431639,
+          "c": 1.0641602615371166,
+          "lower": 0.0,
+          "upper": 1.0641602615371166,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "Bybit",
+          "D": 0.04665281229933882,
+          "c": 0.12112508165003137,
+          "lower": -7.162742430687963e-05,
+          "upper": 0.12119670907433826,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "Coinbase",
+          "D": 0.4021111454102382,
+          "c": 0.7266531565336073,
+          "lower": 0.0,
+          "upper": 0.7266531565336073,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "Copper",
+          "D": 0.1704393790900589,
+          "c": 0.44266264108595793,
+          "lower": 0.0,
+          "upper": 0.44266264108595793,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "Crypto.com",
+          "D": 0.43243213255167134,
+          "c": 1.4622519095946502,
+          "lower": 0.0,
+          "upper": 1.4622519095946502,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "Ethena",
+          "D": 0.023862928847911746,
+          "c": 0.038187033600555774,
+          "lower": 0.0,
+          "upper": 0.038187033600555774,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "HTX",
+          "j": "Kraken",
+          "D": 0.742675925744237,
+          "c": 1.519485156355414,
+          "lower": 0.0,
+          "upper": 1.519485156355414,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "MakerSky",
+          "D": -0.03434135503661295,
+          "c": -0.06733204659604554,
+          "lower": -0.06733204659604554,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "OKX",
+          "D": -0.7799100512224264,
+          "c": -1.7008789978394299,
+          "lower": -1.7008789978394299,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "retail",
+          "D": 2.2848729650089155,
+          "c": 3.3361627099873594,
+          "lower": 0.0,
+          "upper": 3.3361627099873594,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "Aave",
+          "D": 0.43697822456521607,
+          "c": 0.4823399179553861,
+          "lower": 0.0,
+          "upper": 0.4823399179553861,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "Kraken",
+          "j": "Binance",
+          "D": 1.9496985830834497,
+          "c": 4.068738541771652,
+          "lower": 0.0,
+          "upper": 4.068738541771652,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "Bitfinex",
+          "D": 3.3259390959201127,
+          "c": 8.03502713802088,
+          "lower": 0.0,
+          "upper": 8.03502713802088,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "Bullish",
+          "D": 6.470818546172559,
+          "c": 11.374083974535093,
+          "lower": 0.0,
+          "upper": 11.374083974535093,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "Bybit",
+          "D": 2.3867975722577626,
+          "c": 4.799462077776603,
+          "lower": 0.0,
+          "upper": 4.799462077776603,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "Coinbase",
+          "D": 2.6048099776604268,
+          "c": 4.186913789442718,
+          "lower": 0.0,
+          "upper": 4.186913789442718,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "Copper",
+          "D": 0.5856488845579371,
+          "c": 1.5086769456257147,
+          "lower": 0.0,
+          "upper": 1.5086769456257147,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "Crypto.com",
+          "D": 1.594100986582351,
+          "c": 4.398259265454509,
+          "lower": 0.0,
+          "upper": 4.398259265454509,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "Ethena",
+          "D": 0.11780576736544646,
+          "c": 0.19659933406087796,
+          "lower": 0.0,
+          "upper": 0.19659933406087796,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Kraken",
+          "j": "HTX",
+          "D": 0.4306049136849275,
+          "c": 0.9443014598356235,
+          "lower": 0.0,
+          "upper": 0.9443014598356235,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "MakerSky",
+          "D": -0.12729699223526225,
+          "c": -0.22948089256502732,
+          "lower": -0.22948089256502732,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "OKX",
+          "D": 3.0718423398257784,
+          "c": 6.1428892315025045,
+          "lower": 0.0,
+          "upper": 6.1428892315025045,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "retail",
+          "D": 8.106926459877801,
+          "c": 11.369888839681735,
+          "lower": 0.0,
+          "upper": 11.369888839681735,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Aave",
+          "D": 3.5795027067595946,
+          "c": 4.258433620214619,
+          "lower": 0.0,
+          "upper": 4.258433620214619,
+          "status": "interior",
+          "tail_inactive_share": 0.03
+        },
+        {
+          "i": "Lido",
+          "j": "Binance",
+          "D": 0.003439464978448825,
+          "c": 0.011768054051512537,
+          "lower": 0.0,
+          "upper": 0.011768054051512537,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Bitfinex",
+          "D": 0.014341514717809645,
+          "c": 0.025666618732465625,
+          "lower": 0.0,
+          "upper": 0.025666618732465625,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Bullish",
+          "D": 0.009660203419201707,
+          "c": 0.021146107490552124,
+          "lower": 0.0,
+          "upper": 0.021146107490552124,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Bybit",
+          "D": -6.157160540354312e-05,
+          "c": -0.00016730599088058654,
+          "lower": -0.00018616267352951734,
+          "upper": 1.8856682648930727e-05,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Coinbase",
+          "D": 0.009394597412345718,
+          "c": 0.018684656650283373,
+          "lower": 0.0,
+          "upper": 0.018684656650283373,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Copper",
+          "D": 0.0056941311016665,
+          "c": 0.011291428201703766,
+          "lower": 0.0,
+          "upper": 0.011291428201703766,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Crypto.com",
+          "D": 0.004679800941890022,
+          "c": 0.01384619932645265,
+          "lower": 0.0,
+          "upper": 0.01384619932645265,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Ethena",
+          "D": 0.0006718623318917594,
+          "c": 0.0009992524573617441,
+          "lower": 0.0,
+          "upper": 0.0009992524573617441,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "Lido",
+          "j": "HTX",
+          "D": 0.10496144689527398,
+          "c": 0.2001515713729655,
+          "lower": 0.0,
+          "upper": 0.2001515713729655,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Kraken",
+          "D": 0.008255529925385474,
+          "c": 0.019567264732987148,
+          "lower": 0.0,
+          "upper": 0.019567264732987148,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "MakerSky",
+          "D": -0.00085792003271834,
+          "c": -0.0017170834454677344,
+          "lower": -0.0017170834454677344,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "OKX",
+          "D": 0.0013619730734184543,
+          "c": 0.002309626243192942,
+          "lower": -1.4197048396841391e-05,
+          "upper": 0.002323823291589783,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "retail",
+          "D": 0.05731426735258083,
+          "c": 0.08532395705965061,
+          "lower": 0.0,
+          "upper": 0.08532395705965061,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Aave",
+          "D": 0.7248810627842914,
+          "c": 0.8113177264478265,
+          "lower": 0.0,
+          "upper": 0.8113177264478265,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "MakerSky",
+          "j": "Binance",
+          "D": 1.378917109846899,
+          "c": 3.001384963444295,
+          "lower": 0.0,
+          "upper": 3.001384963444295,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Bitfinex",
+          "D": 2.0861601106875973,
+          "c": 5.437745695877638,
+          "lower": 0.0,
+          "upper": 5.437745695877638,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Bullish",
+          "D": 2.5676655265571355,
+          "c": 5.118308932093652,
+          "lower": 0.0,
+          "upper": 5.118308932093652,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Bybit",
+          "D": 0.13218319185486038,
+          "c": 0.35214678711937814,
+          "lower": -0.010208260184513922,
+          "upper": 0.36235504730389206,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Coinbase",
+          "D": 6.502393505062901,
+          "c": 9.834722966523472,
+          "lower": 0.0,
+          "upper": 9.834722966523472,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Copper",
+          "D": 1.067897240159212,
+          "c": 2.51330802791603,
+          "lower": 0.0,
+          "upper": 2.51330802791603,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Crypto.com",
+          "D": 0.7757986690449918,
+          "c": 2.264986510070204,
+          "lower": 0.0,
+          "upper": 2.264986510070204,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Ethena",
+          "D": 0.14503096797665194,
+          "c": 0.23232151221993172,
+          "lower": 0.0,
+          "upper": 0.23232151221993172,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "MakerSky",
+          "j": "HTX",
+          "D": 0.7482529195072267,
+          "c": 1.5734619761994546,
+          "lower": 0.0,
+          "upper": 1.5734619761994546,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Kraken",
+          "D": 2.2684313821139277,
+          "c": 4.035971287055827,
+          "lower": 0.0,
+          "upper": 4.035971287055827,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "OKX",
+          "D": 1.12726882009283,
+          "c": 2.2923717114809743,
+          "lower": 0.0,
+          "upper": 2.2923717114809743,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "retail",
+          "D": 14.963648154924478,
+          "c": 18.94071927280524,
+          "lower": 0.0,
+          "upper": 18.94071927280524,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Aave",
+          "D": 0.14926726549806446,
+          "c": 0.16266031878655202,
+          "lower": 0.0,
+          "upper": 0.16266031878655202,
+          "status": "interior",
+          "tail_inactive_share": 0.04
+        },
+        {
+          "i": "OKX",
+          "j": "Binance",
+          "D": 3.516483593853163,
+          "c": 6.6178057994283455,
+          "lower": 0.0,
+          "upper": 6.6178057994283455,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Bitfinex",
+          "D": 0.9822420963990979,
+          "c": 2.6264879408590156,
+          "lower": 0.0,
+          "upper": 2.6264879408590156,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Bullish",
+          "D": 1.2782043394126603,
+          "c": 2.5776689474625605,
+          "lower": 0.0,
+          "upper": 2.5776689474625605,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Bybit",
+          "D": -0.24561474756299617,
+          "c": -0.6473133845573604,
+          "lower": -0.6473133845573604,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Coinbase",
+          "D": 2.298148902177715,
+          "c": 3.865064834698392,
+          "lower": 0.0,
+          "upper": 3.865064834698392,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Copper",
+          "D": 0.19315409953103213,
+          "c": 0.5423143586075124,
+          "lower": 0.0,
+          "upper": 0.5423143586075124,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Crypto.com",
+          "D": 2.3019762203172682,
+          "c": 6.065939785707452,
+          "lower": 0.0,
+          "upper": 6.065939785707452,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Ethena",
+          "D": 0.1220217699048547,
+          "c": 0.20064913128023212,
+          "lower": 0.0,
+          "upper": 0.20064913128023212,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "OKX",
+          "j": "HTX",
+          "D": 0.1717364323896291,
+          "c": 0.3389689030801196,
+          "lower": 0.0,
+          "upper": 0.3389689030801196,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Kraken",
+          "D": 2.6156875597364717,
+          "c": 4.774522731951412,
+          "lower": 0.0,
+          "upper": 4.774522731951412,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "MakerSky",
+          "D": -0.04715093778548152,
+          "c": -0.0824878508236761,
+          "lower": -0.0824878508236761,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "retail",
+          "D": 2.8964165991549926,
+          "c": 4.088218355725468,
+          "lower": 0.0,
+          "upper": 4.088218355725468,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Aave",
+          "D": 2.263065685067726,
+          "c": 2.9209840166825303,
+          "lower": 0.0,
+          "upper": 2.9209840166825303,
+          "status": "interior",
+          "tail_inactive_share": 0.03
+        },
+        {
+          "i": "retail",
+          "j": "Binance",
+          "D": 5.0871771662817515,
+          "c": 9.563983009328979,
+          "lower": 0.0,
+          "upper": 9.563983009328979,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Bitfinex",
+          "D": 7.227129080273919,
+          "c": 16.22338143209528,
+          "lower": 0.0,
+          "upper": 16.22338143209528,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Bullish",
+          "D": 9.141414033982404,
+          "c": 16.12731790648412,
+          "lower": 0.0,
+          "upper": 16.12731790648412,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Bybit",
+          "D": -0.21427099691424445,
+          "c": -0.5440519173038375,
+          "lower": -0.5440519173038375,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Coinbase",
+          "D": 9.607512166532533,
+          "c": 14.948295783701457,
+          "lower": 0.0,
+          "upper": 14.948295783701457,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Copper",
+          "D": 4.995326356322931,
+          "c": 9.0202540145776,
+          "lower": 0.0,
+          "upper": 9.0202540145776,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Crypto.com",
+          "D": 2.959570904252846,
+          "c": 7.944419229576209,
+          "lower": 0.0,
+          "upper": 7.944419229576209,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Ethena",
+          "D": 0.4708260444013952,
+          "c": 0.8036540756690831,
+          "lower": 0.0,
+          "upper": 0.8036540756690831,
+          "status": "interior",
+          "tail_inactive_share": 0.01
+        },
+        {
+          "i": "retail",
+          "j": "HTX",
+          "D": 2.678139049903134,
+          "c": 5.646989994039185,
+          "lower": 0.0,
+          "upper": 5.646989994039185,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Kraken",
+          "D": 7.395756646745255,
+          "c": 13.114171916250104,
+          "lower": 0.0,
+          "upper": 13.114171916250104,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "MakerSky",
+          "D": -0.7147277106614887,
+          "c": -1.3721472208914043,
+          "lower": -1.3721472208914043,
+          "upper": 0.0,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "OKX",
+          "D": 4.11188820791028,
+          "c": 7.9345397416904175,
+          "lower": 0.0,
+          "upper": 7.9345397416904175,
+          "status": "interior",
+          "tail_inactive_share": 0.0
+        }
+      ]
+    },
+    "tail_inactive_share": {
+      "pairs": 196,
+      "mean": 0.0033163265306122443,
+      "min": 0.0,
+      "max": 0.04,
+      "share_pairs_fully_inactive": 0.0
+    }
+  }
+}

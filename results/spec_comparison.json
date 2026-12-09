@@ -1,0 +1,197 @@
+{
+  "generated": "2026-12-08",
+  "main": {
+    "directory": "results",
+    "spec": {
+      "own_lag": true,
+      "graph_window": "fit",
+      "topk_window": "fit"
+    }
+  },
+  "submitted": {
+    "directory": "specification without own lag (full-window graph and top-k)",
+    "spec": {
+      "own_lag": false,
+      "graph_window": "full",
+      "topk_window": "full"
+    }
+  },
+  "ranking": {
+    "measure": "exported risk (VaR, 2000 paths), point estimates",
+    "n_common_entities": 14,
+    "spearman_main_vs_submitted": 0.9868131868131869,
+    "top3_main": [
+      "retail",
+      "MakerSky",
+      "Coinbase"
+    ],
+    "top3_submitted": [
+      "retail",
+      "MakerSky",
+      "Bitfinex"
+    ],
+    "top3_overlap": 2,
+    "top3_main_p_top3_bootstrap": {
+      "retail": 0.9966666666666667,
+      "MakerSky": 0.4166666666666667,
+      "Coinbase": 0.44
+    },
+    "top3_main_rank_ci95": {
+      "retail": [
+        1.0,
+        2.0
+      ],
+      "MakerSky": [
+        2.0,
+        7.0
+      ],
+      "Coinbase": [
+        1.0,
+        8.0
+      ]
+    },
+    "verdict": "broadly stable",
+    "decision_rule": "broadly stable if Spearman >= 0.8 and top-3 overlap >= 2, else changes",
+    "main_exported_risk": {
+      "Aave": 2.8355631182817227,
+      "Binance": 25.621632571605073,
+      "Bitfinex": 32.35246085324198,
+      "Bybit": 16.401334039813587,
+      "Coinbase": 34.129392035303994,
+      "Copper": 5.49282089502222,
+      "Crypto.com": 29.280878787795675,
+      "Ethena": 0.7434985344745542,
+      "HTX": 8.903493885388787,
+      "Kraken": 31.08197135155377,
+      "Lido": 3.7992774989095075,
+      "MakerSky": 34.488528660613,
+      "OKX": 16.52533887837495,
+      "retail": 55.93780534167418
+    },
+    "submitted_exported_risk": {
+      "Aave": 3.384125660148676,
+      "Binance": 22.35147780837866,
+      "Bitfinex": 26.203413124626938,
+      "Bybit": 13.432975898869827,
+      "Coinbase": 26.076220342901394,
+      "Copper": 4.5043080321848254,
+      "Crypto.com": 23.918790721280253,
+      "Ethena": 0.6985202053321871,
+      "HTX": 13.678111981577715,
+      "Kraken": 24.80063894201746,
+      "Lido": 3.3662369630896034,
+      "MakerSky": 37.89148248816409,
+      "OKX": 19.514055750349147,
+      "retail": 44.98379395411543
+    }
+  },
+  "attribution": {
+    "max_share_main": {
+      "point": 0.1555286931307194,
+      "ci95": [
+        0.12900560242552156,
+        0.21673625583736833
+      ]
+    },
+    "max_share_submitted": {
+      "point": 0.1516764293793941,
+      "ci95": [
+        0.1316297621172286,
+        0.195269888583377
+      ]
+    },
+    "binance_to_bybit_main": {
+      "share": 0.06907106043978765,
+      "share_ci95": [
+        0.03241433058160667,
+        0.08965976337130867
+      ],
+      "attribution": 1.4961244469519315
+    },
+    "binance_to_bybit_submitted": {
+      "share": 0.06326449283407744,
+      "share_ci95": [
+        0.02703878505100555,
+        0.08598028826177136
+      ],
+      "attribution": 1.3703503862604016
+    },
+    "top_channel_main": {
+      "i": "MakerSky",
+      "j": "retail",
+      "share": 0.1555286931307194
+    },
+    "top_channel_submitted": {
+      "i": "MakerSky",
+      "j": "retail",
+      "share": 0.1516764293793941
+    }
+  },
+  "oos_gains": {
+    "episode": "Oct 2025 (48 event hours)",
+    "main": {
+      "network_vs_ar": {
+        "gain": -0.21253939507191166,
+        "ci95_24h": [
+          -0.29893459932395755,
+          -0.07537380006370054
+        ],
+        "ci95_12h": [
+          -0.3328639925073756,
+          -0.0680209471038438
+        ],
+        "ci95_6h": [
+          -0.3505949607107492,
+          -0.061291948543775766
+        ]
+      },
+      "ar_network_vs_ar": {
+        "gain": -0.013908309661054163,
+        "ci95_24h": [
+          -0.038972542773440116,
+          0.014773274569486405
+        ],
+        "ci95_12h": [
+          -0.039462668335898836,
+          0.02614801463565872
+        ],
+        "ci95_6h": [
+          -0.05261041822345321,
+          0.02803666828605197
+        ]
+      }
+    },
+    "submitted": {
+      "network_vs_ar": {
+        "gain": -0.18608829456011122,
+        "ci95_24h": [
+          -0.27090010302674106,
+          -0.062081600570312194
+        ],
+        "ci95_8h": [
+          -0.31926408929219957,
+          -0.05060624581320662
+        ]
+      },
+      "ar_network_vs_ar": {
+        "gain": -0.002827967174465096,
+        "ci95_24h": [
+          -0.02022172073845052,
+          0.014492592410429217
+        ],
+        "ci95_8h": [
+          -0.03230032421240056,
+          0.033348575647663956
+        ]
+      }
+    },
+    "note": "gain = 1 - SSE(num)/SSE(ar); intervals are circular 24 h (and 12 h / 6 h for main) blocks"
+  },
+  "coefficients": {
+    "n_common_edges": 76,
+    "pearson_a_ip": 0.9832278823974109,
+    "spearman_a_ip": 0.9767874231032125,
+    "n_main_edges": 88,
+    "n_submitted_edges": 90
+  }
+}

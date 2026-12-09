@@ -1,0 +1,116 @@
+{
+  "generated": "2026-12-08",
+  "data_backend": "bigquery",
+  "spec": {
+    "specification": "main",
+    "own_lag": true,
+    "graph_window": "fit",
+    "topk_window": "fit",
+    "retail_mode": "aggregate"
+  },
+  "own_lag": true,
+  "graph_window": "fit",
+  "topk_window": "fit",
+  "H1": {
+    "observed": {
+      "wrmse": 1.1336323147962621,
+      "rmse": 0.6670910982325933,
+      "mae": 0.44420257078145675,
+      "dir_acc": 0.7291666666666666,
+      "n": 288
+    },
+    "granger": {
+      "wrmse": 1.1258818771867989,
+      "rmse": 0.6585330897207605,
+      "mae": 0.4421399249692499,
+      "dir_acc": 0.7222222222222222,
+      "n": 288
+    },
+    "mean_werr_diff_granger_minus_observed": -0.011821120261556371,
+    "boot_ci95_diff": [
+      -0.05112390001769995,
+      0.013541205968369061
+    ],
+    "prob_observed_better": 0.288,
+    "bootstrap": {
+      "scheme": "paired_moving_block",
+      "block_len": 8,
+      "block_unit": "hours (whole time steps, all entities)",
+      "replicates": 2000
+    }
+  },
+  "lagged_flow": {
+    "observed_wrmse": 1.1250705287638143,
+    "granger_wrmse": 1.1235728778277747,
+    "observed_dir_acc": 0.71875
+  },
+  "edge_type_falsification": {
+    "true": 1.4543418077067745,
+    "reverse_composability": 1.4533484449987026,
+    "reverse_custodial": 1.4372442504649727,
+    "n_composability_edges": 4,
+    "n_custodial_edges": 84
+  },
+  "shapley": {
+    "target": "Bybit",
+    "candidates": [
+      "Binance",
+      "Coinbase",
+      "Bitfinex"
+    ],
+    "shapley_values": {
+      "Binance": 1.5935488212052913,
+      "Coinbase": 0.27450711713000925,
+      "Bitfinex": -0.3779113114720947
+    },
+    "sum_shapley": 1.4901446268632057,
+    "total_effect": 1.4901446268632057,
+    "additive_residual": 0.0
+  },
+  "attribution_sensitivity": {
+    "Binance->Bybit": {
+      "base_share": 0.0690710604397875,
+      "mean": 0.06932290850784459,
+      "sd": 0.005481376843531526,
+      "frac_positive": 1.0
+    },
+    "Ethena->Aave": {
+      "base_share": -0.028040994161625955,
+      "mean": -0.027928235821542434,
+      "sd": 0.004123001690563134,
+      "frac_positive": 0.0
+    }
+  },
+  "no_retail_ranking": [
+    {
+      "entity": "Binance",
+      "exported_risk": 21.941956661647414
+    },
+    {
+      "entity": "Crypto.com",
+      "exported_risk": 19.872989773164356
+    },
+    {
+      "entity": "Kraken",
+      "exported_risk": 19.12417232075974
+    },
+    {
+      "entity": "Coinbase",
+      "exported_risk": 16.55142423456765
+    },
+    {
+      "entity": "Bitfinex",
+      "exported_risk": 13.592862744990722
+    },
+    {
+      "entity": "Bullish",
+      "exported_risk": 11.405433309711583
+    }
+  ],
+  "resolution_coverage": {
+    "total_usd": 565659224852.741,
+    "frac_volume_named_both_sides": 0.030219343769959117,
+    "frac_volume_touching_named": 1.0,
+    "n_named_entities": 14
+  }
+}

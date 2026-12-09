@@ -1,0 +1,898 @@
+{
+  "generated": "2026-12-08",
+  "data_backend": "bigquery",
+  "resolution": "hourly",
+  "window": [
+    "2025-09-15",
+    "2025-10-25"
+  ],
+  "spec": {
+    "specification": "main",
+    "own_lag": true,
+    "graph_window": "fit",
+    "topk_window": "fit",
+    "retail_mode": "aggregate"
+  },
+  "own_lag": true,
+  "graph_window": "fit",
+  "topk_window": "fit",
+  "stress_components": {
+    "Aave": {
+      "used": [
+        "flow",
+        "drawdown:AAVE"
+      ],
+      "dropped": {},
+      "fit_std": 0.7681065284345561
+    },
+    "Binance": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.6623965687443808
+    },
+    "Bitfinex": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.9842294310275456
+    },
+    "Bullish": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.6710935282142455
+    },
+    "Bybit": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.798092284673742
+    },
+    "Coinbase": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.7072215106619729
+    },
+    "Copper": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.7822206695619337
+    },
+    "Crypto.com": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.7883432057549741
+    },
+    "Ethena": {
+      "used": [
+        "flow",
+        "peg:USDe"
+      ],
+      "dropped": {},
+      "fit_std": 0.7062099917733811
+    },
+    "HTX": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.8305775098630469
+    },
+    "Kraken": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.769325269961927
+    },
+    "Lido": {
+      "used": [
+        "discount:stETH/ETH",
+        "lido_redeem"
+      ],
+      "dropped": {},
+      "fit_std": 0.7618449555877678
+    },
+    "MakerSky": {
+      "used": [
+        "flow",
+        "peg:DAI"
+      ],
+      "dropped": {},
+      "fit_std": 0.6487822985492784
+    },
+    "OKX": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.7345437620497005
+    },
+    "retail": {
+      "used": [
+        "flow"
+      ],
+      "dropped": {},
+      "fit_std": 0.7784557067270628
+    }
+  },
+  "n_entities": 15,
+  "n_fit_hours": 600,
+  "n_event_hours": 48,
+  "graph_edges": 88,
+  "fit_gross_usd": {
+    "Aave": 69581773986.03766,
+    "Binance": 68200517209.74559,
+    "Bitfinex": 17731456771.741657,
+    "Bullish": 4331792383.260042,
+    "Bybit": 18259471348.858635,
+    "Coinbase": 116046388877.23703,
+    "Copper": 6314962286.323015,
+    "Crypto.com": 6401192841.557744,
+    "Ethena": 102916319.22876702,
+    "HTX": 12149004942.467327,
+    "Kraken": 7406741879.824895,
+    "Lido": 0.0,
+    "MakerSky": 22673176930.217567,
+    "OKX": 20394531856.30612,
+    "retail": 349720853767.6471
+  },
+  "settings": {
+    "own_lag": true,
+    "graph_window": "fit",
+    "topk_window": "fit",
+    "retail_mode": "aggregate",
+    "abduction": "full",
+    "bootstrap": "joint_moving_block",
+    "joint_residual_rows": true,
+    "block_len": 24,
+    "block_unit": "hours",
+    "s_star_quantile": 0.95,
+    "s_star_window": [
+      "2025-09-15 00:00:00",
+      "2025-10-09 23:00:00"
+    ],
+    "s_star_window_rows": 600,
+    "s_star_excludes_event_window": true,
+    "n_sims": 2000,
+    "seed": 7,
+    "ranking_engine": "fastscm",
+    "mc_error": {
+      "n_rep": 20,
+      "n_sims": 500,
+      "seed0": 1000
+    },
+    "h1_bootstrap": {
+      "B": 2000,
+      "block_len": 24,
+      "seed": 7
+    }
+  },
+  "spectral_radius_A": 0.7678858236279298,
+  "oc_covar_ranking": [
+    {
+      "entity": "retail",
+      "exported_risk": 55.93780534167418,
+      "mc_se": 0.5679531689432248
+    },
+    {
+      "entity": "MakerSky",
+      "exported_risk": 34.488528660613,
+      "mc_se": 0.24854234673291578
+    },
+    {
+      "entity": "Coinbase",
+      "exported_risk": 34.129392035303994,
+      "mc_se": 0.39993762074291733
+    },
+    {
+      "entity": "Bitfinex",
+      "exported_risk": 32.35246085324198,
+      "mc_se": 0.41005891242119286
+    },
+    {
+      "entity": "Kraken",
+      "exported_risk": 31.08197135155377,
+      "mc_se": 0.39131587558349623
+    },
+    {
+      "entity": "Crypto.com",
+      "exported_risk": 29.280878787795675,
+      "mc_se": 0.4606099549020275
+    },
+    {
+      "entity": "Binance",
+      "exported_risk": 25.621632571605073,
+      "mc_se": 0.33843901331418347
+    },
+    {
+      "entity": "Bullish",
+      "exported_risk": 18.46145798982148,
+      "mc_se": 0.20384838090056073
+    },
+    {
+      "entity": "OKX",
+      "exported_risk": 16.52533887837495,
+      "mc_se": 0.20712265171066038
+    },
+    {
+      "entity": "Bybit",
+      "exported_risk": 16.401334039813587,
+      "mc_se": 0.225338757731686
+    },
+    {
+      "entity": "HTX",
+      "exported_risk": 8.903493885388787,
+      "mc_se": 0.14625216006512493
+    },
+    {
+      "entity": "Copper",
+      "exported_risk": 5.49282089502222,
+      "mc_se": 0.11589327764152853
+    },
+    {
+      "entity": "Lido",
+      "exported_risk": 3.7992774989095075,
+      "mc_se": 0.1453724050127485
+    },
+    {
+      "entity": "Aave",
+      "exported_risk": 2.8355631182817227,
+      "mc_se": 0.12748516924492564
+    },
+    {
+      "entity": "Ethena",
+      "exported_risk": 0.7434985344745542,
+      "mc_se": 0.05594369338618848
+    }
+  ],
+  "H1": {
+    "scores": [
+      {
+        "model": "observed_onchain",
+        "rmse": 1.13363231479626,
+        "corr": 0.6189928998073158,
+        "n": 288
+      },
+      {
+        "model": "estimated_granger",
+        "rmse": 1.1258818771867953,
+        "corr": 0.6371997528180445,
+        "n": 288
+      },
+      {
+        "model": "estimated_partial_corr",
+        "rmse": 1.140840593436856,
+        "corr": 0.6268751499975258,
+        "n": 288
+      }
+    ],
+    "H1_point_better": false,
+    "rmse_gap_vs_best_estimated": -0.007750437609464589,
+    "comparison_nodes": [
+      "Aave",
+      "Binance",
+      "Ethena",
+      "Lido",
+      "MakerSky",
+      "retail"
+    ],
+    "edge_counts": {
+      "observed": 12,
+      "granger": 14,
+      "partial_corr": 10
+    },
+    "bootstrap": {
+      "granger": {
+        "mean_diff": -0.011344703083996235,
+        "ci95": [
+          -0.03197735040023416,
+          0.009245247037746606
+        ],
+        "boot_mean": -0.011365352116708685,
+        "ci_contains_mean": true,
+        "bootstrap": "circular_block",
+        "prob_observed_better": 0.2295,
+        "status": "inconclusive",
+        "block_len": 24,
+        "replicates": 2000,
+        "ci95_weighted": [
+          -0.03257833497186373,
+          0.009005312145551319
+        ],
+        "ci95_block8": [
+          -0.045503354846983445,
+          0.010416339564659453
+        ],
+        "mean_diff_weighted": -0.011821120261556371,
+        "status_weighted": "inconclusive",
+        "status_block8": "inconclusive"
+      },
+      "partial_corr": {
+        "mean_diff": -0.0027156581613334905,
+        "ci95": [
+          -0.017611842818240773,
+          0.012380003304099793
+        ],
+        "boot_mean": -0.002738415635835094,
+        "ci_contains_mean": true,
+        "bootstrap": "circular_block",
+        "prob_observed_better": 0.268,
+        "status": "inconclusive",
+        "block_len": 24,
+        "replicates": 2000,
+        "ci95_weighted": [
+          -0.004173552891495053,
+          0.026880848689019035
+        ],
+        "ci95_block8": [
+          -0.025958104502438864,
+          0.013332012685564618
+        ],
+        "mean_diff_weighted": 0.011066993937051742,
+        "status_weighted": "inconclusive",
+        "status_block8": "inconclusive"
+      }
+    },
+    "H1_supported": false
+  },
+  "counterfactual_attribution": [
+    {
+      "i": "MakerSky",
+      "j": "retail",
+      "L_observed": 14.533118795894708,
+      "L_counterfactual": 12.27280182245571,
+      "attribution": 2.2603169734389983,
+      "attribution_share": 0.1555286931307194
+    },
+    {
+      "i": "Kraken",
+      "j": "retail",
+      "L_observed": 14.533118795894708,
+      "L_counterfactual": 12.465940527678365,
+      "attribution": 2.0671782682163435,
+      "attribution_share": 0.14223913650250192
+    },
+    {
+      "i": "retail",
+      "j": "Bullish",
+      "L_observed": 9.17086737847357,
+      "L_counterfactual": 7.878403001749479,
+      "attribution": 1.2924643767240909,
+      "attribution_share": 0.1409315306159419
+    },
+    {
+      "i": "Coinbase",
+      "j": "retail",
+      "L_observed": 14.533118795894708,
+      "L_counterfactual": 13.007489307429093,
+      "attribution": 1.525629488465615,
+      "attribution_share": 0.10497605571741231
+    },
+    {
+      "i": "retail",
+      "j": "Coinbase",
+      "L_observed": 12.306787089248184,
+      "L_counterfactual": 11.181956708165322,
+      "attribution": 1.1248303810828624,
+      "attribution_share": 0.09139919078193606
+    },
+    {
+      "i": "Bitfinex",
+      "j": "retail",
+      "L_observed": 14.533118795894708,
+      "L_counterfactual": 13.216293774513435,
+      "attribution": 1.3168250213812733,
+      "attribution_share": 0.09060856378283015
+    },
+    {
+      "i": "Crypto.com",
+      "j": "Binance",
+      "L_observed": 18.859787433477948,
+      "L_counterfactual": 17.205643386160922,
+      "attribution": 1.6541440473170255,
+      "attribution_share": 0.08770745975539256
+    },
+    {
+      "i": "MakerSky",
+      "j": "Coinbase",
+      "L_observed": 12.306787089248184,
+      "L_counterfactual": 11.300772904164598,
+      "attribution": 1.0060141850835862,
+      "attribution_share": 0.08174466477627534
+    },
+    {
+      "i": "Crypto.com",
+      "j": "Bullish",
+      "L_observed": 9.17086737847357,
+      "L_counterfactual": 8.44881456298581,
+      "attribution": 0.7220528154877606,
+      "attribution_share": 0.07873331776475231
+    },
+    {
+      "i": "retail",
+      "j": "OKX",
+      "L_observed": 10.640953832002973,
+      "L_counterfactual": 9.84374998594943,
+      "attribution": 0.7972038460535433,
+      "attribution_share": 0.07491845737136177
+    }
+  ],
+  "counterfactual_attribution_scope": "all 15 entities as sources, 210 ordered pairs with positive realised target loss, ranked by attribution share, top 10",
+  "falsification": [
+    {
+      "model": "true_direction",
+      "rmse": 1.454341807706774,
+      "corr": 0.389791867076081,
+      "n": 720
+    },
+    {
+      "model": "reversed_edges",
+      "rmse": 1.4362390624234387,
+      "corr": 0.4068790399610994,
+      "n": 720
+    },
+    {
+      "model": "symmetric",
+      "rmse": 1.4431848638725528,
+      "corr": 0.3981569065709967,
+      "n": 720
+    }
+  ],
+  "falsification_ci": {
+    "reversed_minus_true": {
+      "mean_diff": -0.009612519069486588,
+      "ci95": [
+        -0.016396963291193948,
+        -0.0026748521931850965
+      ],
+      "boot_mean": -0.00964362546439314,
+      "ci_contains_mean": true,
+      "bootstrap": "circular_block",
+      "prob_observed_better": 0.0,
+      "status": "estimated_better",
+      "block_len": 24,
+      "replicates": 2000
+    },
+    "symmetric_minus_true": {
+      "mean_diff": -0.0044787965239946334,
+      "ci95": [
+        -0.007123760461390999,
+        -0.0016968306902257506
+      ],
+      "boot_mean": -0.004474903151212257,
+      "ci_contains_mean": true,
+      "bootstrap": "circular_block",
+      "prob_observed_better": 0.0,
+      "status": "estimated_better",
+      "block_len": 24,
+      "replicates": 2000
+    }
+  },
+  "external_validity": {
+    "transmitter_scores": {
+      "Ethena": 0.7434985344745542,
+      "Binance": 25.621632571605073
+    },
+    "absorber_scores": {
+      "Lido": 3.7992774989095075,
+      "Aave": 2.8355631182817227
+    },
+    "separation": 9.865145244444198,
+    "pairwise_concordance": 0.5,
+    "detail": {
+      "Aave": 2.8355631182817227,
+      "Lido": 3.7992774989095075,
+      "Ethena": 0.7434985344745542,
+      "Binance": 25.621632571605073
+    },
+    "nondegenerate": true,
+    "vacuous": false,
+    "nondegenerate_by_entity": {
+      "Ethena": true,
+      "Binance": true,
+      "Aave": true,
+      "Lido": true
+    }
+  },
+  "placebo": {
+    "structural_zero_check": {
+      "note": "holds by construction (Prop.), not evidence",
+      "n_connected_pairs": 196,
+      "n_unconnected_pairs": 14,
+      "mean_abs_attr_connected": 0.2547774926460234,
+      "mean_abs_attr_unconnected": 0.0,
+      "max_abs_attr_unconnected": 0.0,
+      "passes": true
+    },
+    "rolling_temporal": {
+      "event_stat": 0.2547774926460237,
+      "calm_stats": [
+        0.20483114577798694,
+        0.07248054766348878,
+        0.06519821152140393,
+        0.32812977243288816,
+        0.4147365090404118,
+        0.1872729116042471,
+        0.18216613205196464,
+        0.16315621472268602,
+        0.09746894928868514,
+        0.05672157111932877,
+        0.41343918146581293,
+        0.5188176727363409,
+        0.18118102786002643,
+        0.13359923265425624,
+        0.16823907458645176,
+        0.12942894027392743,
+        0.08338663415647211,
+        0.24045231452892707,
+        0.30818117926161487,
+        0.12660511881635558
+      ],
+      "n_windows": 20,
+      "n_connected_pairs": 196,
+      "p_value": 0.2857142857142857,
+      "passes": false
+    },
+    "time_shift": {
+      "real_stat": 0.2547774926460237,
+      "placebo_stats": [
+        0.15392606648934484,
+        0.15150192788292421,
+        0.17293039841226732,
+        0.1556304783274243,
+        0.12964205754903615,
+        0.14213668394429457,
+        0.1480042221368233,
+        0.14429312929963087,
+        0.15274031631055857,
+        0.14793825158680057,
+        0.13591556791002687,
+        0.1623872229430472,
+        0.13410335785579108,
+        0.12321120825340384,
+        0.14671549939702866,
+        0.10838949013551423,
+        0.15507560711658508,
+        0.12917492237540332,
+        0.2336485720345504,
+        0.1695087906921904,
+        0.14995511745764603,
+        0.15519111190946458,
+        0.15295020151953423,
+        0.16547344427654403,
+        0.11686401663057719,
+        0.13894255832667504,
+        0.16298136725547038,
+        0.14252562384857279,
+        0.19091901300004932,
+        0.15901036967010038,
+        0.1501688503222034,
+        0.13685162856794428,
+        0.15734146822945022,
+        0.14849036668203655,
+        0.15201901084506203,
+        0.13882752078074528,
+        0.14490379233010875,
+        0.12203264775028727,
+        0.1552675172522163,
+        0.19168044272596707,
+        0.16484113502090933,
+        0.14159566970849238,
+        0.1451691425089097,
+        0.14944601797465576,
+        0.1408651489266906,
+        0.14447913359423326,
+        0.13844170699086214,
+        0.16297759309566684,
+        0.16549158409577772,
+        0.15914156169444316,
+        0.1299125071228556,
+        0.14010969006106472,
+        0.1422907932453519,
+        0.16921410093526232,
+        0.18006591584622927,
+        0.1891342397496776,
+        0.16818281861528234,
+        0.13925654353764116,
+        0.19265851535990883,
+        0.17099338470737105,
+        0.14207320145333305,
+        0.16613647785650085,
+        0.18131921440853224,
+        0.12490282452252703,
+        0.1320867429460388,
+        0.14691225609371905,
+        0.14702689186285833,
+        0.13772929015032187,
+        0.17017361358455255,
+        0.16209181208068962,
+        0.1401379920196894,
+        0.16243437774618674,
+        0.16075912686272625,
+        0.1620848056807496,
+        0.13178017318767118,
+        0.12729143312587152,
+        0.1307242706512445,
+        0.17926028364053412,
+        0.11784390715723371,
+        0.1420370512936081,
+        0.15202127301474952,
+        0.1662142548205797,
+        0.1353269148379116,
+        0.1318834648035043,
+        0.17333885703484764,
+        0.1515760214166705,
+        0.153766460651192,
+        0.16798562956857727,
+        0.18562411511758997,
+        0.13761283746237216,
+        0.15281697740026892,
+        0.14441611662621173,
+        0.13103464735880985,
+        0.14455875257492054,
+        0.1364526657957549,
+        0.1298130044609527,
+        0.15119969702199687,
+        0.1549162658668251,
+        0.16580371201063412,
+        0.15838540096804515
+      ],
+      "p_value": 0.009900990099009901,
+      "passes": true,
+      "B": 100,
+      "seed": 11
+    }
+  },
+  "confounding_sensitivity": {
+    "edges": [
+      {
+        "edge": "MakerSky->retail",
+        "coef": 0.2921763328343086,
+        "t_stat": 8.405580648323907,
+        "robustness_value": 0.23870342963978147
+      },
+      {
+        "edge": "retail->Coinbase",
+        "coef": 0.24190343547064258,
+        "t_stat": 7.962874584535776,
+        "robustness_value": 0.22743732885151563
+      },
+      {
+        "edge": "Bitfinex->retail",
+        "coef": 0.1367880023938144,
+        "t_stat": 5.762860033019729,
+        "robustness_value": 0.17079780891222504
+      },
+      {
+        "edge": "Bullish->Coinbase",
+        "coef": 0.16392546743678527,
+        "t_stat": 5.109039042414922,
+        "robustness_value": 0.152810925228699
+      },
+      {
+        "edge": "Bitfinex->Coinbase",
+        "coef": 0.11459398904811874,
+        "t_stat": 4.889228461279923,
+        "robustness_value": 0.14675789719755025
+      },
+      {
+        "edge": "Binance->Bybit",
+        "coef": 0.14557852657544076,
+        "t_stat": 4.226951663737056,
+        "robustness_value": 0.12818447037486028
+      },
+      {
+        "edge": "Kraken->retail",
+        "coef": 0.12714207621648654,
+        "t_stat": 4.10278663645201,
+        "robustness_value": 0.12491592959487559
+      },
+      {
+        "edge": "Coinbase->retail",
+        "coef": 0.12207582559545407,
+        "t_stat": 3.981182054459025,
+        "robustness_value": 0.12145307688512663
+      },
+      {
+        "edge": "Binance->Kraken",
+        "coef": 0.12391038395124439,
+        "t_stat": 3.9292079543879868,
+        "robustness_value": 0.11979067385683315
+      },
+      {
+        "edge": "retail->Bullish",
+        "coef": 0.11744036203705109,
+        "t_stat": 3.8910341089227036,
+        "robustness_value": 0.11858305364133312
+      },
+      {
+        "edge": "MakerSky->Coinbase",
+        "coef": 0.12324719964174621,
+        "t_stat": 3.594672524864429,
+        "robustness_value": 0.11018780206653794
+      },
+      {
+        "edge": "Binance->Crypto.com",
+        "coef": 0.11508435558543287,
+        "t_stat": 3.267189546110871,
+        "robustness_value": 0.10048216013959942
+      },
+      {
+        "edge": "retail->Kraken",
+        "coef": 0.09992403394725533,
+        "t_stat": 3.2040596351632114,
+        "robustness_value": 0.0988386661401145
+      },
+      {
+        "edge": "retail->OKX",
+        "coef": 0.09999564948893344,
+        "t_stat": 3.0571640266791826,
+        "robustness_value": 0.09439032156598225
+      },
+      {
+        "edge": "retail->Copper",
+        "coef": 0.09754354073181717,
+        "t_stat": 3.02743073918058,
+        "robustness_value": 0.09323779107985905
+      }
+    ],
+    "n_coefficients": 88,
+    "own_lag": true,
+    "design": "parent stresses only",
+    "exog_columns": [],
+    "rv_median": 0.049216478185455007,
+    "rv_iqr": [
+      0.0215159744988105,
+      0.07890770769247547
+    ],
+    "note": "RV is the partial-R^2 a hidden confounder needs in both parent and child to nullify the edge; larger = harder to overturn."
+  },
+  "resolution_robustness": {
+    "common_entities": [
+      "retail",
+      "MakerSky",
+      "Binance",
+      "Lido",
+      "Aave",
+      "Ethena"
+    ],
+    "n_common": 6,
+    "spearman": 0.7714285714285715,
+    "p_value": 0.07239650145772594
+  },
+  "baselines": {
+    "delta_covar": [
+      {
+        "asset": "BTC",
+        "delta_covar": -0.004433734601662861
+      },
+      {
+        "asset": "ETH",
+        "delta_covar": -0.003998466472255802
+      },
+      {
+        "asset": "AAVE",
+        "delta_covar": -0.003954878321038206
+      },
+      {
+        "asset": "BNB",
+        "delta_covar": -0.0032623869727307023
+      },
+      {
+        "asset": "stETH",
+        "delta_covar": -0.0025855946147781677
+      },
+      {
+        "asset": "ENA",
+        "delta_covar": -0.002581262813539477
+      },
+      {
+        "asset": "USDe",
+        "delta_covar": -0.0015989945272599695
+      },
+      {
+        "asset": "USDC",
+        "delta_covar": -0.0005794998896308046
+      },
+      {
+        "asset": "DAI",
+        "delta_covar": 0.000782197408873777
+      }
+    ],
+    "mes": [
+      {
+        "asset": "ENA",
+        "MES": -0.017617513605980045
+      },
+      {
+        "asset": "AAVE",
+        "MES": -0.01435107785471765
+      },
+      {
+        "asset": "BNB",
+        "MES": -0.01403726255693157
+      },
+      {
+        "asset": "ETH",
+        "MES": -0.011840467127119503
+      },
+      {
+        "asset": "stETH",
+        "MES": -0.008811035881015108
+      },
+      {
+        "asset": "BTC",
+        "MES": -0.006724160677950665
+      },
+      {
+        "asset": "USDe",
+        "MES": -0.00010671045377769222
+      },
+      {
+        "asset": "USDC",
+        "MES": -4.03722550768854e-06
+      },
+      {
+        "asset": "DAI",
+        "MES": 0.00017773129581810483
+      }
+    ]
+  },
+  "ranking_agreement": {
+    "entities": [
+      "retail",
+      "MakerSky",
+      "Binance",
+      "Lido",
+      "Aave",
+      "Ethena"
+    ],
+    "spearman_oc_vs_deltacovar": 0.2571428571428572
+  },
+  "backtests": {
+    "BTC": {
+      "kupiec": {
+        "n": 886,
+        "failures": 59,
+        "rate": 0.06659142212189616,
+        "expected_rate": 0.05,
+        "LR_pof": 4.671464673679338,
+        "p_value": 0.030667762424842815
+      },
+      "christoffersen": {
+        "LR_ind": 3.8633524293015853,
+        "p_value_ind": 0.04935162555144923,
+        "LR_cc": 8.534817102980924,
+        "p_value_cc": 0.014018063213101506
+      }
+    },
+    "ETH": {
+      "kupiec": {
+        "n": 886,
+        "failures": 55,
+        "rate": 0.062076749435665914,
+        "expected_rate": 0.05,
+        "LR_pof": 2.534938315765885,
+        "p_value": 0.11135123800665236
+      },
+      "christoffersen": {
+        "LR_ind": 3.397654681910808,
+        "p_value_ind": 0.06528918774890602,
+        "LR_cc": 5.932592997676693,
+        "p_value_cc": 0.05149366447214632
+      }
+    }
+  }
+}

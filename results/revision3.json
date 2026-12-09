@@ -1,0 +1,85 @@
+{
+  "generated": "2026-12-08",
+  "data_backend": "bigquery",
+  "spec": {
+    "specification": "main",
+    "own_lag": true,
+    "graph_window": "fit",
+    "topk_window": "fit",
+    "retail_mode": "aggregate"
+  },
+  "own_lag": true,
+  "graph_window": "fit",
+  "topk_window": "fit",
+  "base_top5": [
+    "retail",
+    "Coinbase",
+    "MakerSky",
+    "Kraken",
+    "Bitfinex"
+  ],
+  "n_edges_with_rv": 15,
+  "drop_low_rv": {
+    "n_total_edges": 88,
+    "n_dropped": 22,
+    "dropped": [
+      "Bullish->Bybit",
+      "Bitfinex->Bybit",
+      "HTX->Kraken",
+      "Bybit->Bullish",
+      "Copper->Bullish",
+      "retail->Bybit",
+      "Ethena->Aave",
+      "Kraken->Coinbase",
+      "HTX->Crypto.com",
+      "Kraken->Binance",
+      "Coinbase->OKX",
+      "Copper->OKX",
+      "Copper->retail",
+      "OKX->Bybit",
+      "Bybit->OKX",
+      "retail->MakerSky",
+      "Coinbase->Bybit",
+      "Bitfinex->Binance",
+      "Copper->Bybit",
+      "HTX->OKX",
+      "Bybit->Kraken",
+      "Crypto.com->Bitfinex"
+    ],
+    "ranking_spearman_vs_base": 0.9857142857142854,
+    "top5_after_drop": [
+      "retail",
+      "Coinbase",
+      "MakerSky",
+      "Bitfinex",
+      "Kraken"
+    ],
+    "top3_overlap": 1.0
+  },
+  "latent_shock": {
+    "moderate": {
+      "strength": 0.3,
+      "ranking_spearman_vs_base": 0.9454874195441353,
+      "top5": [
+        "retail",
+        "Coinbase",
+        "Kraken",
+        "Binance",
+        "Bitfinex"
+      ],
+      "top3_overlap": 0.6666666666666666
+    },
+    "strong": {
+      "strength": 0.6,
+      "ranking_spearman_vs_base": 0.8999999999999999,
+      "top5": [
+        "retail",
+        "Kraken",
+        "Binance",
+        "Bitfinex",
+        "MakerSky"
+      ],
+      "top3_overlap": 0.3333333333333333
+    }
+  }
+}

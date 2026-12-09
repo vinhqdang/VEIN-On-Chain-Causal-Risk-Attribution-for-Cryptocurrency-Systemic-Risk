@@ -1,0 +1,662 @@
+{
+  "generated": "2026-12-08",
+  "source": "snapshot (retail-split and flow rows), results/coverage.json (D0)",
+  "conventions": {
+    "topk": 12,
+    "min_row_usd": 1000.0,
+    "ranking_window": "fit",
+    "usd": "daily ETH/USD for ETH-denominated tokens (model convention)",
+    "d0_bridge": "per-token daily/mean ETH factor measured on split rows"
+  },
+  "headline": {
+    "oct25": {
+      "D1_over_D0": 0.20413823441630632,
+      "N_over_D1": 0.030088768700631915,
+      "I_over_D1_plus_I": 0.2690371466521328,
+      "P_over_D1": 0.9373709726466021
+    },
+    "ftx": {
+      "D1_over_D0": 0.16953235459647442,
+      "N_over_D1": 0.020926499165583833,
+      "I_over_D1_plus_I": 0.31150993454823817,
+      "P_over_D1": 0.9550846832216977
+    },
+    "svb": {
+      "D1_over_D0": 0.22845571649472732,
+      "N_over_D1": 0.016192643572227553,
+      "I_over_D1_plus_I": 0.2864640000734636,
+      "P_over_D1": 0.9663416502446225
+    }
+  },
+  "episodes": {
+    "oct25": {
+      "episode": "oct25",
+      "label": "Oct-2025 cascade",
+      "extract": "oct25_hourly",
+      "coverage_key": "oct25_hourly",
+      "tokens": [
+        "USDe",
+        "sUSDe",
+        "wBETH",
+        "USDC",
+        "USDT"
+      ],
+      "panel_tokens": [
+        "USDe",
+        "sUSDe",
+        "wBETH",
+        "USDC",
+        "USDT"
+      ],
+      "d0": {
+        "coverage_json_usd_mean_eth": 2956028636971.2466,
+        "adjusted_usd_daily_eth": 2956099303461.2896,
+        "per_token_daily_over_mean": {
+          "USDe": 1.0,
+          "sUSDe": 1.0,
+          "wBETH": 1.0295677497293383,
+          "USDC": 1.0,
+          "USDT": 1.0
+        },
+        "per_token_mean_eth_usd": {
+          "USDe": 100153242471.4872,
+          "sUSDe": 25794780135.045067,
+          "wBETH": 2389985395.9070535,
+          "USDC": 1898772437312.1216,
+          "USDT": 928918191656.6859
+        },
+        "d0_source": "results/coverage.json:oct25_hourly"
+      },
+      "mean_eth_usd": 4200.972241024306,
+      "check": {
+        "split_rows_usd_daily": 827744245694.1722,
+        "split_share_of_D0_adjusted": 0.2800123273006994
+      },
+      "full": {
+        "window": [
+          "2025-09-15",
+          "2025-10-25"
+        ],
+        "D0_usd": 2956099303461.2896,
+        "D1_usd": 603452892567.8606,
+        "N_usd": 18157154506.201637,
+        "one_side_usd": 585295738061.6589,
+        "I_usd": 222106012106.97894,
+        "M_usd": 2185341019.332769,
+        "P_usd": 565659224852.741,
+        "rows": 333132,
+        "ratios": {
+          "D1_over_D0": 0.20413823441630632,
+          "N_over_D1": 0.030088768700631915,
+          "I_over_D1_plus_I": 0.2690371466521328,
+          "P_over_D1": 0.9373709726466021,
+          "M_over_D0": 0.0007392650905786414,
+          "I_over_D0": 0.07513482779381449,
+          "N_over_D0": 0.006142268118307619
+        },
+        "by_type": {
+          "cex": {
+            "volume_usd": 451085170530.3433,
+            "rows": 259794,
+            "share_named_counterparty": 0.04025216454102042,
+            "share_unlabelled_counterparty": 0.9597478354589796
+          },
+          "custodian": {
+            "volume_usd": 20516386910.23362,
+            "rows": 2474,
+            "share_named_counterparty": 0.04585818963919577,
+            "share_unlabelled_counterparty": 0.9541418103608043
+          },
+          "defi": {
+            "volume_usd": 142865565289.00958,
+            "rows": 18991,
+            "share_named_counterparty": 0.07050954356781164,
+            "share_unlabelled_counterparty": 0.9294904564321883
+          },
+          "retail": {
+            "volume_usd": 585295738061.6589,
+            "rows": 265476,
+            "share_named_counterparty": 1.0,
+            "share_unlabelled_counterparty": 0.0
+          }
+        }
+      },
+      "fit": {
+        "window": [
+          "2025-09-15",
+          "2025-10-10"
+        ],
+        "D0_usd": null,
+        "D1_usd": 379465674287.96576,
+        "N_usd": 10588459423.0676,
+        "one_side_usd": 368877214864.89813,
+        "I_usd": 138819664911.3104,
+        "M_usd": 1616993800.9251842,
+        "P_usd": 359657390700.22656,
+        "rows": 188984,
+        "ratios": {
+          "D1_over_D0": null,
+          "N_over_D1": 0.027903602724899744,
+          "I_over_D1_plus_I": 0.26784408975522933,
+          "P_over_D1": 0.9477995377977001,
+          "M_over_D0": null,
+          "I_over_D0": null,
+          "N_over_D0": null
+        },
+        "by_type": {
+          "cex": {
+            "volume_usd": 283030839591.1821,
+            "rows": 144208,
+            "share_named_counterparty": 0.03741097414812419,
+            "share_unlabelled_counterparty": 0.9625890258518758
+          },
+          "custodian": {
+            "volume_usd": 10625726430.679323,
+            "rows": 1585,
+            "share_named_counterparty": 0.051425278787697495,
+            "share_unlabelled_counterparty": 0.9485747212123026
+          },
+          "defi": {
+            "volume_usd": 92331788505.57318,
+            "rows": 10778,
+            "share_named_counterparty": 0.06472580453793236,
+            "share_unlabelled_counterparty": 0.9352741954620677
+          },
+          "retail": {
+            "volume_usd": 368877214864.89813,
+            "rows": 146841,
+            "share_named_counterparty": 1.0,
+            "share_unlabelled_counterparty": 0.0
+          }
+        }
+      },
+      "event": {
+        "window": [
+          "2025-10-10",
+          "2025-10-12"
+        ],
+        "D0_usd": null,
+        "D1_usd": 48136618353.95352,
+        "N_usd": 580399652.528259,
+        "one_side_usd": 47556218701.42526,
+        "I_usd": 20250429744.578262,
+        "M_usd": 18908268.74761,
+        "P_usd": 45401737958.153885,
+        "rows": 20464,
+        "ratios": {
+          "D1_over_D0": null,
+          "N_over_D1": 0.012057341632528494,
+          "I_over_D1_plus_I": 0.2961149853317477,
+          "P_over_D1": 0.9431850327397372,
+          "M_over_D0": null,
+          "I_over_D0": null,
+          "N_over_D0": null
+        },
+        "by_type": {
+          "cex": {
+            "volume_usd": 35996708595.65422,
+            "rows": 16405,
+            "share_named_counterparty": 0.01612368672502266,
+            "share_unlabelled_counterparty": 0.9838763132749774
+          },
+          "custodian": {
+            "volume_usd": 2362164488.5894294,
+            "rows": 140,
+            "share_named_counterparty": 0.02501587049597027,
+            "share_unlabelled_counterparty": 0.9749841295040298
+          },
+          "defi": {
+            "volume_usd": 9886603213.856611,
+            "rows": 1155,
+            "share_named_counterparty": 0.005033715031696101,
+            "share_unlabelled_counterparty": 0.994966284968304
+          },
+          "retail": {
+            "volume_usd": 47556218701.42526,
+            "rows": 16733,
+            "share_named_counterparty": 1.0,
+            "share_unlabelled_counterparty": 0.0
+          }
+        }
+      },
+      "by_token_full": {
+        "USDC": {
+          "usd_daily_all_rows": 370053256531.8952,
+          "D1_usd": 302415352450.1548,
+          "N_usd": 1950824180.183826,
+          "N_over_D1": 0.006450810662813053
+        },
+        "USDT": {
+          "usd_daily_all_rows": 406706668568.8265,
+          "D1_usd": 270843348102.75854,
+          "N_usd": 16081821286.616318,
+          "N_over_D1": 0.059376836829364704
+        },
+        "USDe": {
+          "usd_daily_all_rows": 45754443125.36348,
+          "D1_usd": 26167370690.84822,
+          "N_usd": 124509039.40149245,
+          "N_over_D1": 0.004758179217640626
+        },
+        "sUSDe": {
+          "usd_daily_all_rows": 3290212962.4350915,
+          "D1_usd": 3290212778.290407,
+          "N_usd": 0.0,
+          "N_over_D1": 0.0
+        },
+        "wBETH": {
+          "usd_daily_all_rows": 1939664505.651983,
+          "D1_usd": 736608545.8085355,
+          "N_usd": 0.0,
+          "N_over_D1": 0.0
+        }
+      }
+    },
+    "ftx": {
+      "episode": "ftx",
+      "label": "FTX collapse",
+      "extract": "ftx_ext",
+      "coverage_key": "ftx_ext",
+      "tokens": [
+        "USDC",
+        "USDT",
+        "WETH"
+      ],
+      "panel_tokens": [
+        "USDC",
+        "USDT",
+        "WETH"
+      ],
+      "d0": {
+        "coverage_json_usd_mean_eth": 1182233065246.6611,
+        "adjusted_usd_daily_eth": 1166036285998.769,
+        "per_token_daily_over_mean": {
+          "USDC": 1.0,
+          "USDT": 1.0,
+          "WETH": 0.9551375315067197
+        },
+        "per_token_mean_eth_usd": {
+          "USDC": 618534680869.9191,
+          "USDT": 202666551045.5464,
+          "WETH": 361031833331.1956
+        },
+        "d0_source": "results/coverage.json:ftx_ext"
+      },
+      "mean_eth_usd": 1383.5274605948998,
+      "check": {
+        "split_rows_usd_daily": 287122337750.2019,
+        "split_share_of_D0_adjusted": 0.24623790974417842
+      },
+      "full": {
+        "window": [
+          "2022-10-01",
+          "2022-11-16"
+        ],
+        "D0_usd": 1166036285998.769,
+        "D1_usd": 197680877110.29938,
+        "N_usd": 4136768709.9005604,
+        "one_side_usd": 193544108400.3988,
+        "I_usd": 89441460639.90253,
+        "M_usd": 0.0,
+        "P_usd": 188801977893.87762,
+        "rows": 292572,
+        "ratios": {
+          "D1_over_D0": 0.16953235459647442,
+          "N_over_D1": 0.020926499165583833,
+          "I_over_D1_plus_I": 0.31150993454823817,
+          "P_over_D1": 0.9550846832216977,
+          "M_over_D0": 0.0,
+          "I_over_D0": 0.076705555147704,
+          "N_over_D0": 0.0035477186770025847
+        },
+        "by_type": {
+          "cex": {
+            "volume_usd": 166582075517.89148,
+            "rows": 237397,
+            "share_named_counterparty": 0.024833216281161398,
+            "share_unlabelled_counterparty": 0.9751667837188385
+          },
+          "custodian": {
+            "volume_usd": 514103286.1065041,
+            "rows": 1263,
+            "share_named_counterparty": 0.0006492211647463683,
+            "share_unlabelled_counterparty": 0.9993507788352536
+          },
+          "defi": {
+            "volume_usd": 30796667357.13041,
+            "rows": 12199,
+            "share_named_counterparty": 0.006872019028573289,
+            "share_unlabelled_counterparty": 0.9931279809714267
+          },
+          "retail": {
+            "volume_usd": 193544108400.3988,
+            "rows": 239536,
+            "share_named_counterparty": 1.0,
+            "share_unlabelled_counterparty": 0.0
+          }
+        }
+      },
+      "fit": {
+        "window": [
+          "2022-10-01",
+          "2022-11-08"
+        ],
+        "D0_usd": null,
+        "D1_usd": 120018300180.49857,
+        "N_usd": 2708298618.615613,
+        "one_side_usd": 117310001561.88295,
+        "I_usd": 51056396242.894745,
+        "M_usd": 0.0,
+        "P_usd": 115136732356.34427,
+        "rows": 221298,
+        "ratios": {
+          "D1_over_D0": null,
+          "N_over_D1": 0.022565713849825687,
+          "I_over_D1_plus_I": 0.29844504950361045,
+          "P_over_D1": 0.9593264709064135,
+          "M_over_D0": null,
+          "I_over_D0": null,
+          "N_over_D0": null
+        },
+        "by_type": {
+          "cex": {
+            "volume_usd": 103571771207.15952,
+            "rows": 178174,
+            "share_named_counterparty": 0.02614900360445317,
+            "share_unlabelled_counterparty": 0.9738509963955468
+          },
+          "custodian": {
+            "volume_usd": 277087064.591991,
+            "rows": 920,
+            "share_named_counterparty": 0.0008619739083550981,
+            "share_unlabelled_counterparty": 0.999138026091645
+          },
+          "defi": {
+            "volume_usd": 16281271034.661924,
+            "rows": 9045,
+            "share_named_counterparty": 0.006853904947425325,
+            "share_unlabelled_counterparty": 0.9931460950525747
+          },
+          "retail": {
+            "volume_usd": 117310001561.88295,
+            "rows": 179626,
+            "share_named_counterparty": 1.0,
+            "share_unlabelled_counterparty": 0.0
+          }
+        }
+      },
+      "event": {
+        "window": [
+          "2022-11-08",
+          "2022-11-12"
+        ],
+        "D0_usd": null,
+        "D1_usd": 50518364358.4625,
+        "N_usd": 1071759712.089937,
+        "one_side_usd": 49446604646.37257,
+        "I_usd": 25674461973.81741,
+        "M_usd": 0.0,
+        "P_usd": 48044262243.712296,
+        "rows": 38942,
+        "ratios": {
+          "D1_over_D0": null,
+          "N_over_D1": 0.021215249656245112,
+          "I_over_D1_plus_I": 0.33696691945577756,
+          "P_over_D1": 0.9510256884566818,
+          "M_over_D0": null,
+          "I_over_D0": null,
+          "N_over_D0": null
+        },
+        "by_type": {
+          "cex": {
+            "volume_usd": 40202341301.0607,
+            "rows": 32381,
+            "share_named_counterparty": 0.026659136692162244,
+            "share_unlabelled_counterparty": 0.9733408633078378
+          },
+          "custodian": {
+            "volume_usd": 189148656.7360943,
+            "rows": 229,
+            "share_named_counterparty": 0.0003876379953165614,
+            "share_unlabelled_counterparty": 0.9996123620046835
+          },
+          "defi": {
+            "volume_usd": 10176992721.871813,
+            "rows": 1598,
+            "share_named_counterparty": 0.004917464458085554,
+            "share_unlabelled_counterparty": 0.9950825355419144
+          },
+          "retail": {
+            "volume_usd": 49446604646.37257,
+            "rows": 32440,
+            "share_named_counterparty": 1.0,
+            "share_unlabelled_counterparty": 0.0
+          }
+        }
+      },
+      "by_token_full": {
+        "USDC": {
+          "usd_daily_all_rows": 173133438896.06647,
+          "D1_usd": 122014316524.55316,
+          "N_usd": 2547299133.255892,
+          "N_over_D1": 0.020877051200326104
+        },
+        "USDT": {
+          "usd_daily_all_rows": 102936302638.87912,
+          "D1_usd": 64616972657.00159,
+          "N_usd": 1589463452.930266,
+          "N_over_D1": 0.024598234605750124
+        },
+        "WETH": {
+          "usd_daily_all_rows": 11052596215.256268,
+          "D1_usd": 11049587928.744606,
+          "N_usd": 6123.714401839565,
+          "N_over_D1": 5.542029658779599e-07
+        }
+      }
+    },
+    "svb": {
+      "episode": "svb",
+      "label": "SVB failure",
+      "extract": "svb_ext",
+      "coverage_key": "svb_ext",
+      "tokens": [
+        "USDC",
+        "USDT",
+        "WETH"
+      ],
+      "panel_tokens": [
+        "USDC",
+        "USDT",
+        "WETH"
+      ],
+      "d0": {
+        "coverage_json_usd_mean_eth": 1186712954382.2876,
+        "adjusted_usd_daily_eth": 1159916112089.4714,
+        "per_token_daily_over_mean": {
+          "USDC": 1.0,
+          "USDT": 1.0,
+          "WETH": 0.9265657464857436
+        },
+        "per_token_mean_eth_usd": {
+          "USDC": 587095574686.541,
+          "USDT": 234708076333.47006,
+          "WETH": 364909303362.27637
+        },
+        "d0_source": "results/coverage.json:svb_ext"
+      },
+      "mean_eth_usd": 1615.8201474914115,
+      "check": {
+        "split_rows_usd_daily": 371375048334.5777,
+        "split_share_of_D0_adjusted": 0.3201740578166322
+      },
+      "full": {
+        "window": [
+          "2023-02-01",
+          "2023-03-16"
+        ],
+        "D0_usd": 1159916112089.4714,
+        "D1_usd": 264989466461.17865,
+        "N_usd": 4290879980.800613,
+        "one_side_usd": 260698586480.37805,
+        "I_usd": 106385581873.399,
+        "M_usd": 0.0,
+        "P_usd": 256070358317.5374,
+        "rows": 286923,
+        "ratios": {
+          "D1_over_D0": 0.22845571649472732,
+          "N_over_D1": 0.016192643572227553,
+          "I_over_D1_plus_I": 0.2864640000734636,
+          "P_over_D1": 0.9663416502446225,
+          "M_over_D0": 0.0,
+          "I_over_D0": 0.09171834132190486,
+          "N_over_D0": 0.0036993019892369865
+        },
+        "by_type": {
+          "cex": {
+            "volume_usd": 200767824720.81372,
+            "rows": 230222,
+            "share_named_counterparty": 0.02137234881519227,
+            "share_unlabelled_counterparty": 0.9786276511848078
+          },
+          "custodian": {
+            "volume_usd": 556528390.643246,
+            "rows": 1547,
+            "share_named_counterparty": 0.018136854931310044,
+            "share_unlabelled_counterparty": 0.98186314506869
+          },
+          "defi": {
+            "volume_usd": 63724964040.34134,
+            "rows": 10815,
+            "share_named_counterparty": 0.0007808088507027031,
+            "share_unlabelled_counterparty": 0.9992191911492972
+          },
+          "retail": {
+            "volume_usd": 260698586480.37805,
+            "rows": 228462,
+            "share_named_counterparty": 1.0,
+            "share_unlabelled_counterparty": 0.0
+          }
+        }
+      },
+      "fit": {
+        "window": [
+          "2023-02-01",
+          "2023-03-10"
+        ],
+        "D0_usd": null,
+        "D1_usd": 152128524368.8352,
+        "N_usd": 3330411629.6039968,
+        "one_side_usd": 148798112739.2312,
+        "I_usd": 75475109031.69284,
+        "M_usd": 0.0,
+        "P_usd": 146252541703.21954,
+        "rows": 232293,
+        "ratios": {
+          "D1_over_D0": null,
+          "N_over_D1": 0.021892091857339143,
+          "I_over_D1_plus_I": 0.3316076633050698,
+          "P_over_D1": 0.9613748789716164,
+          "M_over_D0": null,
+          "I_over_D0": null,
+          "N_over_D0": null
+        },
+        "by_type": {
+          "cex": {
+            "volume_usd": 136309886286.74533,
+            "rows": 185194,
+            "share_named_counterparty": 0.02443264916675265,
+            "share_unlabelled_counterparty": 0.9755673508332473
+          },
+          "custodian": {
+            "volume_usd": 424188937.73152775,
+            "rows": 1288,
+            "share_named_counterparty": 0.019524466266118843,
+            "share_unlabelled_counterparty": 0.9804755337338812
+          },
+          "defi": {
+            "volume_usd": 15440861796.963541,
+            "rows": 8491,
+            "share_named_counterparty": 0.00246945996288228,
+            "share_unlabelled_counterparty": 0.9975305400371177
+          },
+          "retail": {
+            "volume_usd": 148798112739.2312,
+            "rows": 183525,
+            "share_named_counterparty": 1.0,
+            "share_unlabelled_counterparty": 0.0
+          }
+        }
+      },
+      "event": {
+        "window": [
+          "2023-03-10",
+          "2023-03-14"
+        ],
+        "D0_usd": null,
+        "D1_usd": 85997934174.67967,
+        "N_usd": 567786312.501051,
+        "one_side_usd": 85430147862.17862,
+        "I_usd": 20329187064.117912,
+        "M_usd": 0.0,
+        "P_usd": 83898866672.68506,
+        "rows": 37104,
+        "ratios": {
+          "D1_over_D0": null,
+          "N_over_D1": 0.006602325020363385,
+          "I_over_D1_plus_I": 0.19119474718459714,
+          "P_over_D1": 0.9755916520304898,
+          "M_over_D0": null,
+          "I_over_D0": null,
+          "N_over_D0": null
+        },
+        "by_type": {
+          "cex": {
+            "volume_usd": 41286902448.1905,
+            "rows": 30611,
+            "share_named_counterparty": 0.013752213870089826,
+            "share_unlabelled_counterparty": 0.9862477861299102
+          },
+          "custodian": {
+            "volume_usd": 81431484.999259,
+            "rows": 172,
+            "share_named_counterparty": 0.019729669440101946,
+            "share_unlabelled_counterparty": 0.9802703305598981
+          },
+          "defi": {
+            "volume_usd": 44642833283.70436,
+            "rows": 1606,
+            "share_named_counterparty": 0.0002604320800950129,
+            "share_unlabelled_counterparty": 0.9997395679199049
+          },
+          "retail": {
+            "volume_usd": 85430147862.17862,
+            "rows": 30531,
+            "share_named_counterparty": 1.0,
+            "share_unlabelled_counterparty": 0.0
+          }
+        }
+      },
+      "by_token_full": {
+        "USDC": {
+          "usd_daily_all_rows": 208095367830.11304,
+          "D1_usd": 146662729683.84915,
+          "N_usd": 1601562960.0926852,
+          "N_over_D1": 0.0109200405825329
+        },
+        "USDT": {
+          "usd_daily_all_rows": 124271882073.19528,
+          "D1_usd": 79327188241.60095,
+          "N_usd": 2689317020.7079277,
+          "N_over_D1": 0.03390158002975315
+        },
+        "WETH": {
+          "usd_daily_all_rows": 39007798431.269325,
+          "D1_usd": 38999548535.72852,
+          "N_usd": 0.0,
+          "N_over_D1": 0.0
+        }
+      }
+    }
+  }
+}

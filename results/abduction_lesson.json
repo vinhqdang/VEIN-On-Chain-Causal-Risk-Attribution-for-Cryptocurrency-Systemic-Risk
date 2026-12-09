@@ -1,0 +1,2996 @@
+{
+  "generated": "2026-12-08",
+  "data_backend": "bigquery",
+  "resolution": "hourly",
+  "spec": {
+    "specification": "main",
+    "own_lag": true,
+    "graph_window": "fit",
+    "topk_window": "fit",
+    "retail_mode": "aggregate"
+  },
+  "own_lag": true,
+  "graph_window": "fit",
+  "topk_window": "fit",
+  "event_window": [
+    "2025-10-10 00:00:00",
+    "2025-10-11 23:00:00"
+  ],
+  "fit_window": [
+    "2025-09-15 00:00:00",
+    "2025-10-09 23:00:00"
+  ],
+  "n_entities": 15,
+  "source": "Binance",
+  "target": "Bybit",
+  "pair_criterion": "ordered pairs with L_observed > 1e-9",
+  "checks": {
+    "full_vs_reported_points_max_abs_diff": 0.0,
+    "tolerance": 1e-09,
+    "reported_points": [
+      "results/final_results.json counterfactual_attribution (top 10)",
+      "results/uncertainty.json attribution.channels and max_share.point"
+    ]
+  },
+  "modes": [
+    {
+      "abduction": "legacy_zero",
+      "engine": {
+        "ranking": "vein.fastscm.attribution_matrix",
+        "reference": "vein.risk.counterfactual_attribution"
+      },
+      "bybit_L_observed": 3.6934543456398172,
+      "bybit_L_observed_by_source": {
+        "min": 0.7313935164285943,
+        "max": 3.6934543456398172
+      },
+      "binance_to_bybit": {
+        "L_observed": 3.6934543456398172,
+        "attribution": 3.0284089566463517,
+        "share": 0.819939458632117
+      },
+      "max_share": {
+        "share": 1.0,
+        "i": "Binance",
+        "j": "Ethena",
+        "attribution": 0.025654544026650607,
+        "L_observed": 0.025654544026650607
+      },
+      "max_share_L_observed_ge_1": {
+        "share": 0.9197796780521731,
+        "i": "retail",
+        "j": "Bitfinex",
+        "L_observed": 3.73147161790802
+      },
+      "n_pairs": 197,
+      "L_observed_by_entity": {
+        "Aave": 1.2725510673908647,
+        "Binance": 18.859787433477948,
+        "Bitfinex": 4.611605705390781,
+        "Bullish": 4.76816447814575,
+        "Bybit": 3.6934543456398172,
+        "Coinbase": 5.06990099900771,
+        "Copper": 1.567089408002091,
+        "Crypto.com": 1.5581857727607396,
+        "Ethena": 0.025654544026650607,
+        "HTX": 0.7890824747508633,
+        "Kraken": 6.7736495772945,
+        "Lido": 0.038776318522196936,
+        "MakerSky": 2.953713047537785,
+        "OKX": 1.8753018259754666,
+        "retail": 8.650879668330951
+      },
+      "pairs": [
+        {
+          "i": "Binance",
+          "j": "Ethena",
+          "L_observed": 0.025654544026650607,
+          "attribution": 0.025654544026650607,
+          "share": 1.0
+        },
+        {
+          "i": "retail",
+          "j": "Bitfinex",
+          "L_observed": 3.73147161790802,
+          "attribution": 3.43213176338026,
+          "share": 0.9197796780521731
+        },
+        {
+          "i": "retail",
+          "j": "Copper",
+          "L_observed": 2.2576801236905384,
+          "attribution": 2.060452712297768,
+          "share": 0.9126415609885555
+        },
+        {
+          "i": "Bybit",
+          "j": "Binance",
+          "L_observed": 1.2912231208553857,
+          "attribution": 1.1651557457801531,
+          "share": 0.9023659249598026
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Binance",
+          "L_observed": 0.894103678535967,
+          "attribution": 0.8060376166227124,
+          "share": 0.9015035235539388
+        },
+        {
+          "i": "retail",
+          "j": "Binance",
+          "L_observed": 0.5015392051702726,
+          "attribution": 0.4333321733817107,
+          "share": 0.864004586111258
+        },
+        {
+          "i": "retail",
+          "j": "HTX",
+          "L_observed": 1.1188402352412155,
+          "attribution": 0.9406481593404672,
+          "share": 0.8407350126603812
+        },
+        {
+          "i": "Binance",
+          "j": "Bybit",
+          "L_observed": 3.6934543456398172,
+          "attribution": 3.0284089566463517,
+          "share": 0.819939458632117
+        },
+        {
+          "i": "retail",
+          "j": "Crypto.com",
+          "L_observed": 1.1181535752339447,
+          "attribution": 0.8981601008543492,
+          "share": 0.8032528990183057
+        },
+        {
+          "i": "OKX",
+          "j": "Binance",
+          "L_observed": 0.6146124466001991,
+          "attribution": 0.46548523311237433,
+          "share": 0.7573638244511001
+        },
+        {
+          "i": "OKX",
+          "j": "Crypto.com",
+          "L_observed": 1.16372017972537,
+          "attribution": 0.8682817817330044,
+          "share": 0.7461259131365351
+        },
+        {
+          "i": "Binance",
+          "j": "Crypto.com",
+          "L_observed": 1.5581857727607396,
+          "attribution": 1.065668006936972,
+          "share": 0.6839158883146894
+        },
+        {
+          "i": "Coinbase",
+          "j": "Bitfinex",
+          "L_observed": 3.086512088310069,
+          "attribution": 2.103392904779803,
+          "share": 0.6814789136080965
+        },
+        {
+          "i": "Kraken",
+          "j": "Crypto.com",
+          "L_observed": 1.0063613393628308,
+          "attribution": 0.6797158977203457,
+          "share": 0.6754193261743362
+        },
+        {
+          "i": "Bybit",
+          "j": "Crypto.com",
+          "L_observed": 1.101220581306909,
+          "attribution": 0.7318287658661973,
+          "share": 0.6645614677830267
+        },
+        {
+          "i": "retail",
+          "j": "Coinbase",
+          "L_observed": 5.116131750364385,
+          "attribution": 3.226879688396332,
+          "share": 0.6307264640255804
+        },
+        {
+          "i": "Aave",
+          "j": "HTX",
+          "L_observed": 2.157357575735655,
+          "attribution": 1.2729234901230686,
+          "share": 0.5900382507007463
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Bybit",
+          "L_observed": 1.2294097431680706,
+          "attribution": 0.7156119116796612,
+          "share": 0.5820776316898206
+        },
+        {
+          "i": "retail",
+          "j": "OKX",
+          "L_observed": 1.5361169550503404,
+          "attribution": 0.7943557244977772,
+          "share": 0.517119299989593
+        },
+        {
+          "i": "Kraken",
+          "j": "OKX",
+          "L_observed": 1.8382560043068439,
+          "attribution": 0.9214954409801769,
+          "share": 0.5012878722121447
+        },
+        {
+          "i": "Coinbase",
+          "j": "Binance",
+          "L_observed": 0.3151386772123457,
+          "attribution": 0.15334100436481693,
+          "share": 0.4865826236285596
+        },
+        {
+          "i": "retail",
+          "j": "Bullish",
+          "L_observed": 4.161842812150754,
+          "attribution": 1.936929167557837,
+          "share": 0.4654018075605485
+        },
+        {
+          "i": "Kraken",
+          "j": "Bitfinex",
+          "L_observed": 3.7498521709884867,
+          "attribution": 1.742119082297633,
+          "share": 0.4645834029874299
+        },
+        {
+          "i": "Kraken",
+          "j": "Bybit",
+          "L_observed": 1.1675943192214309,
+          "attribution": 0.5166606673779645,
+          "share": 0.44250015512449686
+        },
+        {
+          "i": "Bybit",
+          "j": "OKX",
+          "L_observed": 1.7842755744715095,
+          "attribution": 0.7762522237827878,
+          "share": 0.4350517570766548
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Bitfinex",
+          "L_observed": 3.320998003306669,
+          "attribution": 1.4366092540845214,
+          "share": 0.43258359464658236
+        },
+        {
+          "i": "Binance",
+          "j": "Kraken",
+          "L_observed": 6.7736495772945,
+          "attribution": 2.882634220404525,
+          "share": 0.4255658914017654
+        },
+        {
+          "i": "Binance",
+          "j": "Bitfinex",
+          "L_observed": 4.611605705390781,
+          "attribution": 1.9111135909124384,
+          "share": 0.41441391849229947
+        },
+        {
+          "i": "MakerSky",
+          "j": "Crypto.com",
+          "L_observed": 0.670789050133851,
+          "attribution": 0.26279577654512576,
+          "share": 0.3917711186440607
+        },
+        {
+          "i": "Kraken",
+          "j": "Bullish",
+          "L_observed": 4.678237348478817,
+          "attribution": 1.7765530324362224,
+          "share": 0.37974837531787253
+        },
+        {
+          "i": "Coinbase",
+          "j": "Bybit",
+          "L_observed": 0.8685133888833145,
+          "attribution": 0.3284386255304328,
+          "share": 0.37816184498056
+        },
+        {
+          "i": "MakerSky",
+          "j": "Coinbase",
+          "L_observed": 5.2992994152734205,
+          "attribution": 1.9719254253399088,
+          "share": 0.3721105887424491
+        },
+        {
+          "i": "MakerSky",
+          "j": "retail",
+          "L_observed": 10.406306501038404,
+          "attribution": 3.8686321243033133,
+          "share": 0.37175842590426084
+        },
+        {
+          "i": "retail",
+          "j": "Aave",
+          "L_observed": 1.3516265557479408,
+          "attribution": 0.45760837837695545,
+          "share": 0.3385612515756852
+        },
+        {
+          "i": "Kraken",
+          "j": "Binance",
+          "L_observed": 0.19842314428587324,
+          "attribution": 0.06653641793705442,
+          "share": 0.3353258924331615
+        },
+        {
+          "i": "Binance",
+          "j": "OKX",
+          "L_observed": 1.8753018259754666,
+          "attribution": 0.617106530158807,
+          "share": 0.3290705110031073
+        },
+        {
+          "i": "MakerSky",
+          "j": "Bitfinex",
+          "L_observed": 3.2095387892141383,
+          "attribution": 1.0224957430775792,
+          "share": 0.3185802728148175
+        },
+        {
+          "i": "Ethena",
+          "j": "Binance",
+          "L_observed": 0.3473930475452076,
+          "attribution": 0.09868329281611982,
+          "share": 0.284068128344675
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Kraken",
+          "L_observed": 4.650328196012121,
+          "attribution": 1.2903970433609513,
+          "share": 0.2774851556643956
+        },
+        {
+          "i": "Bullish",
+          "j": "Bybit",
+          "L_observed": 0.8166633503953579,
+          "attribution": 0.21988211098791877,
+          "share": 0.26924449454168703
+        },
+        {
+          "i": "retail",
+          "j": "Kraken",
+          "L_observed": 4.320938639903433,
+          "attribution": 1.160768426356932,
+          "share": 0.26863802592273645
+        },
+        {
+          "i": "Bybit",
+          "j": "Bitfinex",
+          "L_observed": 3.23512854304486,
+          "attribution": 0.8632014646443222,
+          "share": 0.266821380714563
+        },
+        {
+          "i": "Bybit",
+          "j": "Bullish",
+          "L_observed": 4.468427956999116,
+          "attribution": 1.1843605974597735,
+          "share": 0.2650508431280965
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Bullish",
+          "L_observed": 3.5151004995106336,
+          "attribution": 0.9311326266310878,
+          "share": 0.2648950227058141
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Binance",
+          "L_observed": 0.2843210735647979,
+          "attribution": 0.07325503746160078,
+          "share": 0.257648990077078
+        },
+        {
+          "i": "MakerSky",
+          "j": "Copper",
+          "L_observed": 1.731386756885255,
+          "attribution": 0.4300933758029233,
+          "share": 0.24840976407643106
+        },
+        {
+          "i": "MakerSky",
+          "j": "HTX",
+          "L_observed": 0.8844356142709449,
+          "attribution": 0.21914256896937934,
+          "share": 0.24777673516689197
+        },
+        {
+          "i": "Binance",
+          "j": "Bullish",
+          "L_observed": 4.76816447814575,
+          "attribution": 1.1767928218477732,
+          "share": 0.2468020613050257
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Coinbase",
+          "L_observed": 4.095409359269771,
+          "attribution": 0.9814284422028923,
+          "share": 0.2396411093756657
+        },
+        {
+          "i": "Kraken",
+          "j": "retail",
+          "L_observed": 9.536801734822763,
+          "attribution": 2.2470748784907473,
+          "share": 0.23562143168875557
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Crypto.com",
+          "L_observed": 0.5120355932458237,
+          "attribution": 0.11671304867344556,
+          "share": 0.22793932729089142
+        },
+        {
+          "i": "Bitfinex",
+          "j": "retail",
+          "L_observed": 8.082587891514697,
+          "attribution": 1.7881462006820001,
+          "share": 0.2212343651170488
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Bullish",
+          "L_observed": 3.892044288327388,
+          "attribution": 0.853432304893909,
+          "share": 0.21927610316599783
+        },
+        {
+          "i": "Copper",
+          "j": "Binance",
+          "L_observed": 0.28031345239432376,
+          "attribution": 0.05870283979144211,
+          "share": 0.20941856086472582
+        },
+        {
+          "i": "Coinbase",
+          "j": "retail",
+          "L_observed": 8.143411233822166,
+          "attribution": 1.6958282712122958,
+          "share": 0.20824544193089303
+        },
+        {
+          "i": "Bybit",
+          "j": "Coinbase",
+          "L_observed": 4.696344752254268,
+          "attribution": 0.949634077881385,
+          "share": 0.2022070627216105
+        },
+        {
+          "i": "Binance",
+          "j": "Coinbase",
+          "L_observed": 5.06990099900771,
+          "attribution": 1.0081571307847037,
+          "share": 0.19885144324948792
+        },
+        {
+          "i": "Kraken",
+          "j": "Copper",
+          "L_observed": 1.6779833589611153,
+          "attribution": 0.31424499123137006,
+          "share": 0.18727539194782455
+        },
+        {
+          "i": "Bullish",
+          "j": "Coinbase",
+          "L_observed": 4.185154843890144,
+          "attribution": 0.7441042115725822,
+          "share": 0.17779610058129408
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Kraken",
+          "L_observed": 3.8686111378489083,
+          "attribution": 0.6839429073646697,
+          "share": 0.17679288069903232
+        },
+        {
+          "i": "Kraken",
+          "j": "Coinbase",
+          "L_observed": 4.5209399779864805,
+          "attribution": 0.78999235664616,
+          "share": 0.17474073101895146
+        },
+        {
+          "i": "Coinbase",
+          "j": "Copper",
+          "L_observed": 1.53399860212128,
+          "attribution": 0.26689346476690856,
+          "share": 0.17398546804269358
+        },
+        {
+          "i": "Coinbase",
+          "j": "Bullish",
+          "L_observed": 3.473692078846941,
+          "attribution": 0.5870117682503255,
+          "share": 0.16898785353628076
+        },
+        {
+          "i": "Coinbase",
+          "j": "Crypto.com",
+          "L_observed": 0.48755224935678376,
+          "attribution": 0.08173275923861278,
+          "share": 0.16763897478976025
+        },
+        {
+          "i": "Kraken",
+          "j": "HTX",
+          "L_observed": 0.8475327532696859,
+          "attribution": 0.14046557867182075,
+          "share": 0.1657346906416541
+        },
+        {
+          "i": "OKX",
+          "j": "Bitfinex",
+          "L_observed": 2.912820573075306,
+          "attribution": 0.4797758477446785,
+          "share": 0.1647117753079241
+        },
+        {
+          "i": "Copper",
+          "j": "Kraken",
+          "L_observed": 4.161889903549379,
+          "attribution": 0.671202903800924,
+          "share": 0.1612735846828872
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Copper",
+          "L_observed": 1.4833800156106498,
+          "attribution": 0.23167751249342494,
+          "share": 0.15618217183413538
+        },
+        {
+          "i": "MakerSky",
+          "j": "Binance",
+          "L_observed": 0.25936685829603195,
+          "attribution": 0.03998619310739715,
+          "share": 0.15416847537921885
+        },
+        {
+          "i": "Bybit",
+          "j": "retail",
+          "L_observed": 8.917184113509094,
+          "attribution": 1.3508022715051533,
+          "share": 0.1514830527563914
+        },
+        {
+          "i": "OKX",
+          "j": "Coinbase",
+          "L_observed": 4.417850159259078,
+          "attribution": 0.6611613775613705,
+          "share": 0.14965681354667187
+        },
+        {
+          "i": "HTX",
+          "j": "Crypto.com",
+          "L_observed": 0.5464394529703807,
+          "attribution": 0.08177212934827471,
+          "share": 0.1496453612633038
+        },
+        {
+          "i": "Bitfinex",
+          "j": "HTX",
+          "L_observed": 0.7734660095411131,
+          "attribution": 0.11168199389101019,
+          "share": 0.1443915990015768
+        },
+        {
+          "i": "OKX",
+          "j": "Kraken",
+          "L_observed": 4.233120349480498,
+          "attribution": 0.5827850001023456,
+          "share": 0.13767267452574714
+        },
+        {
+          "i": "Crypto.com",
+          "j": "retail",
+          "L_observed": 8.546221849181983,
+          "attribution": 1.1496845871891788,
+          "share": 0.13452547891665403
+        },
+        {
+          "i": "retail",
+          "j": "Bybit",
+          "L_observed": 0.8362560722970346,
+          "attribution": 0.11138217074975043,
+          "share": 0.13319146424109668
+        },
+        {
+          "i": "MakerSky",
+          "j": "Bullish",
+          "L_observed": 3.793840623899593,
+          "attribution": 0.5000192143304507,
+          "share": 0.13179763303195735
+        },
+        {
+          "i": "Crypto.com",
+          "j": "OKX",
+          "L_observed": 1.3047175167148781,
+          "attribution": 0.1652543338095973,
+          "share": 0.12665909033373587
+        },
+        {
+          "i": "MakerSky",
+          "j": "Aave",
+          "L_observed": 1.3810299702439077,
+          "attribution": 0.16979139688566636,
+          "share": 0.12294548311335995
+        },
+        {
+          "i": "Bybit",
+          "j": "Kraken",
+          "L_observed": 4.197403764413774,
+          "attribution": 0.4814635212563614,
+          "share": 0.11470507682350747
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Coinbase",
+          "L_observed": 4.281615888997326,
+          "attribution": 0.48699655598831626,
+          "share": 0.11374129969009474
+        },
+        {
+          "i": "Bullish",
+          "j": "Kraken",
+          "L_observed": 4.086906876082003,
+          "attribution": 0.4574840827994042,
+          "share": 0.11193895448823651
+        },
+        {
+          "i": "Bybit",
+          "j": "Copper",
+          "L_observed": 1.585517920448952,
+          "attribution": 0.17596695810308605,
+          "share": 0.11098389733321942
+        },
+        {
+          "i": "Bitfinex",
+          "j": "OKX",
+          "L_observed": 1.2488339311821535,
+          "attribution": 0.13709524485363,
+          "share": 0.1097786034079446
+        },
+        {
+          "i": "Coinbase",
+          "j": "OKX",
+          "L_observed": 1.275130437102576,
+          "attribution": 0.13319380115003576,
+          "share": 0.10445504026449741
+        },
+        {
+          "i": "HTX",
+          "j": "Aave",
+          "L_observed": 1.2093229787420137,
+          "attribution": 0.1251547038426255,
+          "share": 0.10349154530480885
+        },
+        {
+          "i": "Bybit",
+          "j": "HTX",
+          "L_observed": 0.8343237826312788,
+          "attribution": 0.08400771942804408,
+          "share": 0.10068958979342732
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Copper",
+          "L_observed": 1.5339369580516793,
+          "attribution": 0.1453762018270841,
+          "share": 0.09477325718244171
+        },
+        {
+          "i": "MakerSky",
+          "j": "Kraken",
+          "L_observed": 4.056163442757799,
+          "attribution": 0.38145712690830536,
+          "share": 0.09404382547488062
+        },
+        {
+          "i": "Coinbase",
+          "j": "HTX",
+          "L_observed": 0.7405580933371053,
+          "attribution": 0.06465278452600132,
+          "share": 0.08730278570674008
+        },
+        {
+          "i": "OKX",
+          "j": "retail",
+          "L_observed": 8.379770556421878,
+          "attribution": 0.6961184960034217,
+          "share": 0.08307130742021902
+        },
+        {
+          "i": "MakerSky",
+          "j": "OKX",
+          "L_observed": 1.2454702090947114,
+          "attribution": 0.09934848426704979,
+          "share": 0.0797678527688452
+        },
+        {
+          "i": "OKX",
+          "j": "Bullish",
+          "L_observed": 3.72908410525709,
+          "attribution": 0.29370028878565524,
+          "share": 0.07875936302203809
+        },
+        {
+          "i": "Binance",
+          "j": "retail",
+          "L_observed": 8.650879668330951,
+          "attribution": 0.6588844051660994,
+          "share": 0.07616386199176212
+        },
+        {
+          "i": "HTX",
+          "j": "Bitfinex",
+          "L_observed": 2.702671411971839,
+          "attribution": 0.1966891788779752,
+          "share": 0.07277583875224883
+        },
+        {
+          "i": "Binance",
+          "j": "Copper",
+          "L_observed": 1.567089408002091,
+          "attribution": 0.10567668324319168,
+          "share": 0.06743500575242908
+        },
+        {
+          "i": "Copper",
+          "j": "Bybit",
+          "L_observed": 0.91660360641467,
+          "attribution": 0.061289438011130626,
+          "share": 0.06686580500252078
+        },
+        {
+          "i": "OKX",
+          "j": "Copper",
+          "L_observed": 1.5207290547248917,
+          "attribution": 0.09335410354538554,
+          "share": 0.061387729296902144
+        },
+        {
+          "i": "OKX",
+          "j": "HTX",
+          "L_observed": 0.79992140552964,
+          "attribution": 0.04636982871750306,
+          "share": 0.05796798085031979
+        },
+        {
+          "i": "Crypto.com",
+          "j": "HTX",
+          "L_observed": 0.7828880444186977,
+          "attribution": 0.045030375814627877,
+          "share": 0.05751828264035298
+        },
+        {
+          "i": "Aave",
+          "j": "Bitfinex",
+          "L_observed": 2.8114287615557214,
+          "attribution": 0.16123504399146205,
+          "share": 0.057349859329973434
+        },
+        {
+          "i": "Aave",
+          "j": "retail",
+          "L_observed": 8.476757091844947,
+          "attribution": 0.4595210188745362,
+          "share": 0.054209530118141266
+        },
+        {
+          "i": "Coinbase",
+          "j": "Aave",
+          "L_observed": 1.2775159682873138,
+          "attribution": 0.06885299264883016,
+          "share": 0.05389599375508165
+        },
+        {
+          "i": "Copper",
+          "j": "Bitfinex",
+          "L_observed": 2.6719639939782294,
+          "attribution": 0.14239292670827286,
+          "share": 0.053291484102773075
+        },
+        {
+          "i": "HTX",
+          "j": "Binance",
+          "L_observed": 0.29862614115372066,
+          "attribution": 0.01566897460896116,
+          "share": 0.05247020421060662
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Aave",
+          "L_observed": 1.2631337897871482,
+          "attribution": 0.06448410957638084,
+          "share": 0.051050894289865464
+        },
+        {
+          "i": "Bullish",
+          "j": "Bitfinex",
+          "L_observed": 2.497904744139148,
+          "attribution": 0.11444503885934099,
+          "share": 0.0458164143880443
+        },
+        {
+          "i": "Kraken",
+          "j": "Aave",
+          "L_observed": 1.2861809323165656,
+          "attribution": 0.0569290193901093,
+          "share": 0.044262061394094325
+        },
+        {
+          "i": "Aave",
+          "j": "Copper",
+          "L_observed": 1.5267659338385315,
+          "attribution": 0.06321114116737636,
+          "share": 0.041401985573815844
+        },
+        {
+          "i": "Copper",
+          "j": "Coinbase",
+          "L_observed": 4.089707842522001,
+          "attribution": 0.16864130989053772,
+          "share": 0.041235539648363156
+        },
+        {
+          "i": "Coinbase",
+          "j": "Kraken",
+          "L_observed": 3.687034938756331,
+          "attribution": 0.1511254589963178,
+          "share": 0.04098834470152695
+        },
+        {
+          "i": "Aave",
+          "j": "Crypto.com",
+          "L_observed": 0.52552493519811,
+          "attribution": 0.02098680681263454,
+          "share": 0.039934940108451805
+        },
+        {
+          "i": "Ethena",
+          "j": "Bybit",
+          "L_observed": 0.7421574306213079,
+          "attribution": 0.029348681916357533,
+          "share": 0.039545089364379005
+        },
+        {
+          "i": "Bullish",
+          "j": "Crypto.com",
+          "L_observed": 0.4584641033709661,
+          "attribution": 0.0171254686123552,
+          "share": 0.03735400107977076
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Aave",
+          "L_observed": 1.2892894179062793,
+          "attribution": 0.04700319514576101,
+          "share": 0.036456667132265065
+        },
+        {
+          "i": "HTX",
+          "j": "retail",
+          "L_observed": 8.089169469702622,
+          "attribution": 0.2871914229525867,
+          "share": 0.03550320264994332
+        },
+        {
+          "i": "Bullish",
+          "j": "Binance",
+          "L_observed": 0.25634457592828686,
+          "attribution": 0.00826484596173599,
+          "share": 0.03224115794846427
+        },
+        {
+          "i": "Bybit",
+          "j": "Aave",
+          "L_observed": 1.2886089823790174,
+          "attribution": 0.04025343706670825,
+          "share": 0.031237898863930583
+        },
+        {
+          "i": "MakerSky",
+          "j": "Bybit",
+          "L_observed": 0.7385781449305531,
+          "attribution": 0.022242919929886695,
+          "share": 0.030115865304920646
+        },
+        {
+          "i": "Bullish",
+          "j": "retail",
+          "L_observed": 7.7713503761551355,
+          "attribution": 0.23394805730564805,
+          "share": 0.03010391321738263
+        },
+        {
+          "i": "Copper",
+          "j": "Crypto.com",
+          "L_observed": 0.4984731232577294,
+          "attribution": 0.014854260636593897,
+          "share": 0.02979952166631396
+        },
+        {
+          "i": "HTX",
+          "j": "Kraken",
+          "L_observed": 3.9218570331183176,
+          "attribution": 0.1132881643072512,
+          "share": 0.02888635749610035
+        },
+        {
+          "i": "HTX",
+          "j": "Bullish",
+          "L_observed": 3.634005160115083,
+          "attribution": 0.09247524846407185,
+          "share": 0.025447197895872912
+        },
+        {
+          "i": "Aave",
+          "j": "Coinbase",
+          "L_observed": 4.1506452452874045,
+          "attribution": 0.10537681474759975,
+          "share": 0.025388056198549704
+        },
+        {
+          "i": "HTX",
+          "j": "Copper",
+          "L_observed": 1.473749610892507,
+          "attribution": 0.03521542346341078,
+          "share": 0.023895119770097322
+        },
+        {
+          "i": "Bullish",
+          "j": "Copper",
+          "L_observed": 1.4372799526613274,
+          "attribution": 0.030909547969375506,
+          "share": 0.021505586237491242
+        },
+        {
+          "i": "OKX",
+          "j": "Aave",
+          "L_observed": 1.2777008103805922,
+          "attribution": 0.025811737971343396,
+          "share": 0.02020170744327444
+        },
+        {
+          "i": "HTX",
+          "j": "Coinbase",
+          "L_observed": 4.065427945560164,
+          "attribution": 0.0663897080317506,
+          "share": 0.01633031231170989
+        },
+        {
+          "i": "Bullish",
+          "j": "Aave",
+          "L_observed": 1.2682318302339586,
+          "attribution": 0.020634252163509448,
+          "share": 0.01627009484512222
+        },
+        {
+          "i": "Binance",
+          "j": "HTX",
+          "L_observed": 0.7890824747508633,
+          "attribution": 0.012032934914966265,
+          "share": 0.015249274061960909
+        },
+        {
+          "i": "Aave",
+          "j": "Bullish",
+          "L_observed": 3.6486418759582606,
+          "attribution": 0.052620260342958414,
+          "share": 0.014421875901190906
+        },
+        {
+          "i": "Binance",
+          "j": "Aave",
+          "L_observed": 1.2725510673908647,
+          "attribution": 0.010248570969630943,
+          "share": 0.008053563611119969
+        },
+        {
+          "i": "Bullish",
+          "j": "HTX",
+          "L_observed": 0.7331690161612822,
+          "attribution": 0.005716195531232926,
+          "share": 0.0077965590542297
+        },
+        {
+          "i": "Aave",
+          "j": "Kraken",
+          "L_observed": 3.889121177343157,
+          "attribution": 0.02888193895083413,
+          "share": 0.00742634071653297
+        },
+        {
+          "i": "Copper",
+          "j": "Bullish",
+          "L_observed": 3.588338351064069,
+          "attribution": 0.02211182070221218,
+          "share": 0.006162133706163814
+        },
+        {
+          "i": "OKX",
+          "j": "Bybit",
+          "L_observed": 0.7635635758992682,
+          "attribution": 0.004698872416609712,
+          "share": 0.006153871877761757
+        },
+        {
+          "i": "Copper",
+          "j": "OKX",
+          "L_observed": 1.2656982071063927,
+          "attribution": 0.00608807391430255,
+          "share": 0.004810051780211454
+        },
+        {
+          "i": "HTX",
+          "j": "Bybit",
+          "L_observed": 0.7322940072762636,
+          "attribution": 0.0033206827693197383,
+          "share": 0.004534630539543641
+        },
+        {
+          "i": "Bullish",
+          "j": "OKX",
+          "L_observed": 1.1903380052765076,
+          "attribution": 0.003476233857430122,
+          "share": 0.002920375424476694
+        },
+        {
+          "i": "Ethena",
+          "j": "MakerSky",
+          "L_observed": 2.9695463459397042,
+          "attribution": 0.008295168675207076,
+          "share": 0.002793412767087861
+        },
+        {
+          "i": "Aave",
+          "j": "OKX",
+          "L_observed": 1.2765825911114224,
+          "attribution": 0.0020655455999309957,
+          "share": 0.0016180273915005249
+        },
+        {
+          "i": "Copper",
+          "j": "MakerSky",
+          "L_observed": 2.967210811222217,
+          "attribution": 0.0002082944000489917,
+          "share": 7.019871970714262e-05
+        },
+        {
+          "i": "Lido",
+          "j": "MakerSky",
+          "L_observed": 2.967920508956331,
+          "attribution": 4.4040250816390625e-05,
+          "share": 1.4838756861408452e-05
+        },
+        {
+          "i": "Aave",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Lido",
+          "L_observed": 0.038776318522196936,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Bybit",
+          "L_observed": 0.7313935164285943,
+          "attribution": -5.301208816033132e-06,
+          "share": -7.248093805806504e-06
+        },
+        {
+          "i": "Lido",
+          "j": "OKX",
+          "L_observed": 1.2728172050341229,
+          "attribution": -4.921330213436548e-05,
+          "share": -3.866486243250155e-05
+        },
+        {
+          "i": "Bullish",
+          "j": "MakerSky",
+          "L_observed": 2.977638402431815,
+          "attribution": -0.00014900796335837185,
+          "share": -5.004232993390942e-05
+        },
+        {
+          "i": "Lido",
+          "j": "Kraken",
+          "L_observed": 3.8452530750903833,
+          "attribution": -0.0003303945765691374,
+          "share": -8.592271304831384e-05
+        },
+        {
+          "i": "Lido",
+          "j": "Coinbase",
+          "L_observed": 4.034090346793333,
+          "attribution": -0.000411067119284958,
+          "share": -0.00010189834236402566
+        },
+        {
+          "i": "Lido",
+          "j": "Bullish",
+          "L_observed": 3.581447578839458,
+          "attribution": -0.0005572141411835929,
+          "share": -0.0001555834977107648
+        },
+        {
+          "i": "Lido",
+          "j": "Copper",
+          "L_observed": 1.457510577157054,
+          "attribution": -0.000284628586021185,
+          "share": -0.00019528406207272063
+        },
+        {
+          "i": "Lido",
+          "j": "Binance",
+          "L_observed": 0.2872878633347954,
+          "attribution": -7.234963645835757e-05,
+          "share": -0.00025183673134859786
+        },
+        {
+          "i": "Lido",
+          "j": "Bitfinex",
+          "L_observed": 2.6319151097588143,
+          "attribution": -0.0006974051907699952,
+          "share": -0.0002649801234789463
+        },
+        {
+          "i": "Lido",
+          "j": "retail",
+          "L_observed": 7.95995650463534,
+          "attribution": -0.0025774374450699966,
+          "share": -0.00032380044332768295
+        },
+        {
+          "i": "Aave",
+          "j": "Bybit",
+          "L_observed": 0.7316115049434708,
+          "attribution": -0.0002650037969402774,
+          "share": -0.0003622192859866978
+        },
+        {
+          "i": "Lido",
+          "j": "Crypto.com",
+          "L_observed": 0.498065275524045,
+          "attribution": -0.00024170427900394031,
+          "share": -0.00048528634876147193
+        },
+        {
+          "i": "Aave",
+          "j": "MakerSky",
+          "L_observed": 2.9645423564272213,
+          "attribution": -0.001918559690717636,
+          "share": -0.0006471689252670445
+        },
+        {
+          "i": "HTX",
+          "j": "MakerSky",
+          "L_observed": 2.9644358632422736,
+          "attribution": -0.0059415042960764275,
+          "share": -0.002004261373891916
+        },
+        {
+          "i": "Copper",
+          "j": "Aave",
+          "L_observed": 1.2613767333742185,
+          "attribution": -0.0033760753222009665,
+          "share": -0.0026765003926859103
+        },
+        {
+          "i": "Copper",
+          "j": "HTX",
+          "L_observed": 0.7796437979448249,
+          "attribution": -0.0023461498222838717,
+          "share": -0.003009258623577107
+        },
+        {
+          "i": "Crypto.com",
+          "j": "MakerSky",
+          "L_observed": 2.967559660319088,
+          "attribution": -0.009825365291594501,
+          "share": -0.0033109242664856905
+        },
+        {
+          "i": "OKX",
+          "j": "MakerSky",
+          "L_observed": 2.9622834532426614,
+          "attribution": -0.010471099119933491,
+          "share": -0.0035348066061913525
+        },
+        {
+          "i": "Binance",
+          "j": "MakerSky",
+          "L_observed": 2.953713047537785,
+          "attribution": -0.013611955400542275,
+          "share": -0.004608421732737105
+        },
+        {
+          "i": "Coinbase",
+          "j": "MakerSky",
+          "L_observed": 2.97653836208017,
+          "attribution": -0.013892496857126346,
+          "share": -0.004667333380987403
+        },
+        {
+          "i": "Ethena",
+          "j": "Kraken",
+          "L_observed": 3.8431635225603493,
+          "attribution": -0.01961169524711881,
+          "share": -0.00510300827221979
+        },
+        {
+          "i": "Kraken",
+          "j": "MakerSky",
+          "L_observed": 2.9647328014070387,
+          "attribution": -0.01655735529421154,
+          "share": -0.0055847715134239246
+        },
+        {
+          "i": "Lido",
+          "j": "HTX",
+          "L_observed": 0.7611594086601732,
+          "attribution": -0.004311720072842307,
+          "share": -0.005664674211190517
+        },
+        {
+          "i": "Bybit",
+          "j": "MakerSky",
+          "L_observed": 2.954191447533954,
+          "attribution": -0.02081679075880727,
+          "share": -0.007046527325161789
+        },
+        {
+          "i": "Bitfinex",
+          "j": "MakerSky",
+          "L_observed": 2.96996667347557,
+          "attribution": -0.02589893076376315,
+          "share": -0.008720276559014455
+        },
+        {
+          "i": "Copper",
+          "j": "retail",
+          "L_observed": 7.934746101771782,
+          "attribution": -0.08181794551676536,
+          "share": -0.01031135016386925
+        },
+        {
+          "i": "Ethena",
+          "j": "OKX",
+          "L_observed": 1.2709925414630736,
+          "attribution": -0.018080901250728587,
+          "share": -0.014225812237981488
+        },
+        {
+          "i": "Ethena",
+          "j": "Bullish",
+          "L_observed": 3.5827692160855844,
+          "attribution": -0.053642025473719546,
+          "share": -0.014972224622474304
+        },
+        {
+          "i": "Lido",
+          "j": "Aave",
+          "L_observed": 0.9615849539246808,
+          "attribution": -0.014785424366577704,
+          "share": -0.01537609787490063
+        },
+        {
+          "i": "Aave",
+          "j": "Binance",
+          "L_observed": 0.2846144180261753,
+          "attribution": -0.004479400476068263,
+          "share": -0.01573848755496393
+        },
+        {
+          "i": "Ethena",
+          "j": "Coinbase",
+          "L_observed": 3.9616095013133177,
+          "attribution": -0.1408361152731321,
+          "share": -0.03555022654969991
+        },
+        {
+          "i": "retail",
+          "j": "MakerSky",
+          "L_observed": 2.989863986085954,
+          "attribution": -0.13952904358321794,
+          "share": -0.046667354847093265
+        },
+        {
+          "i": "HTX",
+          "j": "OKX",
+          "L_observed": 1.2669460634853396,
+          "attribution": -0.06780413917618766,
+          "share": -0.05351777879924898
+        },
+        {
+          "i": "Ethena",
+          "j": "Bitfinex",
+          "L_observed": 2.559663939502263,
+          "attribution": -0.14700049055812103,
+          "share": -0.05742960561717562
+        },
+        {
+          "i": "Ethena",
+          "j": "Crypto.com",
+          "L_observed": 0.48314778127242625,
+          "attribution": -0.03097131503788436,
+          "share": -0.06410319210473818
+        },
+        {
+          "i": "Ethena",
+          "j": "Copper",
+          "L_observed": 1.4124624520637128,
+          "attribution": -0.09159748808300572,
+          "share": -0.06484950304284193
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Bybit",
+          "L_observed": 0.7816346530423033,
+          "attribution": -0.06253348048719776,
+          "share": -0.08000346484614385
+        },
+        {
+          "i": "Ethena",
+          "j": "HTX",
+          "L_observed": 0.7645340326186734,
+          "attribution": -0.06418558250528206,
+          "share": -0.08395385917018543
+        },
+        {
+          "i": "Ethena",
+          "j": "retail",
+          "L_observed": 7.698594545349309,
+          "attribution": -0.6499408185552475,
+          "share": -0.08442330801118424
+        },
+        {
+          "i": "Ethena",
+          "j": "Aave",
+          "L_observed": 0.723437363636282,
+          "attribution": -1.0569874412965925,
+          "share": -1.4610628292458605
+        }
+      ],
+      "reference_max_abs_diff": {
+        "attribution": 6.217248937900877e-15,
+        "share": 4.829470157119431e-15,
+        "L_observed": 7.105427357601002e-15
+      }
+    },
+    {
+      "abduction": "full",
+      "engine": {
+        "ranking": "vein.fastscm.attribution_matrix",
+        "reference": "vein.risk.counterfactual_attribution"
+      },
+      "bybit_L_observed": 21.660655525278496,
+      "bybit_L_observed_by_source": {
+        "min": 21.660655525278496,
+        "max": 21.660655525278496
+      },
+      "binance_to_bybit": {
+        "L_observed": 21.660655525278496,
+        "attribution": 1.4961244469519315,
+        "share": 0.06907106043978765
+      },
+      "max_share": {
+        "share": 0.1555286931307194,
+        "i": "MakerSky",
+        "j": "retail",
+        "attribution": 2.2603169734389983,
+        "L_observed": 14.533118795894708
+      },
+      "max_share_L_observed_ge_1": {
+        "share": 0.1555286931307194,
+        "i": "MakerSky",
+        "j": "retail",
+        "L_observed": 14.533118795894708
+      },
+      "n_pairs": 210,
+      "L_observed_by_entity": {
+        "Aave": 35.45935332184566,
+        "Binance": 18.859787433477948,
+        "Bitfinex": 8.973083692124986,
+        "Bullish": 9.17086737847357,
+        "Bybit": 21.660655525278496,
+        "Coinbase": 12.306787089248184,
+        "Copper": 9.82113824836655,
+        "Crypto.com": 14.854138877337393,
+        "Ethena": 13.556958557987256,
+        "HTX": 5.83239514158501,
+        "Kraken": 18.002366831555264,
+        "Lido": 3.0865081435344335,
+        "MakerSky": 19.554898179341826,
+        "OKX": 10.640953832002973,
+        "retail": 14.533118795894708
+      },
+      "pairs": [
+        {
+          "i": "MakerSky",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 2.2603169734389983,
+          "share": 0.1555286931307194
+        },
+        {
+          "i": "Kraken",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 2.0671782682163435,
+          "share": 0.14223913650250192
+        },
+        {
+          "i": "retail",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": 1.2924643767240909,
+          "share": 0.1409315306159419
+        },
+        {
+          "i": "Coinbase",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 1.525629488465615,
+          "share": 0.10497605571741231
+        },
+        {
+          "i": "retail",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": 1.1248303810828624,
+          "share": 0.09139919078193606
+        },
+        {
+          "i": "Bitfinex",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 1.3168250213812733,
+          "share": 0.09060856378283015
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 1.6541440473170255,
+          "share": 0.08770745975539256
+        },
+        {
+          "i": "MakerSky",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": 1.0060141850835862,
+          "share": 0.08174466477627534
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": 0.7220528154877606,
+          "share": 0.07873331776475231
+        },
+        {
+          "i": "retail",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.7972038460535433,
+          "share": 0.07491845737136177
+        },
+        {
+          "i": "retail",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.7345309606757304,
+          "share": 0.07479081773417633
+        },
+        {
+          "i": "MakerSky",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": 0.6724020099535988,
+          "share": 0.07331934725519013
+        },
+        {
+          "i": "Binance",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.7548830247626661,
+          "share": 0.07094129310967724
+        },
+        {
+          "i": "Binance",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": 1.4961244469519315,
+          "share": 0.06907106043978765
+        },
+        {
+          "i": "Binance",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": 0.6192847708990463,
+          "share": 0.06752739357595226
+        },
+        {
+          "i": "Kraken",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": 0.6028018132679325,
+          "share": 0.06717889122074802
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": 0.6039600745301001,
+          "share": 0.06585637427793938
+        },
+        {
+          "i": "retail",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 1.1304728973450615,
+          "share": 0.06279579279339668
+        },
+        {
+          "i": "Coinbase",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": 0.5466558809002056,
+          "share": 0.0596078711358699
+        },
+        {
+          "i": "Bybit",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": 0.5433740358545762,
+          "share": 0.05925001566700414
+        },
+        {
+          "i": "Bybit",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 1.1063839023013458,
+          "share": 0.05866364645963121
+        },
+        {
+          "i": "Bybit",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 0.8043264351505091,
+          "share": 0.055344379031547854
+        },
+        {
+          "i": "Crypto.com",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 0.7673595293245867,
+          "share": 0.052800747045523996
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 0.864326826417873,
+          "share": 0.048011843915037135
+        },
+        {
+          "i": "retail",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.8824852547762347,
+          "share": 0.046791898259136155
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": 0.5718997629518743,
+          "share": 0.04647027358192571
+        },
+        {
+          "i": "Bybit",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.45809883727603307,
+          "share": 0.04305054269649096
+        },
+        {
+          "i": "Bybit",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": 0.5231712144487144,
+          "share": 0.04251078779982979
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 0.7574935293650213,
+          "share": 0.04207744106387481
+        },
+        {
+          "i": "Kraken",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": 0.3850047719864875,
+          "share": 0.04198128226019217
+        },
+        {
+          "i": "Binance",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": 0.4834291573845384,
+          "share": 0.03928150815308132
+        },
+        {
+          "i": "Copper",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 0.6946131577398482,
+          "share": 0.038584546367664424
+        },
+        {
+          "i": "OKX",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.568848926114649,
+          "share": 0.03829565152258865
+        },
+        {
+          "i": "retail",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": 0.3423725236549675,
+          "share": 0.03815550321406705
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": 0.8133768411870044,
+          "share": 0.037550887609923644
+        },
+        {
+          "i": "OKX",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 0.52670892616608,
+          "share": 0.03624197486879856
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": 0.2966450434754968,
+          "share": 0.033059431256151135
+        },
+        {
+          "i": "Kraken",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": 0.38884909008716484,
+          "share": 0.03159631244672158
+        },
+        {
+          "i": "Binance",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 0.5627877533193129,
+          "share": 0.03126187565141913
+        },
+        {
+          "i": "Binance",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.463306637933103,
+          "share": 0.031190407048096135
+        },
+        {
+          "i": "Aave",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 0.43459449945115836,
+          "share": 0.029903732678076084
+        },
+        {
+          "i": "OKX",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": 0.26979855475273773,
+          "share": 0.029419088033703952
+        },
+        {
+          "i": "Crypto.com",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.31195865553602786,
+          "share": 0.029316794383394774
+        },
+        {
+          "i": "OKX",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.5497960253314567,
+          "share": 0.029151761506893525
+        },
+        {
+          "i": "MakerSky",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.3039131154399435,
+          "share": 0.028560702380449776
+        },
+        {
+          "i": "Bybit",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": 0.25510308688080485,
+          "share": 0.02842981249630938
+        },
+        {
+          "i": "MakerSky",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.2471401515845688,
+          "share": 0.025164104743732034
+        },
+        {
+          "i": "Coinbase",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 0.43329965122179104,
+          "share": 0.0240690379923981
+        },
+        {
+          "i": "MakerSky",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.43528546933361767,
+          "share": 0.023080083530578072
+        },
+        {
+          "i": "Bullish",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 0.33250683481351473,
+          "share": 0.022879248390059313
+        },
+        {
+          "i": "Bybit",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 0.3811707904426882,
+          "share": 0.021173370924458493
+        },
+        {
+          "i": "OKX",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": 0.25593738872115424,
+          "share": 0.020796442391105778
+        },
+        {
+          "i": "OKX",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 0.3727251089262431,
+          "share": 0.020704228083660407
+        },
+        {
+          "i": "retail",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.30352727385226963,
+          "share": 0.020433851895336322
+        },
+        {
+          "i": "Kraken",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": 0.4388400896597986,
+          "share": 0.020259778802523398
+        },
+        {
+          "i": "Kraken",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.2142295872606823,
+          "share": 0.020132554904653443
+        },
+        {
+          "i": "HTX",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": 0.17956216901166577,
+          "share": 0.020011199624634535
+        },
+        {
+          "i": "MakerSky",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.2893953898882664,
+          "share": 0.019482475037970064
+        },
+        {
+          "i": "Binance",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 0.2802801585536354,
+          "share": 0.019285616700030588
+        },
+        {
+          "i": "Coinbase",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.36356687140279575,
+          "share": 0.0192773578538552
+        },
+        {
+          "i": "retail",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.6593504932609306,
+          "share": 0.018594543653302344
+        },
+        {
+          "i": "Bybit",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.26617935087032585,
+          "share": 0.01791954101603489
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": 0.213150414265316,
+          "share": 0.017319745008958082
+        },
+        {
+          "i": "Kraken",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.16527651191918125,
+          "share": 0.016828651398596288
+        },
+        {
+          "i": "Binance",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.2143252605110959,
+          "share": 0.015809243614219315
+        },
+        {
+          "i": "Coinbase",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": 0.30308947270465936,
+          "share": 0.01399262697063562
+        },
+        {
+          "i": "OKX",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": 0.12411635597533888,
+          "share": 0.013832073814742935
+        },
+        {
+          "i": "Bitfinex",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.14715808105986028,
+          "share": 0.013829406967003103
+        },
+        {
+          "i": "Coinbase",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.14480384323246476,
+          "share": 0.013608163846831386
+        },
+        {
+          "i": "Coinbase",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.12694531259699282,
+          "share": 0.012925723005488325
+        },
+        {
+          "i": "Kraken",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.18222750560317813,
+          "share": 0.012267793313902452
+        },
+        {
+          "i": "Copper",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.21721598614978177,
+          "share": 0.011517414335444861
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.10633535960146467,
+          "share": 0.010827193031230403
+        },
+        {
+          "i": "Kraken",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.20381781462558024,
+          "share": 0.010807004869195074
+        },
+        {
+          "i": "retail",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": 0.059989319099814864,
+          "share": 0.010285537526785639
+        },
+        {
+          "i": "Bybit",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.09263800685281787,
+          "share": 0.00943251225164511
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.16148294398947982,
+          "share": 0.008562288655641579
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.07847079728397155,
+          "share": 0.007989990090713038
+        },
+        {
+          "i": "HTX",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 0.11566071959463109,
+          "share": 0.007958423874392518
+        },
+        {
+          "i": "Bullish",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.08219021654622871,
+          "share": 0.007723951991882465
+        },
+        {
+          "i": "Ethena",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.1433845080953695,
+          "share": 0.0076026576970240995
+        },
+        {
+          "i": "Aave",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": 0.06860293070491785,
+          "share": 0.0074805280540799135
+        },
+        {
+          "i": "MakerSky",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 0.13428889498711527,
+          "share": 0.007459513309757046
+        },
+        {
+          "i": "retail",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.08566794672010047,
+          "share": 0.00631911253203825
+        },
+        {
+          "i": "Coinbase",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.08143021870957945,
+          "share": 0.005481988513909453
+        },
+        {
+          "i": "MakerSky",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.19165163655527095,
+          "share": 0.005404826050146801
+        },
+        {
+          "i": "Aave",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.05028662184003352,
+          "share": 0.005120243760787828
+        },
+        {
+          "i": "OKX",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.047845291386209965,
+          "share": 0.00487166458472037
+        },
+        {
+          "i": "HTX",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.16534315690086743,
+          "share": 0.004662892619618177
+        },
+        {
+          "i": "Kraken",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": 0.026768802103815048,
+          "share": 0.0045896756742274435
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.06517051366035354,
+          "share": 0.004387363966266846
+        },
+        {
+          "i": "Aave",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": 0.05138384787350958,
+          "share": 0.004175244724791009
+        },
+        {
+          "i": "Aave",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.05413982724651589,
+          "share": 0.003644763772144055
+        },
+        {
+          "i": "Bullish",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.06632988285461394,
+          "share": 0.0035170005541458
+        },
+        {
+          "i": "Binance",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.03432822812096248,
+          "share": 0.0034953410951802807
+        },
+        {
+          "i": "Binance",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": 0.02987282061782537,
+          "share": 0.0033291588090326786
+        },
+        {
+          "i": "Ethena",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": 0.07041194549638874,
+          "share": 0.0032506839607977854
+        },
+        {
+          "i": "HTX",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 0.054393791842741734,
+          "share": 0.003021480028248182
+        },
+        {
+          "i": "Bybit",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.040378817306903514,
+          "share": 0.0029784569403373895
+        },
+        {
+          "i": "Kraken",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.10484237771447624,
+          "share": 0.002956691758106185
+        },
+        {
+          "i": "Coinbase",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.08720715174579396,
+          "share": 0.002459355390783952
+        },
+        {
+          "i": "Aave",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": 0.04421034403470614,
+          "share": 0.002455807308470822
+        },
+        {
+          "i": "Aave",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.042643009975279256,
+          "share": 0.0022610546447402575
+        },
+        {
+          "i": "Bitfinex",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": 0.012781642950704608,
+          "share": 0.0021914912553800446
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.07606841083930505,
+          "share": 0.002145228373142415
+        },
+        {
+          "i": "Copper",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": 0.017446628742554537,
+          "share": 0.0019443292118033132
+        },
+        {
+          "i": "HTX",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": 0.018726985600546087,
+          "share": 0.0019068039902259554
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.025186117962489263,
+          "share": 0.0018578000260722593
+        },
+        {
+          "i": "MakerSky",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.02406069785476106,
+          "share": 0.0017747858232247372
+        },
+        {
+          "i": "MakerSky",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": 0.03842760233650466,
+          "share": 0.0017740738405473805
+        },
+        {
+          "i": "OKX",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.023239446796411656,
+          "share": 0.001714207998572057
+        },
+        {
+          "i": "Bullish",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.02409902188673385,
+          "share": 0.0016223775801302866
+        },
+        {
+          "i": "Copper",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": 0.02280799922803034,
+          "share": 0.0015693809118572063
+        },
+        {
+          "i": "Coinbase",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.02116475668684714,
+          "share": 0.0015611729280073409
+        },
+        {
+          "i": "Bybit",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.054285662459243156,
+          "share": 0.0015309264657626751
+        },
+        {
+          "i": "Aave",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": 0.01221469697435218,
+          "share": 0.001361259673201546
+        },
+        {
+          "i": "Kraken",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.017678578929658073,
+          "share": 0.0013040224954617504
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.04361890516418754,
+          "share": 0.00123011000139461
+        },
+        {
+          "i": "Bullish",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": 0.026617853672224356,
+          "share": 0.0012288572541657703
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.016322646146733177,
+          "share": 0.0012040050190399438
+        },
+        {
+          "i": "Bybit",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": 0.0068090817496759826,
+          "share": 0.0011674589228578137
+        },
+        {
+          "i": "Bullish",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": 0.01324416719917565,
+          "share": 0.0010761677359923134
+        },
+        {
+          "i": "Copper",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.011253245608711993,
+          "share": 0.0010575410612972997
+        },
+        {
+          "i": "Binance",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": 0.005764810470651582,
+          "share": 0.000988412192711096
+        },
+        {
+          "i": "Aave",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": 0.009558858769334933,
+          "share": 0.0008983084524421478
+        },
+        {
+          "i": "OKX",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.030509869134860423,
+          "share": 0.0008604180921727081
+        },
+        {
+          "i": "OKX",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": 0.003862727041111569,
+          "share": 0.0006622882962044706
+        },
+        {
+          "i": "HTX",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": 0.012350277699297862,
+          "share": 0.0005701710035915024
+        },
+        {
+          "i": "Ethena",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": 0.009970436379060033,
+          "share": 0.0005098689999620144
+        },
+        {
+          "i": "HTX",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": 0.00739083244734573,
+          "share": 0.00039188312558742245
+        },
+        {
+          "i": "Copper",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 0.005540356427390591,
+          "share": 0.00037298401968244565
+        },
+        {
+          "i": "Bullish",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.012728588709862265,
+          "share": 0.0003589627987383652
+        },
+        {
+          "i": "Bullish",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.004711972604656722,
+          "share": 0.00034756856300048237
+        },
+        {
+          "i": "HTX",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.002871575337929144,
+          "share": 0.00021181560197639749
+        },
+        {
+          "i": "Binance",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": 0.0074949957582717275,
+          "share": 0.00021136865329278974
+        },
+        {
+          "i": "Aave",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.0023495676564646573,
+          "share": 0.00017331082384111732
+        },
+        {
+          "i": "Copper",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": 0.0015843998034430484,
+          "share": 0.00011686985666188224
+        },
+        {
+          "i": "Copper",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": 0.0011379243819007456,
+          "share": 5.819127113138697e-05
+        },
+        {
+          "i": "Lido",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": 6.309280178129484e-05,
+          "share": 4.24748969309517e-06
+        },
+        {
+          "i": "Lido",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": 4.006783493792909e-05,
+          "share": 1.8497978923661374e-06
+        },
+        {
+          "i": "Lido",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": 1.9160392085382227e-05,
+          "share": 9.79825714747195e-07
+        },
+        {
+          "i": "Aave",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Binance",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Bullish",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Bybit",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Copper",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Ethena",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "HTX",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Kraken",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "MakerSky",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "OKX",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "retail",
+          "j": "Lido",
+          "L_observed": 3.0865081435344335,
+          "attribution": 0.0,
+          "share": 0.0
+        },
+        {
+          "i": "Lido",
+          "j": "Ethena",
+          "L_observed": 13.556958557987256,
+          "attribution": -2.9923779596430222e-06,
+          "share": -2.2072634852748916e-07
+        },
+        {
+          "i": "Lido",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": -1.566954132670162e-05,
+          "share": -1.4725692427660974e-06
+        },
+        {
+          "i": "Lido",
+          "j": "Binance",
+          "L_observed": 18.859787433477948,
+          "attribution": -6.49991938921346e-05,
+          "share": -3.4464436103216486e-06
+        },
+        {
+          "i": "Lido",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": -9.729427667437562e-05,
+          "share": -1.0609059389818546e-05
+        },
+        {
+          "i": "Lido",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": -0.0001520323100034915,
+          "share": -1.2353533777822029e-05
+        },
+        {
+          "i": "Lido",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": -0.00017051609856366667,
+          "share": -1.7362152354593613e-05
+        },
+        {
+          "i": "Lido",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": -0.0003184006755958535,
+          "share": -1.7686600799498662e-05
+        },
+        {
+          "i": "Crypto.com",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": -0.00012957686941383884,
+          "share": -2.221675079761915e-05
+        },
+        {
+          "i": "Lido",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": -0.0002302774532676466,
+          "share": -2.5663134455075256e-05
+        },
+        {
+          "i": "Lido",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": -0.0012384657069368643,
+          "share": -8.521678824277581e-05
+        },
+        {
+          "i": "Lido",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": -0.0005325239347797606,
+          "share": -9.130450215604596e-05
+        },
+        {
+          "i": "Aave",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": -0.002476085345886503,
+          "share": -0.00011431257668988146
+        },
+        {
+          "i": "Copper",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": -0.004180259674818387,
+          "share": -0.00011788877357340381
+        },
+        {
+          "i": "HTX",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": -0.002319014246630502,
+          "share": -0.00018843376665356526
+        },
+        {
+          "i": "HTX",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.0048049505544156546,
+          "share": -0.0002457159587510252
+        },
+        {
+          "i": "Aave",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": -0.001548308935596765,
+          "share": -0.0002654670847928861
+        },
+        {
+          "i": "Bullish",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": -0.0026516686087738606,
+          "share": -0.0002955136383160044
+        },
+        {
+          "i": "Bullish",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.005944201171981689,
+          "share": -0.00030397505103152406
+        },
+        {
+          "i": "Binance",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.006094165125404061,
+          "share": -0.00031164392008146865
+        },
+        {
+          "i": "Aave",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.008720219206519886,
+          "share": -0.00044593529081793403
+        },
+        {
+          "i": "OKX",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.010044111194012828,
+          "share": -0.0005136365887409029
+        },
+        {
+          "i": "HTX",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": -0.004978316142720374,
+          "share": -0.0005428402720560311
+        },
+        {
+          "i": "Copper",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": -0.0033919464720426618,
+          "share": -0.0005815700736491711
+        },
+        {
+          "i": "Bybit",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.015448453200971102,
+          "share": -0.000790004277152982
+        },
+        {
+          "i": "Bullish",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": -0.005003541790445709,
+          "share": -0.0008578879978090695
+        },
+        {
+          "i": "Bullish",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": -0.009369018705017496,
+          "share": -0.0009539646493191102
+        },
+        {
+          "i": "Kraken",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.020279846264187995,
+          "share": -0.0010370724551054947
+        },
+        {
+          "i": "Crypto.com",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.021597302208714808,
+          "share": -0.0011044446261310947
+        },
+        {
+          "i": "Copper",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": -0.013825137247954089,
+          "share": -0.0011233750245043576
+        },
+        {
+          "i": "Bitfinex",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.025993504961277836,
+          "share": -0.0013292580059934998
+        },
+        {
+          "i": "Coinbase",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": -0.009027120261166033,
+          "share": -0.0015477552604079607
+        },
+        {
+          "i": "Lido",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": -0.05698044601049901,
+          "share": -0.0016069228757027195
+        },
+        {
+          "i": "Coinbase",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.03243400935086527,
+          "share": -0.0016586130520039825
+        },
+        {
+          "i": "HTX",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": -0.025790887821774078,
+          "share": -0.0017362762011820573
+        },
+        {
+          "i": "Ethena",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": -0.03461326532631759,
+          "share": -0.0019227063669009388
+        },
+        {
+          "i": "Copper",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": -0.017666655671296994,
+          "share": -0.00192638874189428
+        },
+        {
+          "i": "Ethena",
+          "j": "Crypto.com",
+          "L_observed": 14.854138877337393,
+          "attribution": -0.03425619463680185,
+          "share": -0.0023061716952886254
+        },
+        {
+          "i": "Ethena",
+          "j": "Copper",
+          "L_observed": 9.82113824836655,
+          "attribution": -0.025508438968737224,
+          "share": -0.0025972996534266058
+        },
+        {
+          "i": "Ethena",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": -0.015564218641086924,
+          "share": -0.0026685809625815573
+        },
+        {
+          "i": "Bullish",
+          "j": "Kraken",
+          "L_observed": 18.002366831555264,
+          "attribution": -0.053843036214090034,
+          "share": -0.002990886516083642
+        },
+        {
+          "i": "Ethena",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": -0.03824932906218237,
+          "share": -0.0035945395183603203
+        },
+        {
+          "i": "retail",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": -0.0928664684997429,
+          "share": -0.004287334166381324
+        },
+        {
+          "i": "Ethena",
+          "j": "Coinbase",
+          "L_observed": 12.306787089248184,
+          "attribution": -0.06966939792676108,
+          "share": -0.005661054946471586
+        },
+        {
+          "i": "HTX",
+          "j": "OKX",
+          "L_observed": 10.640953832002973,
+          "attribution": -0.06215451324968768,
+          "share": -0.005841065963725564
+        },
+        {
+          "i": "OKX",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": -0.12989060952454778,
+          "share": -0.005996614893439507
+        },
+        {
+          "i": "Ethena",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": -0.06131474773628476,
+          "share": -0.006833185763116886
+        },
+        {
+          "i": "Coinbase",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": -0.0649439721870344,
+          "share": -0.007237642533528462
+        },
+        {
+          "i": "retail",
+          "j": "MakerSky",
+          "L_observed": 19.554898179341826,
+          "attribution": -0.14766552508120512,
+          "share": -0.0075513318313874854
+        },
+        {
+          "i": "MakerSky",
+          "j": "HTX",
+          "L_observed": 5.83239514158501,
+          "attribution": -0.04476346182121915,
+          "share": -0.0076749706997825675
+        },
+        {
+          "i": "Ethena",
+          "j": "Bullish",
+          "L_observed": 9.17086737847357,
+          "attribution": -0.07221288210353372,
+          "share": -0.007874160548110888
+        },
+        {
+          "i": "Bitfinex",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": -0.2206664111812664,
+          "share": -0.010187429965992648
+        },
+        {
+          "i": "MakerSky",
+          "j": "Bitfinex",
+          "L_observed": 8.973083692124986,
+          "attribution": -0.10509316252362844,
+          "share": -0.011712045282254635
+        },
+        {
+          "i": "Copper",
+          "j": "Bybit",
+          "L_observed": 21.660655525278496,
+          "attribution": -0.3707167266020086,
+          "share": -0.017114751036475948
+        },
+        {
+          "i": "Ethena",
+          "j": "Aave",
+          "L_observed": 35.45935332184566,
+          "attribution": -0.9943155194729059,
+          "share": -0.02804099416162595
+        },
+        {
+          "i": "Ethena",
+          "j": "retail",
+          "L_observed": 14.533118795894708,
+          "attribution": -0.5702804530569008,
+          "share": -0.03924005996689387
+        }
+      ],
+      "reference_max_abs_diff": {
+        "attribution": 1.4210854715202004e-14,
+        "share": 6.140921104957897e-16,
+        "L_observed": 7.105427357601002e-15
+      }
+    }
+  ]
+}

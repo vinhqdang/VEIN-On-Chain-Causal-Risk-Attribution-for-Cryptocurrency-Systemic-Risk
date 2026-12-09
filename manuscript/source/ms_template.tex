@@ -1,0 +1,1015 @@
+%% VEIN manuscript --- Springer Nature article class (sn-jnl).
+%% Author-year reference style (sn-mathphys-ay); referee option = double spacing.
+\documentclass[referee,pdflatex,sn-mathphys-ay]{sn-jnl}
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{array}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{enumitem}%
+\usepackage{xurl}%
+\hypersetup{hypertexnames=false}%
+\newsavebox{\tabbox}%
+\newcommand{\fitbox}{\ifdim\wd\tabbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tabbox}}\else\usebox{\tabbox}\fi}%
+
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%
+\newtheorem{proposition}[theorem]{Proposition}%
+\newtheorem{corollary}{Corollary}%
+\newtheorem{lemma}{Lemma}%
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+\newtheorem{assumption}{Assumption}%
+
+\newcommand{\doop}{\mathrm{do}}
+\newcommand{\pa}{\mathrm{pa}}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\OCCoVaR}{\text{OC-CoVaR}}
+
+\graphicspath{{figures/}}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+
+\newcommand{\OCES}{\text{OC-ES}}%
+\newcommand{\ES}{\mathrm{ES}}%
+
+\begin{document}
+
+\title[Crypto stress on a candidate causal graph]{Counterfactual Attribution of Crypto Systemic Stress on a Ledger-Specified Candidate Causal Graph: Methods and a Reproducible Benchmark}
+
+\author*[1]{\fnm{Quang-Vinh} \sur{Dang}}\email{vinh.dq4@buv.edu.vn}
+\affil*[1]{\orgname{British University Vietnam}, \orgaddress{\city{Hung Yen}, \country{Vietnam}}}
+
+\abstract{Crypto systemic-risk measures usually infer contagion networks from prices. We ask what an entity-resolved Ethereum ledger adds when it is used as a candidate causal graph: its in-neighbourhoods serve as parent sets of a linear structural model of entity stress under explicit assumptions. We define an interventional tail measure (OC-CoVaR) and a counterfactual loss attribution with full abduction of event shocks. Linear Shapley attribution has a walk representation with own-persistence self-loops and negative intermediary credit. Differences between intervened stress paths are flow-free network multipliers, which bound the change in the tail measure but in general do not equal it. We apply the framework to the October 2025 liquidation cascade and to FTX (November 2022) and USDC/SVB (March 2023), using public data. Adding the network to an own-lag model gives an out-of-sample squared-error gain that is not distinguishable from zero in October 2025 (@@BM_OCT_GAIN@@\%, 95\% interval [@@BM_OCT_LO@@\%, @@BM_OCT_HI@@\%]) or FTX, and a smaller error in SVB (@@BM_SVB_GAIN@@\%, [@@BM_SVB_LO@@\%, @@BM_SVB_HI@@\%]; Holm-adjusted $p=@@HOLM_SVB@@$, and not specific to the edge direction), and in October a graph with reversed edges predicts better than the ledger graph. Retail (unlabelled counterparties) has the largest exported risk in every episode at the point estimate; named ranks are not resolved in October 2025. The largest single channel holds @@MAX_SHARE@@\% of a target's realised loss, and zero-shock abduction moves the Binance-to-Bybit share from @@V3_BB_SHARE@@\% to @@LEGACY_BB_SHARE@@\%. These results describe this implementation. They do not show that ledger data are uninformative or that transmission is absent. The pipeline is released as a reproducible benchmark.}
+
+\keywords{systemic risk, crypto-assets, structural causal model, counterfactual attribution, Shapley value, on-chain data}
+\pacs[JEL Classification]{G01, G23, G28, C32, C15}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+On 10--11 October 2025 cryptocurrency markets experienced one of the largest
+deleveraging episodes on record, with on the order of nineteen billion US dollars of
+leveraged positions liquidated within about thirty-six hours.\footnote{See CoinDesk
+Research, \url{https://www.coindesk.com/research/market-spotlight-the-19-billion-liquidation-that-shook-crypto}.}
+Post-mortems \citep{ali2025anatomy,lim2026cascade} describe a largely mechanical cascade
+in which collateral revaluation and forced sales interacted with exchange risk engines.
+Public transaction ledgers record some of the transfers through which such stress can move between
+exchanges, lending protocols, stablecoin issuers and custodians. Stress-testing and surveillance
+work on crypto markets increasingly uses such data, but the economic meaning of a transfer graph is
+rarely stated. A transfer may be a settlement, an arbitrage leg, a rebalancing of custodial
+balances, or a deposit that is never used to trade. Collateral revaluation, margin calls and
+shared asset holdings can transmit distress without any on-chain transfer.
+
+This paper treats the ledger graph as a \emph{candidate} causal structure. We do not claim that
+its edges are causal exposures. The model is a linear structural causal model of entity stress
+whose parent sets are the in-neighbourhoods of the ledger graph. The interpretation depends on
+three assumptions about timing, unobserved common causes and the mechanical component of flow-based
+stress (Section~\ref{subsec:scm}). We define an interventional tail measure (OC-CoVaR), its
+expected-shortfall variant, and a counterfactual loss attribution in which the event shocks are
+recovered from the observed path (full abduction). We then ask what the structure adds beyond
+each entity's own lagged stress, and how sensitive the rankings and attribution shares are to the
+choices that the data leave open.
+
+The contributions are as follows.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item A candidate-graph framework with explicit assumptions A1 to A3, a statement of what a ledger edge
+can and cannot represent (Section~\ref{subsec:edges}), and an own-lag main specification in which the
+network is tested against the persistence it might otherwise absorb.
+\item A walk representation of linear Shapley attribution on the time-unrolled graph, which includes
+own-persistence self-loops and gives intermediary players a negative credit. We also show that
+differences between intervened stress paths are flow-free network multipliers. These multipliers bound
+the change in OC-CoVaR, and they equal it under the exactness conditions in Proposition~\ref{prop:A}(c).
+Outside those conditions they overstate or understate the tail effect. Exact enumeration over the $2^p$
+coalitions is the standard subset form of the Shapley value (Algorithm~\ref{alg:shapley}) and is not
+claimed as a contribution.
+\item A reproducible benchmark: public data, pinned label commits, fixed settings and seeds, an offline snapshot of the
+aggregated inputs with scripts that regenerate every table, and a compact comparison of incremental out-of-sample performance across
+three episodes, with the negative results reported in full.
+\end{enumerate}
+
+The empirical results are mostly negative. In October 2025 the
+network adds nothing distinguishable from zero to an own-lag model (gain @@BM_OCT_GAIN@@\%,
+[@@BM_OCT_LO@@\%, @@BM_OCT_HI@@\%]). Network-only prediction has a larger error than the autoregressive
+benchmark in October and FTX. In SVB the network increment is positive and its interval excludes zero, but
+it does not survive a Holm correction across the three episodes, and it does not depend on edge direction.
+In October a graph with reversed edges predicts better than the ledger graph, so predictive tests do not
+establish the direction of the edges. Retail is the
+largest-ranked node in every episode, but the ranks of named entities are not resolved in October, and excluding
+the retail node changes the named-entity ranking in two of three episodes. The Shapley attribution of
+the Bybit loss is resolved only for Binance, and its magnitude depends on the game. Attribution shares
+depend strongly on how the event shocks are treated.
+
+The following decision rules are used throughout. A gain is called ``not distinguishable from zero''
+when its interval contains zero, and ``larger error than the base'' (``smaller error'') when the interval lies entirely below (above)
+zero. A ranking is ``broadly stable'' against a reference when Spearman's correlation is at least 0.8 and
+the top-three sets share at least two members; otherwise it ``changes''. A ranking probability is
+``resolved'' when it is at least 0.9. Intervals for event-window statistics use circular time blocks with
+12-hour blocks in the main text (Section~\ref{subsec:inference}).
+
+The rest of the paper is organised as follows. Section~\ref{sec:related} positions the framework.
+Section~\ref{sec:method} states the model, the assumptions, the analytic results and the inferential
+design. Section~\ref{sec:data} describes the data, the labels and the coverage. Section~\ref{sec:empirical}
+reports the predictive, attribution, retail, robustness and multiplicity results. Section~\ref{sec:limits}
+states the limitations and the conditional uses. Appendices give the timing and reproducibility record, a
+glossary, the proofs and the hourly analytic checks.
+
+\section{Related Work and Positioning}
+\label{sec:related}
+
+\emph{Associational and estimated-graph measures.} $\Delta$CoVaR \citep{adrian2016covar} is the change in
+system value-at-risk when an institution moves from a reference state to distress. The SRISK and MES family
+\citep{acharya2017measuring} and connectedness measures \citep{diebold2014network,billio2012econometric}
+describe co-movement rather than mechanism, which is the gap that the causal survey of \citet{kumar2025causalreview}
+also documents. Causal-NECO VaR \citep{rigana2024neco} learns the graph with the PC-stable algorithm
+\citep{colombo2014order} and computes a Gaussian VaR from the resulting structural model
+\citep{rigana2023new,spirtes2000causation}. It estimates its graph from data rather than taking it from the ledger.
+The time-varying directed-information graph of \citet{etesami2023tvdig} is the nearest crypto application.
+Directed information generalises Granger causality \citep{granger1969} but is not a Pearl structural model with
+do-operator semantics, and both approaches build their graphs from returns. CoRisk \citep{giudici2018corisk}
+decomposes risk on a correlation network. The present paper does not estimate a graph from prices. It takes the
+ledger in-neighbourhood as the candidate structure and tests it against graphs estimated from returns.
+
+\emph{Ledger-based crypto networks.} Transaction-graph studies \citep{akcora2018bitcoin,weber2019antimoney,meiklejohn2013fistful}
+establish entity resolution and clustering on public chains. Measures built on these graphs are usually
+descriptive. The contribution here is to specify what a ledger edge would have to represent for a causal reading
+(Section~\ref{subsec:edges}) and to test the implied structure out of sample.
+
+\label{rev:main4b}\emph{Walk, path and Shapley-flow representations.} Three existing strands are closest to the walk representation
+of Proposition~\ref{prop:C}. First, Katz--Bonacich and key-player measures in linear network games
+\citep{ballester2006key} sum discounted walks, and show that the key player is determined by the inverse of the
+network matrix. Our impulse response $\tau_{ji}(t)$ is a finite-horizon, time-indexed walk sum of the same type, with
+the entity's own persistence entering as self-loops, and the attribution is a Shapley value rather than a centrality.
+Second, network multipliers in the propagation of idiosyncratic shocks \citep{acemoglu2012network} are the
+infinite-horizon analogue of Corollary~\ref{cor:bound}(ii). We use the same object but apply it to a conditional
+tail quantity, for which Proposition~\ref{prop:A}(c) gives the conditions under which the multiplier is exact.
+Third, Shapley Flow \citep{wang2021shapleyflow} assigns Shapley credit to the edges of a directed computation graph
+under a causal ordering of the nodes. Our walks also carry credit along paths, but the players are the candidate
+sources of a stress intervention, the walks are weighted by the realised pre-crisis gap, and credit is assigned to
+intermediary players as well as to sources. Recursive Shapley decomposition \citep{singal2021flow} and causal
+Shapley values \citep{heskes2020causal} are cited for the same reason. Subset enumeration of the Shapley value is
+standard \citep{shapley1953value}, and it is used here only to verify the closed form.
+
+\section{The VEIN Framework}
+\label{sec:method}
+
+\subsection{Candidate causal graph, model and assumptions}
+\label{subsec:scm}
+\label{rev:main1}\label{rev:main1a}
+Let $G=(V,E)$ be a directed, timestamped, dollar-weighted graph of resolved entities
+(exchanges, lending protocols, stablecoin issuers, custodians and an aggregate retail node)
+whose edges are observed on-chain transfers. For entity $i$ and hour $t$ we track a stress
+state $S_{i,t}\in\mathbb{R}$, oriented so that larger means more distressed, the flow
+$F_{p\to i,t}\ge0$ (USD transferred from addresses resolved to $p$ to addresses resolved to $i$ in
+the hour $[t,t+1)$, UTC), and an exogenous shock $U_{i,t}$. We call $G$ a \emph{candidate} causal graph: the
+parent set $\pa(i)=\{p:(p\to i)\in E\}$ is taken from the ledger and is not established as a set of
+causal exposures. The structural equation is
+\begin{equation}
+\label{eq:scm}
+S_{i,t} \;=\; f_i\!\Big(S_{\pa(i),\,t-1},\; F_{\pa(i)\to i,\,t},\; U_{i,t}\Big).
+\end{equation}
+We estimate a ridge-regularised linear specification that includes the own lag,
+\begin{equation}
+\label{eq:fi}
+S_{i,t} \;=\; b_i + \rho_i\,S_{i,t-1} + \sum_{p\in\pa(i)} a_{ip}\,S_{p,t-1}
+            + \sum_{p\in\pa(i)} c_{ip}\,\log\!\big(1+F_{p\to i,t}\big)
+            + U_{i,t},
+\end{equation}
+with the ridge penalty $\alpha=1$ and an intercept, fitted on the pre-event window. The flows are
+measured in USD per hour and enter as $\log(1+F)$, so $c_{ip}$ is a coefficient per unit of log USD.
+\label{rev:main2a}The own lag is the main specification. Without it, the network coefficients can absorb the persistence
+of $S_i$ (Section~\ref{subsec:explained}). Its inclusion does not identify anything by itself; it only
+removes one source of omitted-variable bias from the network terms. The specification without an
+own lag is reported as a benchmark row. The ridge penalty is negligible against $X^\top X$ at the sample size
+used here ($n=@@N_FIT_HOURS@@$ fit hours).
+
+Every parent enters at lag $t\!-\!1$ in the stress term, so the system is well posed even when $G$ has cycles.
+
+\begin{proposition}[Well-posedness of the lagged system]
+\label{prop:wellposed}
+Given $S_{\cdot,-1}$ and a shock path, the trajectory generated by \eqref{eq:fi} is
+uniquely determined by forward iteration, even when $G$ contains directed cycles.
+\end{proposition}
+\begin{proof}
+At step $t$ the right-hand side of \eqref{eq:fi} references only stress at $t\!-\!1$ and
+exogenous quantities at $t$. Induction on $t$ gives existence and uniqueness.
+\end{proof}
+
+Interpreting the fitted coefficients as structural requires three assumptions.
+\begin{assumption}[Timing]
+\label{ass:A1}
+A flow in bucket $[t,t+1)$ is observed at $t$, its effect on stress is first recorded at $t+1$, and the
+stress state $S_t$ is built from the flows of bucket $t$. Parent stress enters at $t-1$. On-chain settlement takes minutes, so an hourly bucket and a one-hour lag are plausible for transfers that settle on the ledger. They are not plausible for exchange-internal transmission, which the assumption does not cover.
+\end{assumption}
+\begin{assumption}[No unobserved common cause of a flow and the next stress]
+\label{ass:A2}
+Given the past of $S$ and $F$, the shock $U_{i,t}$ is mean independent of $(S_{t-1},F_t,Z_t)$ and serially
+uncorrelated, where $Z_t$ denotes the common market factor of Section~\ref{subsec:robustness}. The
+assumption is strong. It is threatened by market-wide shocks that move a flow and the stress of its
+recipient together, by coordinated withdrawals across exchanges, and by exchange-internal engines (margin,
+liquidation or pricing) that act without any on-chain transfer. Controls for the first of these are reported
+in Section~\ref{subsec:robustness}. They bound the sensitivity of the results but do not remove the threat.
+\end{assumption}
+\begin{assumption}[Propagation along realised flows]
+\label{ass:A3}
+Distress at $i$ affects $j$ only through realised paths of parents from $i$ to $j$, and the coefficients do not
+change across the event window. Edge reversal (Section~\ref{subsec:design}) tests the direction of the
+structure. It is a diagnostic, not an identification test.
+\end{assumption}
+Two features of the specification weaken any causal reading further. First, $F_{p\to i,t}$ is part of $i$'s
+own inflow, and the stress of $i$ is partly built from the same flows. The coefficient $c_{ip}$ is therefore
+partly mechanical. Second, the flows and the market factor are fixed inputs in every intervention. Because they
+are identical across regimes, they cancel in the path differences of Proposition~\ref{prop:A}.
+
+\subsection{What a ledger edge represents}
+\label{subsec:edges}
+\label{rev:main1b}
+Table~\ref{tab:edges} lists the transfer types that the main graph uses, the mechanisms through which each might
+transmit stress, and the direction in which a transfer would have to be read for a causal interpretation. The
+edge direction need not match the direction of transmission. A withdrawal from an exchange may carry stress to
+the recipient, but a deposit can be an unrelated customer action or a rebalancing.
+
+\begin{table}[tbp]
+\footnotesize
+\caption{Transfer types in the ledger graph and the mechanisms they can and cannot represent. Counts refer to the
+October 2025 main graph (@@GRAPH_EDGES@@ edges; @@N_CUSTODIAL@@ between resolved entities of the CEX, custodian and DeFi types, and
+@@N_COMPOS@@ documented composability priors that are not observed transfers).}
+\label{tab:edges}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\toprule
+Transfer type & Mechanisms it may represent & Limits of the causal reading \\
+\midrule
+CEX $\leftrightarrow$ unlabelled address & Customer deposits and withdrawals; withdrawal runs & Most of the volume (Section~\ref{subsec:coverage}); the counterparty is not a single decision maker \\
+CEX $\leftrightarrow$ CEX & Market-maker rebalancing, arbitrage legs, settlement & Direction need not match transmission \\
+CEX $\leftrightarrow$ custodian (Copper, Ceffu) & Off-exchange settlement and custody of collateral & Custody positions may be off-chain \\
+DeFi lending (Aave, MakerSky) $\leftrightarrow$ entity & Collateral deposits and withdrawals; liquidation transfers & Liquidations and price moves are not transfers \\
+Issuer (Ethena) $\leftrightarrow$ entity & Minting and redemption of the stablecoin & Redemption timing is set by the issuer \\
+Documented priors (Ethena$\to$Binance, Ethena$\to$Aave, Lido$\to$Aave, Binance$\to$Ethena) & Composability: collateral listed or custody relations & Not observed flows \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Several channels have no on-chain footprint and are outside the graph. These are oracle and collateral
+revaluation, CEX-internal margin calls, liquidations and trades on exchange ledgers, common holdings of the same
+asset, off-chain liabilities, activity on other chains and bank rails. A stress that moves through these channels
+appears in the stress states, if at all, and not in the edges. The graph is therefore a partial and possibly
+misdirected representation of the channels that the model is meant to capture.
+
+\subsection{Interventional and counterfactual risk measures}
+\label{subsec:risk}
+Over an event window $\mathcal{T}$ let $L_j=\sum_{t\in\mathcal{T}}\max(S_{j,t},0)$ be cumulative positive stress,
+measured in z-score-hours. The interventional measure applies Pearl's do-operator to \eqref{eq:fi}: entity $i$ is
+forced to a distressed level $s^\ast$, its parents are severed, and the system is propagated forward. On-Chain
+Causal CoVaR is the $q$-quantile of cumulative positive stress,
+\begin{equation}
+\label{eq:occovar}
+\OCCoVaR_q\big(j \,\big|\, \doop(S_i=s^\ast)\big)
+   \;=\; \VaR_q\!\Big(L_j \,\Big|\, \doop(S_i=s^\ast)\Big),
+\end{equation}
+estimated by Monte-Carlo propagation with @@N_SIMS@@ shock paths. Each path is a circular block draw of joint fitted-residual
+rows in @@BLOCK_LEN@@-hour blocks, so that all entities share the drawn hours. The marginal contribution contrasts the
+distressed intervention with the reference state $S_i=0$,
+\begin{equation}
+\label{eq:deltaoccovar}
+\Delta\OCCoVaR_q(j\,|\,i) \;=\;
+\OCCoVaR_q\big(j\,|\,\doop(S_i=s^\ast)\big) -
+\OCCoVaR_q\big(j\,|\,\doop(S_i=0)\big),
+\end{equation}
+where $s^\ast$ is the @@S_STAR_Q@@ quantile of $i$'s fit-window stress and $S_i=0$ is the trailing 48-hour mean
+level, since the z-scores are mean-centred. The exported risk of $i$ is $\mathcal{E}(i)=\sum_{j\ne i}\max(\Delta\OCCoVaR_q(j\,|\,i),0)$.
+Expected-shortfall variants replace $\VaR_q$ by the Rockafellar--Uryasev form $\ES_q(L)=\min_c\{c+\E[(L-c)^+]/(1-q)\}$, which equals
+$\E[L\mid L\ge\VaR_q(L)]$ when $L$ has a continuous distribution, and are written $\OCES$. Both the sample and the population form are monotone in $L$
+and translation-equivariant. OC-CoVaR is a quantile measure, not an expected shortfall.
+
+The counterfactual measure sits one level higher. Following the abduction--action--prediction procedure
+\citep{pearl2009causality,pearl2019seven}, we replace $i$'s realised path by its pre-crisis level $S_i^{\mathrm{pre}}$
+(the fit-window median), hold the other entities' abduced shocks fixed, and predict the change in $j$'s loss. With
+$L_j^{\mathrm{fact}}$ the loss in the factual world,
+\begin{equation}
+\label{eq:cf}
+\Delta_i^{CF}(j) \;=\; L_j^{\mathrm{fact}} - L_j^{\,\doop(S_i=S_i^{\text{pre}})},
+\qquad
+\text{share}_i(j) \;=\; \frac{\Delta_i^{CF}(j)}{L_j^{\mathrm{fact}}}.
+\end{equation}
+The event shocks are recovered by inverting the fitted equations on the observed path. For $t\in\mathcal{T}$,
+\begin{equation}
+\label{eq:abduct}
+\hat U_{j,t} \;=\; S_{j,t}-b_j-\rho_j S_{j,t-1}-\sum_{p} a_{jp}\,S_{p,t-1}-\sum_{p} c_{jp}\log\!\big(1+F_{p\to j,t}\big),
+\end{equation}
+which includes $j$'s own idiosyncratic shocks. With these shocks the factual path reproduces the observed path to
+machine precision, and $L_j^{\mathrm{fact}}$ is $j$'s realised hinge loss. The attribution is model-relative: it holds
+the other entities' abduced shocks fixed rather than solving the cross-world equilibrium.
+
+\begin{remark}[Zero-shock abduction]
+Setting $\hat U=0$ on the event window gives a model-implied factual path. The deviation $r$ of
+Proposition~\ref{prop:B} is the same under both abductions, so the numerator differs only through the hinge. The
+denominator $L_j^{\mathrm{fact}}$, however, shrinks to the part of stress that the model generates without shocks, which
+pushes shares towards one. Section~\ref{subsec:attribution} quantifies this.
+\end{remark}
+
+\subsection{Analytic results}
+\label{subsec:analytic}
+Let $A\in\mathbb{R}^{n\times n}$ collect the coefficients of \eqref{eq:fi}, with $A_{jj}=\rho_j$ (the own lag, a
+self-loop), $A_{jp}=a_{jp}$ for $p\in\pa(j)$, and $A_{jp}=0$ otherwise. Over the window $t=0,\dots,T-1$, with a fixed initial
+state, \eqref{eq:fi} is $S_t=A\,S_{t-1}+\kappa_t$, where $\kappa_{j,t}=b_j+\sum_p c_{jp}\log(1+F_{p\to j,t})+U_{j,t}$ collects
+intercepts, flows and shocks. For an entity $i$ define the impulse $\tau^{(i)}_0=e_i$ and, for $t\ge1$,
+$\tau^{(i)}_t=A\tau^{(i)}_{t-1}$ with its $i$-th coordinate reset to one, and write $\tau_{ji}(t)$ for the $j$-th
+coordinate. The impulse is the per-unit response of $j$ at $t$ to holding $i$ at a unit distressed level from the start
+of the window. Expanding the recursion shows that $\tau_{ji}(t)$ is a sum over walks from $i$ to $j$ of length at most $t$
+that do not revisit $i$, where each walk is weighted by the product of its coefficients, and a self-loop at $x$ has weight
+$\rho_x$. Self-loops at $i$ are excluded because $i$ is reset in every period.
+
+\begin{proposition}[Flow-free bounds and exactness of the multiplier]
+\label{prop:A}
+Fix $i$, $T$ and $s>0$. Let $S^{(s)}$ be the window path under $\doop(S_{i,t}=s,\ t<T)$ and $S^{(0)}$ the path under
+$\doop(S_{i,t}=0,\ t<T)$, both with the same initial state and the same inputs $\kappa$. Let $c_{ji}=s\sum_{t<T}\tau_{ji}(t)$
+and $D_j=L^{(s)}_j-L^{(0)}_j$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $S^{(s)}_{j,t}-S^{(0)}_{j,t}=s\,\tau_{ji}(t)$ for all $j$ and $t<T$, for every realisation of $\kappa$;
+\item for every $q\in(0,1)$, every law of $\kappa$, and every flow path,
+\begin{equation}
+\label{eq:bounds}
+\sum_{t<T}\min\big(s\tau_{ji}(t),0\big)\;\le\;
+\Delta\OCCoVaR_q(j\,|\,i)\;\le\;\sum_{t<T}\max\big(s\tau_{ji}(t),0\big),
+\end{equation}
+where $\Delta\OCCoVaR_q(j\,|\,i)$ is defined as in \eqref{eq:deltaoccovar} with $s$ in place of $s^\ast$, and the bounds
+also hold for the Monte-Carlo estimator when both interventions use the same shock draws;
+\item (Exactness of the multiplier for the tail measure.) (c1) If $S^{(0)}_{j,t}\ge0$ and $S^{(s)}_{j,t}\ge0$ for all $t<T$
+almost surely, then $D_j=c_{ji}$ a.s. and $\Delta\OCCoVaR_q(j\,|\,i)=c_{ji}$ for every $q$ and every law of $\kappa$.
+(c2) If $\tau_{ji}(t)\ge0$ for all $t<T$, $S^{(0)}_{j,t}\ge0$ for all $t<T$ almost surely on
+$\{L^{(0)}_j\ge\VaR_q(L^{(0)}_j)\}$, and $L^{(s)}_j$ has a unique $q$-quantile, then $\Delta\OCCoVaR_q(j\,|\,i)=c_{ji}$. For the
+shared-draw Monte-Carlo estimator with $M$ paths and linear interpolation, (c2) holds for the estimator whenever $\tau_{ji}(t)\ge0$ for all $t<T$ and
+every path whose baseline loss is at least the $k$-th order statistic, $k=\lfloor (M-1)q\rfloor$ (counting from zero), has $S^{(0)}_{j,t}\ge0$ for all $t<T$. This is a sufficient condition. Outside these conditions
+$D_j$ is random, $\Delta\OCCoVaR_q(j\,|\,i)$ depends on the baseline distribution, and only \eqref{eq:bounds} holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}[Per-period multiplier]
+\label{cor:pure}
+For $t<T$, $\VaR_q(S^{(s)}_{j,t})-\VaR_q(S^{(0)}_{j,t})=s\,\tau_{ji}(t)$ for every $q$ and every law of $\kappa$ (immediate
+from Proposition~\ref{prop:A}(a)). This holds for stress levels, not for positive parts.
+\end{corollary}
+
+\begin{corollary}[Zero by construction]
+\label{cor:zero}
+If there is no directed path from $i$ to $j$ of length at most $T-1$, then $\tau_{ji}(t)=0$ for all $t<T$, so
+$\Delta\OCCoVaR_q(j\,|\,i)=0$ for every $q$ and every law of $\kappa$. The same holds for the counterfactual attribution,
+$\Delta_i^{CF}(j)=0$.
+\end{corollary}
+
+\begin{corollary}[Exported-risk bound and long-run multiplier]
+\label{cor:bound}
+Let $\Lambda_i(T)=\sum_{j\ne i}\sum_{t<T}\max(\tau_{ji}(t),0)$. Then (i) $\mathcal{E}(i)\le s\,\Lambda_i(T)$, and $\Lambda_i(T)=0$
+implies $\mathcal{E}(i)=0$; (ii) if $\rho(A_{-i,-i})<1$, where $A_{-i,-i}$ includes the own lags $\rho_j$ of the other
+entities, then $\tau_{\cdot i}(t)\to m^{(i)}:=(I-A_{-i,-i})^{-1}A_{-i,i}$ as $t\to\infty$, and $\Lambda_i(T)/T\to\sum_{j\ne i}\max(m^{(i)}_j,0)$.
+For a child $j$ whose only parent is $i$, $m^{(i)}_j=a_{ji}/(1-\rho_j)$.
+\end{corollary}
+The condition in (ii) concerns the principal submatrix $A_{-i,-i}$. For a matrix with entries of both signs its spectral radius can exceed that of $A$, so the
+condition is checked separately for every $i$ (Section~\ref{subsec:explained}).
+
+The main text's exported-risk bound uses the multiplier, so the difference between the multiplier and the
+tail effect matters for interpretation. \label{rev:main4a}Proposition~\ref{prop:A}(a) concerns stress paths: under common random numbers and
+fixed inputs, the difference between the two intervened paths is the deterministic multiplier $s\tau_{ji}(t)$, free of
+flows, intercepts and shocks. OC-CoVaR is a quantile of cumulative positive stress, and the positive part reintroduces
+the baseline: for $d>0$, $(x+d)^+-x^+$ equals $0$, $x+d$ or $d$ as $x\le-d$, $-d<x<0$ or $x\ge0$. A difference of quantiles
+is also not the quantile of a difference. The multiplier therefore gives the bounds (b) for every baseline law, equals the
+effect under the conditions in (c), and otherwise the tail effect depends on the baseline distribution. Corollary~\ref{cor:pure}
+is exact because it concerns stress levels, not positive parts. Expected shortfall is monotone and translation-equivariant,
+so the bounds in (b) also hold for $\OCES$.
+
+Proofs are in Appendix~\ref{app:proofs}. Section~\ref{subsec:tightness} reports how often the conditions of (c) hold in the data.
+
+\begin{proposition}[Abduction invariance of the stress deviation]
+\label{prop:B}
+Let $S^{\mathrm f}$ be a reference path that satisfies \eqref{eq:fi} for entities outside a set $K$, generated with inputs
+$\kappa$. For $k\in K$ let $p_{k,t}$ be prescribed levels, and define $g_{k,t}=S^{\mathrm f}_{k,t}-p_{k,t}$. Let $S^{K}$ be the path
+under $\doop(S_{k,t}=p_{k,t},\,k\in K)$ with the same initial state and inputs. Then $S^{K}=S^{\mathrm f}-r(K)$, where
+$r$ is the linear propagation
+\begin{equation}
+\label{eq:propagate}
+r_{k,t}=g_{k,t}\ (k\in K),\qquad r_{j,t}=\rho_j r_{j,t-1}+\sum_{p}a_{jp}\,r_{p,t-1}\ (j\notin K),
+\qquad r_{\cdot,-1}=0,
+\end{equation}
+that is, $r_{j,t}=\sum_p A_{jp}r_{p,t-1}$ with the sum including $p=j$. Consequently, for the counterfactual $p_{i,t}\equiv S_i^{\mathrm{pre}}$,
+\begin{equation}
+\label{eq:cfhinge}
+\Delta_i^{CF}(j)=\sum_{t<T}\Big[\max\big(S^{\mathrm f}_{j,t},0\big)-\max\big(S^{\mathrm f}_{j,t}-r_{j,t}(\{i\}),0\big)\Big].
+\end{equation}
+The stress deviation $r$ does not depend on the flows, intercepts or shock values except through the reference levels at the
+intervened entities. The only nonlinearity in the attribution is the hinge $\max(\cdot,0)$. The own lag carries the deviation
+of $j$ forward: $r_j$ is generated by $j$'s network term and carried forward by $j$'s own persistence $\rho_j$.
+\end{proposition}
+
+\begin{corollary}[Share bound]
+\label{cor:share}
+Under the conditions of Proposition~\ref{prop:B}, $|\Delta_i^{CF}(j)|\le\sum_{t<T}|r_{j,t}(\{i\})|$, hence
+$|\mathrm{share}_i(j)|\le \sum_{t<T}|r_{j,t}(\{i\})|/L_j^{\mathrm{fact}}$.
+\end{corollary}
+\begin{proof}
+Each summand of \eqref{eq:cfhinge} is $h(S^{\mathrm f}_{j,t})-h(S^{\mathrm f}_{j,t}-r_{j,t}(\{i\}))$ with $h(y)=\max(y,0)$. Since $h$ is
+1-Lipschitz, each summand has absolute value at most $|r_{j,t}(\{i\})|$. Summing over $t<T$ gives the first bound, and dividing
+by $L_j^{\mathrm{fact}}>0$ gives the second.\hfill$\square$
+\end{proof}
+
+Corollary~\ref{cor:share} is a bound, not an identity. When the network term explains a small part of $j$'s stress (a small
+$R^2_j$), shares are small relative to the full-abduction $L_j^{\mathrm{fact}}$. Under zero-shock abduction the denominator is not
+comparable.
+
+The games of Proposition~\ref{prop:C} let unselected entities propagate, as in \eqref{eq:propagate}. Let $P\subseteq V\setminus\{j\}$ be
+the candidate sources, with $g_{k,t}$ as in Proposition~\ref{prop:B}. A \emph{walk} is a sequence $(x_0,t_0),(x_1,t_0+1),\dots,(x_\ell,t_0+\ell)$
+with $x_\ell=j$, $t_0+\ell<T$, and each step is either an edge $x_{s}\to x_{s+1}$ of $G$ or a self-loop $x_s\to x_s$ with weight $\rho_{x_s}$.
+Its weight is $\omega(w)=g_{x_0,t_0}\prod_{s}A_{x_{s+1}x_s}$. Let $I(w)=\{x_1,\dots,x_{\ell-1}\}\cap P$ be the distinct candidate sources among
+the intermediate nodes, and $m(w)=|I(w)|$. Let $\mathcal W$ be the set of walks with $x_0\in P$ that do not revisit $x_0$, a self-loop at the source
+included.
+
+\begin{proposition}[Walk representation and exact linear Shapley attribution]
+\label{prop:C}
+Consider the two games on $P$:
+\[
+v(K)=\sum_{t<T} r_{j,t}(K),
+\qquad
+v_H(K)=\sum_{t<T}\Big[\max(S^{\mathrm f}_{j,t},0)-\max\big(S^{\mathrm f}_{j,t}-r_{j,t}(K),0\big)\Big],
+\]
+where $r(K)$ is defined by \eqref{eq:propagate} with $K$ as the intervened set. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $v(K)=\sum_{w\in\mathcal W}\omega(w)\,\mathbf 1[x_0\in K,\ I(w)\cap K=\emptyset]$;
+\item the Shapley value of $v$ is, for $k\in P$,
+\begin{equation}
+\label{eq:phi}
+\phi_k(v)=\sum_{w\in\mathcal W:\,x_0=k}\frac{\omega(w)}{1+m(w)}
+\;-\;\sum_{w\in\mathcal W:\,k\in I(w)}\frac{\omega(w)}{m(w)\,(m(w)+1)};
+\end{equation}
+\item $\sum_{k\in P}\phi_k(v)=v(P)=\sum_{w\in\mathcal W:\,I(w)=\emptyset}\omega(w)$;
+\item if $S^{\mathrm f}_{j,t}\ge0$ and $S^{\mathrm f}_{j,t}-r_{j,t}(K)\ge0$ for all $K\subseteq P$ and $t<T$, then $v_H=v$, so \eqref{eq:phi}
+gives the exact Shapley values of the hinge game.
+\end{enumerate}
+\end{proposition}
+
+The second term of \eqref{eq:phi} is the negative credit that an intermediate candidate source receives on the walks through it.
+A walk that reaches $j$ through a second candidate source contributes positively to its origin and negatively to the intermediary.
+A walk that returns to its source has the source among its intermediate candidates, so its indicator in Proposition~\ref{prop:C}(a) is zero;
+excluding such walks therefore changes no value. The source's own persistence is therefore irrelevant once the source is clamped. The target's and the non-candidates'
+persistence enter through powers of $\rho$, and a candidate intermediary's persistence enters only on walks where it is unselected.
+The Bybit values of Section~\ref{subsec:attribution} use two games: the propagation game of Proposition~\ref{prop:C}, and the clamp game that the
+implementation used before this revision. The two are different games. In the clamp game every entity other than the target is intervened on,
+so that no unselected entity can propagate a deviation. Proposition~\ref{prop:clamp} derives its properties.
+
+\begin{proposition}[The clamp game]
+\label{prop:clamp}
+Fix a target $j$ and candidates $P\subseteq V\setminus\{j\}$, and let $g_{p,t}=S^{\mathrm f}_{p,t}-S^{\mathrm{pre}}_p$. In the clamp game, for $t<T$, each candidate
+in $K$ is forced to its observed path $S^{\mathrm f}$, every other entity except $j$ (a non-candidate, or a candidate outside $K$) is forced to $S^{\mathrm{pre}}$, and $j$
+follows \eqref{eq:fi} with its abducted shocks. Its value is $v_{\mathrm{clamp}}(K)=\sum_{t<T}\max(S^{\mathrm f}_{j,t}-r_{j,t}(K),0)$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $r_{j,0}(K)=0$ and, for $t\ge1$, $r_{j,t}(K)=\rho_j\,r_{j,t-1}(K)+\sum_{p\in\pa(j)}a_{jp}\,g_{p,t-1}\,\mathbf 1[p\notin K]$;
+\item the linear clamp game $v_{\mathrm{lin}}(K)=\sum_{t<T}\big(r_{j,t}(\emptyset)-r_{j,t}(K)\big)$ is additive, $v_{\mathrm{lin}}(K)=\sum_{k\in K}\beta_k$ with
+\[
+\beta_k \;=\; a_{jk}\sum_{t<T}\sum_{s<t}\rho_j^{\,t-1-s}\,g_{k,s}\qquad(a_{jk}=0\text{ if }k\notin\pa(j)),
+\]
+so its Shapley value is $\beta_k$: the direct channel from $k$ to $j$ carried forward by the target's own persistence, with no intermediary credit, and zero for a
+candidate that is not a parent of $j$;
+\item if $S^{\mathrm f}_{j,t}-r_{j,t}(K)\ge0$ for all $K$ and $t<T$, the Shapley value of $v_{\mathrm{clamp}}$ equals $\beta_k$. In general the two differ, and the
+difference is due to the hinge alone.
+\end{enumerate}
+The value $\beta_k$ is negative when $a_{jk}<0$, when the persistence-weighted sum of $g_{k,s}$ is negative (the candidate was below its pre-crisis level during the window), or both.
+\end{proposition}
+
+Because the clamp game forces every non-candidate, it cannot show a walk that passes through another entity. The propagation game can, so the two games answer different
+questions: the clamp game asks how much of the target's loss each candidate's own path delivers through its direct channel, and the propagation game asks the same
+question when the rest of the network is free to carry the deviation.
+
+\begin{algorithm}[tbp]
+\caption{Exact subset Shapley attribution (standard form)}
+\label{alg:shapley}
+\begin{algorithmic}[1]
+\State \textbf{Input:} candidate sources $P$ with $p=|P|$; value oracle $v:2^P\to\mathbb{R}$ (a linear or hinge window propagation)
+\For{each $K\subseteq P$}
+  \State $v(K)\gets$ oracle evaluation (one forward propagation of the window)
+\EndFor
+\For{each $k\in P$}
+  \State $\phi_k \gets \sum_{K\subseteq P\setminus\{k\}}\frac{|K|!\,(p-|K|-1)!}{p!}\big(v(K\cup\{k\})-v(K)\big)$
+\EndFor
+\State \textbf{Output:} $\{\phi_k\}_{k\in P}$ with $\sum_k\phi_k=v(P)-v(\emptyset)$
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:shapley} is the standard subset form: one forward propagation for each of the $2^p$ subsets, exact and without sampling.
+For the largest target in the main graph (retail, $p=@@ANA_P@@$ parents) it requires @@AN_SUB13@@ evaluations.
+
+\subsection{Inference, information content and multiplicity}
+\label{subsec:inference}
+\label{rev:minor1}
+Three kinds of uncertainty are reported separately. Parameter uncertainty comes from a joint circular-block bootstrap of the
+600 fit rows (25 blocks of 24 hours; $B=300$ for the ranking and attribution intervals). Shock uncertainty comes from the
+Monte-Carlo shock paths. Event sampling uncertainty comes from the 48 event hours of October 2025 (2, 4 and 8 blocks at 24, 12 and
+6 hours) and the 96 hours of FTX and SVB (4, 8 and 16 blocks). The October event window therefore holds very little information
+about the event-window distribution. Event-window intervals are indicative, and we report them with their block counts. The
+main text uses 12-hour blocks for event-window statistics. Coefficient and ranking intervals use 24-hour blocks, and block lengths of 6, 12, 24 and 48
+hours are compared (Section~\ref{subsec:decomp}). The ranking probabilities are computed from $B=300$ bootstrap replicates, so their
+resolution is $1/300$. They are reported to two decimals and interpreted coarsely.
+
+Multiplicity is handled as follows. The channel rankings, graph diagnostics, placebos and the benchmark are exploratory. The
+inferential claims are gathered in three Holm families: the network increment over the own lag across three episodes, the
+graph diagnostics (reversal and symmetry, six tests) and the placebos (four tests). The channel probabilities $P(\text{attribution}>0)$
+are controlled by Benjamini--Hochberg at $q=0.10$ over the $m=@@CH_M@@$ ordered pairs. Two-sided bootstrap $p$-values are
+$\min\{1,2\min(P^*(\theta\le0),P^*(\theta\ge0))\}$ and are floored at $1/(B+1)$; a value reported as zero means $p<1/(B+1)$.
+
+Expected shortfall is a second tail measure. Under the main specification the ranking of entities by expected shortfall has
+Spearman correlation @@ES_SP@@ with the ranking by VaR and the same top six entities. The two measures give the same ordering
+in this sample.
+
+\section{Data and Entity Resolution}
+\label{sec:data}
+
+\subsection{Sources, windows and entity set}
+\label{subsec:data}
+The analysis uses public data only. Flows come from the BigQuery public dataset
+\texttt{bigquery-public-data.crypto\_ethereum} (token transfers, partition pruned, verified by dry run). Prices are from
+CoinGecko and DefiLlama. The main analysis is the hourly October 2025 run. FTX (November 2022) and USDC/SVB (March 2023)
+are extended hourly windows that use the same specification. All timestamps are UTC, and the hourly buckets are $[t,t+1)$.
+The October fit window has @@N_FIT_HOURS@@ hours (15 September to 9 October 2025), and the event window is 10--11 October 2025
+(@@N_EVENT_HOURS@@ hours). The FTX window has @@ME_FTX_N_FIT@@ fit hours and a 96-hour event window, and the SVB window has
+@@ME_SVB_N_FIT@@ fit hours and a 96-hour event window. Appendix~\ref{app:timing} lists every window and label date.
+
+The hourly entity set has @@N_ENTITIES@@ nodes: named exchanges, lending protocols, an issuer, custodians and the retail node,
+which collects all unresolved counterparties. The top-$k$ cut is $k=@@TOPK_MAIN@@$ and is chosen on fit-window flows only.
+The main graph has @@GRAPH_EDGES@@ edges. The full build billed @@BQ_BILLED_GIB@@ GiB of BigQuery processing.
+
+\subsection{Labels and Tier-0 deposit sweeps}
+\label{subsec:resolution}
+Address labels come from three sources. The eth-labels repository (commit \texttt{@@SHA_ETHLABELS@@}, MIT licence) and the
+etherscan-labels repository (commit \texttt{@@SHA_ETHERSCAN@@}, MIT licence) are open. The Dune Spellbook CEX address list (commit
+\texttt{@@SHA_SPELLBOOK@@}) is licensed under the Business Source License 1.1. It is fetched at the pinned commit at run time, used only to
+build internal label tables, and not redistributed. In total @@LABELS_OPEN@@ addresses map to a single exchange root, after one conflicting address is dropped.
+
+Only wallet-kind labels and hand-curated protocol seeds enter the entity table (@@BASE_ROWS@@ rows). Deposit-kind labels are almost all
+Bitget (@@DEP_BITGET@@) and Binance (@@DEP_BINANCE@@). Using them as entity labels would bias centrality, so they are held out as the Tier-0
+validation set. The DeFi protocol seeds are Aave (@@SEED_AAVE@@), MakerSky (@@SEED_MAKER@@), Ethena (@@SEED_ETHENA@@) and Lido (@@SEED_LIDO@@) addresses.
+
+Tier-0 is a deposit-sweep rule, with parameters read from the build record. An address is flagged when it forwards at least
+$\tau=@@TAU@@$ of its outflow to one exchange's hot wallets within @@H_HOURS@@ hours, has at most @@MAX_OUT_CP@@ outgoing counterparties,
+and sweeps at least US\$@@MIN_SWEEP_USD@@. A tightened rule ($\tau=@@TAU_TIGHT@@$, at most @@MAX_OUT_CP_TIGHT@@ counterparties) is used for FTX.
+Table~\ref{tab:tier0} in Appendix~\ref{app:resolution} reports the results per extract. Precision is @@PREC_oct25_hourly@@ in October (@@OVL_oct25_hourly@@ overlapping
+detections), in SVB (@@OVL_svb_hourly@@) and in the daily extract (@@OVL_core_daily@@). For FTX the tightened rule has precision @@PREC_ftx_hourly@@ (@@OVL_ftx_hourly@@
+overlapping detections). The holdout consists of Binance and Bitget deposits. The swept volume in the October extract is
+US\$@@SWEPT_OCT_BN@@bn. Tier-3 label matching of both endpoints collapses sub-wallets to their roots, and the mint/burn sentinel is dropped.
+
+\subsection{Stress states}
+\label{subsec:stress}
+Stress is the equal-weight mean of the z-scored components of each entity, standardised on a trailing @@ROLL@@-hour window (minimum
+@@MINP@@ periods). The flow component is $@@W_NET@@\,z(\text{net-flow ratio})+@@W_TOT@@\,z(\text{total flow})$. CEX entities and retail use
+flow only. Aave adds an AAVE drawdown, Ethena adds the USDe peg deviation, MakerSky adds the DAI peg deviation, and Lido uses the
+stETH/ETH discount and withdrawal-queue redemption. The four DeFi nodes therefore carry price-based components and are not purely on-chain
+measurements. Components are kept only if non-degenerate on the fit window. The standardisation constants, the threshold $s^\ast$ and the
+pre-crisis median $S^{\mathrm{pre}}$ are all estimated on the fit window.
+
+Lido has no fit-window gross flow (US\$@@LIDO_GROSS@@bn). The only edge involving Lido in the hourly graph is the Lido$\to$Aave edge, which is a
+documented prior. Ethena's fit-window gross flow is US\$@@ETHENA_GROSS_BN@@bn. In FTX and SVB, Ethena does not exist and Lido uses the discount
+component only. Figure~\ref{fig:usde} shows the USDe volume around the event and the hourly stress states, with the event window shaded.
+
+\begin{figure}[tbp]
+\centering
+\begin{minipage}{0.36\linewidth}\centering
+\includegraphics[width=\linewidth]{fig_usde_spike.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.62\linewidth}\centering
+\includegraphics[width=\linewidth]{fig_stress.pdf}
+\end{minipage}
+\caption{Left: on-chain USDe transfer volume around the October~2025 cascade (BigQuery \texttt{crypto\_ethereum} token transfers).
+Right: hourly stress $S_{i,t}$ of four entities (shaded: the 10--11~October event window).}
+\label{fig:usde}
+\end{figure}
+
+\subsection{Coverage}
+\label{subsec:coverage}
+\label{rev:main3a}
+Coverage is measured on the panel-token transfers of each extract, with a precise denominator. Let $D_0$ be the total USD value of panel-token
+transfers in the extract, and $D_1$ the part with at least one side resolved to a labelled entity, excluding mint and burn. Let $N$ be the part
+that is named-to-named, $I$ the same-entity internal part, and $P$ the part retained in the model panel after the top-$k$ cut and the minimum
+transfer threshold. The ratios reported are $D_1/D_0$ (entity-touching share of the extract), $N/D_1$ (named-to-named share of entity-touching
+volume), $I/(D_1+I)$ and $P/D_1$. The often-quoted ``about 3\%'' is $N/D_1$ in the October full window, a figure within the extract.
+
+@@TBL_COVERAGE@@
+
+Table~\ref{tab:coverage} gives the ratios by episode and by entity type. Two features matter for interpretation. First, most entity-touching volume
+has an unlabelled counterparty, so the named graph is dominated by named-entity--retail edges. Second, named-to-named coverage falls around the
+events (October: @@COVN_OCT_FIT@@\% in the fit window and @@COVN_OCT_EV@@\% in the event window; SVB: @@COVN_SVB_FIT@@\% and @@COVN_SVB_EV@@\%). This is a within-extract measure over the
+Ethereum panel tokens. It is not coverage of the financial system. Off-chain internal ledgers, CEX-internal liquidations and margin, other chains
+and bank rails are outside the data. We do not measure system coverage.
+
+As a cross-check, BigQuery daily USDe volume is compared with an independent extraction. The two match within the @@USDE_TOL@@\% tolerance on all six days,
+and the largest relative difference is @@USDE_MAXREL@@\%. The volume peaks at US\$@@USDE_1010@@bn on 10~October and US\$@@USDE_1011@@bn on 11~October.
+
+\section{Empirical Evaluation}
+\label{sec:empirical}
+
+\subsection{Own lag and predictive content}
+\label{subsec:explained}
+The own lag comes first in the specification because a network term can absorb an entity's persistence. \label{rev:main5a}Table~\ref{tab:benchmark} (Panel A)
+reports, for each specification and episode, the out-of-sample gain over the autoregressive model fitted on the same panel. The gain is
+$1-\mathrm{SSE}/\mathrm{SSE}_{\mathrm{AR}}$, so positive values mean smaller error. Intervals are circular time-block bootstrap intervals at 12-hour
+blocks (Oct: 4 blocks; FTX and SVB: 8 blocks). All specifications use the same event hours, the same expanding-window ridge fit with $\alpha=1$ and no
+tuning, and one-step-ahead prediction.
+
+\label{rev:main2c}The October 2025 numbers are as follows. The autoregressive model has out-of-sample $R^2$ of @@OOS_AR_R2@@ against the mean. Network-only prediction
+(the specification without an own lag) has $R^2$ of @@OOS_NET_R2@@ and a gain of @@BM_OCT_S1_GAIN@@\% [@@BM_OCT_S1_LO@@\%, @@BM_OCT_S1_HI@@\%]: larger error
+than the autoregressive model. Adding the network to the own lag gives $R^2$ of @@OOS_ARNET_R2@@ and a gain of @@BM_OCT_S2_GAIN@@\%
+[@@BM_OCT_S2_LO@@\%, @@BM_OCT_S2_HI@@\%]: not distinguishable from zero. The per-entity contributions are in Table~\ref{tab:explained}. Aave has the
+largest squared-error weight (@@AAVE_SSE_SHARE@@\% of the benchmark SSE), and its autoregressive $R^2$ is @@OOS_AAVE_AR@@. The network-only result is driven by Aave, an entity with a strong own lag that the network-only model cannot use. The equal-weight mean of the entity-level $R^2_{OS}$ is
+@@OOS_AR_MACRO@@ for the autoregressive model and @@OOS_NET_MACRO@@ for network-only. Among the named entities, the explained stress in sample is small: the
+optimism-corrected $R^2$ is below 0.05 for @@N_LOW_R2@@ of @@N_ENTITIES@@ entities, and retail reaches @@R2C_RETAIL@@ (CI [@@R2C_RETAIL_LO@@, @@R2C_RETAIL_HI@@]).
+
+@@TBL_EXPLAINED@@
+
+@@TBL_BENCHMARK@@
+
+\label{rev:main2b}Table~\ref{tab:own} reports the own-lag and network coefficients. The own-lag coefficient $\rho_i$ is large for a few entities and its interval excludes zero for
+@@N_RHO_CI@@ entities. The spectral radius of $A$ is @@SPEC_RHO@@ with 95\% interval [@@SPEC_RHO_LO@@, @@SPEC_RHO_HI@@], and no bootstrap draw
+reaches one. The largest spectral radius of a submatrix $A_{-i,-i}$ over the @@N_ENTITIES@@ entities is @@H_RHO_SUB@@, so the condition of Corollary~\ref{cor:bound}(ii) holds for every $i$ at the point estimate and the infinite-horizon multipliers are finite. Of the @@N_EDGES@@ coefficients $a_{ip}$ on the edges of the main graph, @@N_EDGES_CI@@ have an interval that excludes zero.
+
+@@TBL_OWNLAG@@
+
+\label{rev:main5b}Across episodes, the increment of the network over the own lag is not resolved. In October and FTX it is not distinguishable from zero. In SVB the gain is
+positive, with an interval that excludes zero at 12 hours, and it is similar for the true, reversed, symmetric and Granger graphs
+(Section~\ref{subsec:robustness}). Its Holm-adjusted $p$-value across the three episodes is @@HOLM_SVB@@, so the SVB result is not significant after the correction. The network increment is therefore positive with an interval that excludes zero in one of three episodes, it is not significant after the Holm correction, and it does not depend on edge direction.
+
+\subsection{Counterfactual attribution and the two Shapley games}
+\label{subsec:attribution}
+\label{rev:main4c}
+The Bybit loss is the target of the attribution. Its observed loss over the event window is @@SH_LOBS@@ z-score-hours. Bybit has @@BYBIT_NPAR@@ parents. The two games use three of them as candidates (Binance, Coinbase and Bitfinex), and the nine-parent propagation game is reported as a check. Two games are reported, and both are defined on the same players.
+In the clamp game every entity other than the target is forced, the selected candidates at their observed path and all others at their pre-crisis level. By
+Proposition~\ref{prop:clamp} its linear part is additive, so each candidate's linear value is the coefficient $\beta_k$ of its direct channel, carried by the target's own persistence, and
+only the hinge makes the game non-additive. In the propagation game of Proposition~\ref{prop:C} the unselected entities propagate the abducted shocks, and the intermediary credit appears. Table~\ref{tab:shapley} gives both games
+in units of z-score-hours, with their shares of the observed loss. Negative values have three sources. A negative coefficient $a_{jk}$ gives a negative
+direct channel (Bitfinex). A negative pre-crisis gap $g_{k,t}$ makes a candidate's contribution negative in the hours when it is below its pre-crisis median.
+The hinge changes the clamp values relative to $\beta_k$ (it is active in @@SH_HINGE_HOURS@@ of the @@N_EVENT_HOURS@@ event hours, those in which Bybit's observed stress is negative), and a candidate that lies on
+walks through another candidate receives negative intermediary credit in the propagation game.
+
+@@TBL_SHAPLEY@@
+
+\label{rev:minor5b}Binance is the only player whose interval excludes zero in both games, and the two games agree in sign and in the single resolved player. Their totals are
+@@SH_TOT_CLAMP@@ and @@SH_TOT_PROP@@ z-score-hours, about 10\% apart. For the other two players the intervals include zero. In the nine-player propagation game
+over all parents of Bybit, the intervals of Binance and Crypto.com exclude zero. The largest intermediary credits are Binance's (@@PA_INT_BIN@@) and Kraken's (@@PA_INT_KRA@@), both negative with intervals that exclude zero.
+These statements are indicative for the blocks used (24 hours, $B=300$). The block-length grid in Section~\ref{subsec:decomp} shows that the Binance clamp interval
+changes little with block length.
+
+The channel shares are also sensitive to how event shocks are treated. The largest channel in the main specification is MakerSky to retail, with a share of
+@@MR_SHARE@@\% of the target's realised loss [@@MR_LO@@\%, @@MR_HI@@\%]. Under zero-shock abduction the share of Binance to Bybit is @@LEGACY_BB_SHARE@@\% (the full-abduction value is @@V3_BB_SHARE@@\%), and the largest channel share over all pairs reaches @@LEGACY_MAX_SHARE@@\% for a channel with negligible observed loss. We therefore report full abduction as the main result, with the zero-shock value alongside it (Table~\ref{tab:abduction}).
+
+@@TBL_CHANNELS@@
+
+@@TBL_ABDUCTION@@
+
+\subsection{Systemic ranking under the main specification}
+\label{subsec:ranking}
+The exported-risk ranking under the main specification places retail first in October, with bootstrap probability @@P3_RETAIL3@@ of a top-three rank, which is resolved (Table~\ref{tab:rank}, Figure~\ref{fig:rank}).
+The order of the named entities is not resolved: the rank intervals of the entities in ranks 2 to 7 overlap almost completely. MakerSky's rank interval is [@@RCI_MAK_LO@@, @@RCI_MAK_HI@@] with $P(\text{top-3})=@@P3_MAKER@@$. Among the five named entities in ranks 2 to 6 no pairwise order probability reaches 0.9 (the largest is @@PW_NAMED_MAX@@), whereas retail ranks above each of them with probability at least @@PW_RET_MIN@@. The Spearman correlation of bootstrap rankings with the point
+ranking has mean @@SP_MEAN@@ and 95\% interval [@@SP_LO@@, @@SP_HI@@]. Retail's exported risk is @@RETAIL_ER@@ z-score-hours with interval [@@RETAIL_ER_LO@@, @@RETAIL_ER_HI@@].
+Under the main specification the ranking is broadly stable against the specification without an own lag. On 14 common entities the Spearman correlation is @@SPEC_CMP_SP@@ and the
+top-three overlap is @@SPEC_CMP_OV@@, which meets the decision rule for ``broadly stable''. The ranking is also stable against the block length (6 to 48 hours), the
+top-$k$ cut (10 and 15), the common factor and the removal of the @@RV_NDROP@@ lowest-RV edges (Section~\ref{subsec:robustness}). Retail's position at the top is unchanged by these choices, and
+the order of the named entities remains unresolved. Retail's probability of ranking first is @@P1_RETAIL@@, just below the 0.9 threshold, so its first place is also not resolved by the rule used here, although its top-three probability is.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.46\linewidth]{fig_rank_ci.pdf}\hfill
+\includegraphics[width=0.46\linewidth]{fig_attribution.pdf}
+\caption{Left: point rank and 95\% bootstrap rank intervals under the main specification ($B=300$). Right: full-abduction channel shares of the eight largest channels with 24-hour block intervals.}
+\label{fig:rank}
+\end{figure}
+
+@@TBL_RANK@@
+
+\subsection{Retail: included, excluded and split}
+\label{subsec:retail}
+\label{rev:main3b}
+The unlabelled counterparties are collected in one node in the main specification. That node is a property of the aggregate, not of a market participant. Its fit-window gross flow is US\$@@RETAIL_GROSS@@bn, against at most US\$@@TOP_NAMED_GROSS@@bn for a named entity. It has @@RETAIL_NPAR@@ parents and an in-sample $R^2$ of @@R2_RETAIL@@. We compare four treatments, each in its own row of Table~\ref{tab:retail}. In \emph{included} the node is present, as in the main specification. In \emph{excluded} the retail node,
+its stress column and every edge with retail as parent or child are removed from the SCM, and the named entities keep the stress panels they have in the main
+specification (measurement held fixed). A further variant, \emph{excluded (remeasured)}, drops the retail rows before the stress is measured, so that the stress variable and the graph change together. In \emph{split} the unlabelled counterparties are divided by
+fit-window transfer size into small, large, new and mint/burn classes, and named entities outside the top-$k$ become a separate node. The split conserves the aggregate
+retail volume exactly in every episode.
+
+@@TBL_RETAIL@@
+
+Table~\ref{tab:retail} compares the rankings of named entities across variants. The comparison is on the named entities present in both variants, and against the
+aggregate ranking. Excluding retail changes the named ranking in October (Spearman @@RET_OCT_EX_SP@@) and SVB (@@RET_SVB_EX_SP@@), and it is broadly stable in FTX
+(@@RET_FTX_EX_SP@@). The split gives a ranking that is broadly stable in FTX and SVB and changes in October (@@RET_OCT_SPLIT_SP@@, top-three overlap @@RET_OCT_SPLIT_OV@@).
+Remeasuring the stress as well lowers agreement further in all episodes.
+
+A large part of the October exclusion gap is mechanical. Removing the node deletes every export to it. Restricting the aggregate model's exported risk to non-retail targets, without
+changing its graph, moves the comparison closer: the restricted aggregate ranking agrees with the exclusion ranking at Spearman @@RET_OCT_RESTR_SP@@ in October
+(top-three overlap @@RET_OCT_RESTR_OV@@), @@RET_FTX_RESTR_SP@@ in FTX and @@RET_SVB_RESTR_SP@@ in SVB. The exclusion ranking also tracks out-degree closely: in the October exclusion model the Spearman
+correlation of exported risk with out-degree is @@RET_OCT_EX_OD@@, against @@RET_OCT_AGG_OD@@ for the aggregate model. Exclusion therefore reranks named entities by how many
+exports they send to other named entities, rather than by the risk they carry to retail. This is a diagnostic. The restricted aggregate still has retail as a source and as a mediator,
+so it does not replace the split. We conclude that the named-entity ranking depends on how unlabelled counterparties are treated, mainly because retail is both a target and a mediator of
+the leading entities' channels. Retail's first place in the ranking is not a finding about retail investors.
+
+\subsection{Common factor, confounding and graph diagnostics}
+\label{subsec:robustness}
+\label{rev:main1c}
+\label{subsec:design}
+A common market factor is added as a sensitivity control only. It is fitted on the fit window from the forward-filled prices of the non-stable assets with at least 75\% observed
+hourly quotes (BTC, ETH, BNB, stETH and ENA). Its first principal component explains @@FACTOR_PC1@@\% of the variance, and its values on the event days are fixed inputs. The factor
+hurts out-of-sample accuracy in October: the autoregressive model with the factor has a gain of @@BM_OCT_S4_GAIN@@\% against the autoregressive model without it
+[@@BM_OCT_S4_LO@@\%, @@BM_OCT_S4_HI@@\%], and the network increment over the autoregressive model with the factor is @@BM_OCT_S3_GAIN@@\% [@@BM_OCT_S3_LO@@\%, @@BM_OCT_S3_HI@@\%]. The factor does not change the
+ranking (Spearman @@FACTOR_SP@@, with interval [@@FACTOR_SP_LO@@, @@FACTOR_SP_HI@@]) or the largest channel (@@FACTOR_MAXSH_NO@@\% without and @@FACTOR_MAXSH@@\% with the factor).
+The factor is therefore not a substitute for a missing confounder. Its cost in out-of-sample accuracy is not explained by a noisy fit: the first component is well determined on the fit window, but the event-hour values lie far outside the fit-window range, so the ridge extrapolates.
+
+Cinelli and Hazlett's robustness value \citep{cinelli2020sensitivity} is informative and does not identify the coefficients. The median robustness value over the
+@@N_EDGES@@ coefficients of the main design is @@RV_MED@@ (interquartile range [@@RV_IQR_LO@@, @@RV_IQR_HI@@]). A confounder that explains about @@RV_MED_PCT@@\% of the residual variance of the treatment and of the
+outcome would nullify the median coefficient. The strongest edge (MakerSky to retail, $t=@@RV_MR_T@@$) has a robustness value of @@RV_MR@@. Robustness to a confounder is therefore weak for most coefficients. Dropping the @@RV_NDROP@@ edges with the lowest robustness value
+leaves the ranking nearly unchanged (Spearman @@RV_DROP_SP@@). Latent-shock sensitivity is moderate (strength 0.3: Spearman @@LS_MOD@@, top-three overlap @@LS_MOD_OV@@) and weaker at strength 0.6 (Spearman @@LS_STR@@).
+
+Graph diagnostics compare the ledger graph with a reversed graph, a symmetric graph and a graph estimated from pairwise Granger tests on the fit-window stress. Table~\ref{tab:diag}
+reports the predictive comparison. In October the reversed graph has a smaller squared error than the ledger graph (difference @@F2_OCT_REV@@, interval [@@F2_OCT_REV_LO@@, @@F2_OCT_REV_HI@@]),
+and the symmetric graph does too (@@F2_OCT_SYM@@). In FTX and SVB the reversed-minus-true differences are small and their intervals include zero. The symmetric graph has a slightly larger error than the ledger graph in both episodes (raw $p=@@MF2_FTX_SYM_P@@$ and $@@MF2_SVB_SYM_P@@$; Holm-adjusted $@@MF2_FTX_SYM_HOLM@@$ and $@@MF2_SVB_SYM_HOLM@@$). Reversal changes only @@N_REVERSED@@ of the @@N_EDGES@@ links, because @@N_BIDIR@@ of them are
+bidirectional. Its test therefore has low power, and a null result in FTX or SVB does not show that the direction is right. The predictive tests do not establish edge direction.
+The gains of the graph variants are given in Table~\ref{tab:benchmark}: S5 (reversed), S6 (symmetric) and S7 (Granger).
+
+@@TBL_DIAG@@
+
+The structural zero check holds by construction and is not evidence. The rolling placebo gives $p=@@ROLL_P@@$ in October, $p=@@ME_FTX_ROLL_P@@$ in FTX and $p=@@ME_SVB_ROLL_P@@$ in SVB, so it passes only in SVB under the rule $p\le0.10$. The time-shift placebo
+passes in October ($p=@@TS_P@@$ with $B=@@TS_B@@$, at the floor of the test, under the rule $p\le0.05$) but this is inconsistent with the rolling placebo in the same episode, so both are exploratory.
+
+\subsection{Multiplier tightness}
+\label{subsec:tightness}
+Proposition~\ref{prop:A} gives flow-free bounds on the change in OC-CoVaR. We check them on the hourly main matrix, using @@N_SIMS@@ shock paths, the same seed and 24-hour blocks as the
+ranking. Across the @@H_BOUND_PAIRS@@ ordered pairs the bounds hold in every pair (@@H_VIOL@@ violations). Of the @@H_EXACT_PAIRS@@ pairs with a non-degenerate interval, none lies at the
+multiplier or at a bound, so none satisfies the exactness conditions of Proposition~\ref{prop:A}(c) in the sample. The ratio of the realised tail effect to the multiplier, $\Delta\OCCoVaR/c$, has
+median @@H_RATIO_MED@@ (quartiles @@H_RATIO_Q1@@ and @@H_RATIO_Q3@@). The multiplier therefore overstates the realised tail effect by roughly a factor of two. The share of baseline-tail paths on which
+the hinge is inactive in every period has mean @@H_TAIL_MEAN@@ and maximum @@H_TAIL_MAX@@. The conditions of (c1) and (c2) essentially never hold here. This is a finding about the
+implementation, not a proof that the multiplier is inexact in general.
+
+\subsection{Decomposition of uncertainty and block length}
+\label{subsec:decomp}
+\label{rev:minor1b}
+Table~\ref{tab:decomp} decomposes the variance of the exported risk of the six leading entities into a shock component (Monte-Carlo seeds), a parameter component (coefficient bootstrap),
+the variance from the choice of the threshold $s^\ast$, and the range over graph constructions. Parameter uncertainty dominates: its variance exceeds the shock variance by roughly two orders of magnitude, and the threshold variance is smaller than the parameter variance for every entity listed. The graph column is a range of point estimates, not a variance, and cannot be ranked against the other columns. It is wide for Coinbase, Bitfinex, Kraken and Crypto.com, mostly below the main estimate. Graph construction is therefore a material source of uncertainty that the coefficient-bootstrap intervals do not include.
+
+@@TBL_DECOMP@@
+
+Block length matters little. The 6-, 24- and 48-hour blocks give max-share intervals of [@@BL_MAX_6_LO@@\%, @@BL_MAX_6_HI@@\%], [@@BL_MAX_24_LO@@\%, @@BL_MAX_24_HI@@\%] and [@@BL_MAX_48_LO@@\%, @@BL_MAX_48_HI@@\%] ($B=200$), and the top-three probability of retail is at least 0.99 at every block length from 6 to 48 hours. The seed and $B$ (200 or 300) of each bootstrap run are listed in Appendix~\ref{app:timing}, and the interval limits for the largest channel share should be read to the nearest few percentage points. The Binance clamp interval changes little across the same grid (Section~\ref{subsec:attribution}). The event-window intervals in Table~\ref{tab:benchmark} are indicative because each uses at most eight blocks.
+
+\subsection{Multi-event validation, placebos and external validity}
+\label{subsec:multievent}
+The FTX and SVB rankings use the same specification. In FTX, retail, FTX and Binance are the top three in the exported-risk ranking (P(top-3) of @@ME_FTX_RET_P3@@, @@ME_FTX_FTX_P3@@ and
+@@ME_FTX_BIN_P3@@). In SVB, retail, Binance and Coinbase lead (@@ME_SVB_RET_P3@@, @@ME_SVB_BIN_P3@@ and @@ME_SVB_COI_P3@@). Beyond retail, one named entity is in the top three with probability above 0.9 in each of these episodes (FTX in FTX, Binance in SVB), and the other positions are not resolved. External validity is not resolved. The pairwise concordance of transmitters (Ethena,
+Binance) above absorbers (Aave, Lido) is @@EV_CONC@@ at the point estimate, with a bootstrap probability of @@EV_PALL@@ that all transmitters rank above all absorbers. Ethena ranks last of fifteen entities
+(exported risk @@EV_ETHENA@@), below both absorbers.
+
+\subsection{Multiplicity}
+\label{subsec:multiplicity}
+\label{rev:minor4}
+Table~\ref{tab:mult} gives the families of inferential claims with their raw and Holm-adjusted $p$-values. Within family F1 (the network increment over the own lag, three episodes) no
+comparison survives at the 5\% level after the correction. Family F2 (graph diagnostics) includes the reversal and symmetry comparisons, and family F3 the placebos. Among the @@CH_M@@ channels,
+the Benjamini--Hochberg procedure at $q=@@BH_Q@@$ rejects @@MULT_BH_N@@ channels, led by MakerSky to retail, Kraken to retail and retail to Bullish. Binance to Bybit is among the rejected channels, and
+Ethena to Aave is not. The channel intervals are not adjusted for the selection of the top ten channels, which the attribution reports (Table~\ref{tab:channels}).
+
+@@TBL_MULT@@
+
+\section{Limitations and possible uses}
+\label{sec:limits}
+\label{rev:editor}
+The limitations below apply to the conclusions of this paper. Several of them are stated as assumptions in
+Section~\ref{subsec:scm} and are not resolved by the checks we report.
+
+\emph{Identification.} A1 to A3 are assumptions, not results. The reversal, symmetry, Granger and placebo tests are
+diagnostics, and their power is low. The common-factor and Cinelli--Hazlett analyses are informative sensitivity checks.
+They do not identify the coefficients, and the median robustness value is small. Predictive success would not establish
+causality, and predictive failure would not establish the absence of transmission.
+
+\emph{Graph semantics and coverage.} The ledger edges are transfers, not exposures. The channels of
+Section~\ref{subsec:edges} that have no on-chain footprint are absent from the graph. Within the extract, named-to-named
+flow is a small share of entity-touching volume (Section~\ref{subsec:coverage}), and off-chain, CEX-internal, other-chain
+and bank-rail exposures are not measured.
+
+\emph{Aggregation.} The retail node pools unresolved counterparties that do not form one economic decision maker. Its
+treatment changes the named ranking in October and SVB under exclusion, and the exclusion is partly mechanical. The split
+is not a complete answer either, since its classes are defined by transfer size and activity.
+
+\emph{Linearity and fixed inputs.} The stress equation is linear, and the flows and the market factor are fixed inputs in
+every intervention. The positive part of the loss makes the tail effect depend on the baseline distribution. In the sample the
+multiplier overstates the realised tail effect (Section~\ref{subsec:tightness}).
+
+\emph{Sample.} The analysis uses one chain, the Ethereum panel tokens listed in Section~\ref{subsec:data}, and three episodes.
+The event windows hold 48 or 96 hours, which gives two to sixteen blocks. The event-window intervals are indicative.
+
+\emph{Stress construction.} The DeFi nodes carry price-based stress components, so the stress variable is not purely an
+on-chain measurement.
+
+\emph{Multiplicity.} Channel intervals are not adjusted for the selection of the top ten channels. The channel rankings,
+graph diagnostics and placebos are exploratory (Section~\ref{subsec:multiplicity}).
+
+\emph{Possible uses, conditional on validation.}\label{subsec:uses}\label{rev:minor5} The framework might support monitoring if its out-of-sample performance were shown to be stable beyond the own-lag benchmark in a
+target market. Until then we recommend only the following: report the full abduction, the explained-variance diagnostics with their
+optimism correction, and the rank uncertainty alongside any exported-risk ranking. We do not recommend operational decisions based on
+the rankings, the channel shares or the Shapley values. A use case would need, at a minimum, out-of-sample gains above the own-lag
+benchmark with intervals that exclude zero, a ranking that is broadly stable over block length and retail treatment, and a graph whose
+direction survives reversal tests with adequate power.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We treat the entity-resolved Ethereum ledger as a candidate causal graph and ask what it adds to an own-lag model of entity stress. We
+state the assumptions that such a reading needs, derive the walk representation of linear Shapley attribution with its intermediary
+credit, and show that intervened stress differences are flow-free multipliers that bound, but in general do not equal, the tail effect. On
+public data for three episodes, the network increment over the own lag is not distinguishable from zero in October 2025 and FTX, and it
+gives a positive increment in SVB that is not significant after the Holm correction and does not depend on edge direction. Retail is the largest-ranked node in each episode, the named ranks are not
+resolved in October, and the Bybit attribution is resolved only for Binance. These results concern this implementation: hourly, entity-aggregate,
+Ethereum stablecoin and token flows, linear stress, three episodes. They do not show that ledger data are uninformative or that
+transmission is absent. The pipeline, the scripts that regenerate every table and the benchmark table are provided for further work.
+
+\backmatter
+
+\bmhead{Statements and Declarations}
+
+\noindent\textbf{Data availability.} All code, query definitions and derived result files underlying
+every number, table and figure are provided with the submission as a supplementary code archive and are available at \url{https://github.com/vinhqdang/VEIN-On-Chain-Causal-Risk-Attribution-for-Cryptocurrency-Systemic-Risk}.
+Raw transfers are not redistributed. They are regenerated from the public BigQuery dataset \texttt{bigquery-public-data.crypto\_ethereum}
+(token transfers), which can be queried in the free BigQuery sandbox; the full build processed @@BQ_BILLED_GIB@@ GiB. An offline snapshot of the aggregated inputs is included with the code. Address labels come
+from the eth-labels (commit \texttt{@@SHA_ETHLABELS@@}) and etherscan-labels (commit \texttt{@@SHA_ETHERSCAN@@}) repositories, both
+MIT-licensed, and a label table built from these two sources alone (@@LABELS_PUBLIC@@ addresses) is included in the code archive. The Dune Spellbook CEX address list (commit
+\texttt{@@SHA_SPELLBOOK@@}) is licensed under the Business Source License 1.1; it is fetched at the pinned commit at run time, used
+only to build internal label tables, and is not redistributed. Prices are from CoinGecko and protocol TVL from DefiLlama. No
+restricted or proprietary data were used.
+
+\noindent\textbf{Code availability.} Code is in the repository named in the data availability statement.
+
+\noindent\textbf{Ethics approval and consent to participate.} Not applicable: this study
+uses only public, aggregated on-chain and market data and involves no human subjects.
+
+\noindent\textbf{Consent for publication.} Not applicable.
+
+\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\noindent\textbf{Funding.} No external funding supported this work.
+
+\noindent\textbf{Authors' contributions.} Q.-V.D. conceived the study, developed the VEIN
+framework and its implementation, performed the data collection and empirical analysis,
+and wrote the manuscript.
+
+
+\begin{appendices}
+
+
+\section{Timing and reproducibility}
+\label{app:timing}
+\label{rev:minor2}
+All times are UTC. Hourly buckets are $[t,t+1)$ and are built from BigQuery \texttt{block\_timestamp} with \texttt{TIMESTAMP\_TRUNC}
+to the hour. DefiLlama prices are matched on their Unix timestamps. The windows are as follows. The October fit window runs from 15 September 2025
+00:00 to 9 October 2025 23:00 (@@N_FIT_HOURS@@ hours). The event window runs from 10 October 2025 00:00 to 11 October 2025 23:00 (@@N_EVENT_HOURS@@ hours), and the data extend to 25 October
+2025. The FTX fit window runs from 1 October 2022 to 7 November 2022 (@@ME_FTX_N_FIT@@ hours), with an event window of 8 to 11 November 2022 (96 hours). The SVB fit window runs from 1 February 2023
+to 9 March 2023 (@@ME_SVB_N_FIT@@ hours), with an event window of 10 to 13 March 2023 (96 hours).
+
+Normalisation uses only fit-window information. The stress z-scores are standardised on a trailing 48-hour window (minimum six observations). The threshold $s^\ast$ is the
+0.95 quantile of fit-window stress, $S^{\mathrm{pre}}$ is the fit-window median, the factor is standardised on fit rows, and the graph and the top-$k$ cut use fit-window flows.
+
+Information set. The graph, the top-$k$ cut, the factor loadings and sign, $s^\ast$, $S^{\mathrm{pre}}$, the initial state, the component screen and the retail
+classes are computed on the fit window. Out-of-sample design rows use only targets before the evaluated hour. The flows of hour $t$ enter the network equations as a nowcast
+(Assumption~\ref{ass:A1}), whereas the autoregressive regressor is lagged. Tier-0 sweep labels are detected on the full extract. The variant without them (sweep sides remapped to retail) gives a graph with @@NOT0_EDGES@@ edges and a Spearman correlation of
+@@NOT0_SP@@ with the main ranking, and the largest channel share changes to @@NOT0_MAXSH@@\%. The label snapshot is dated after the events. The label commits and their
+dates are listed in Table~\ref{tab:labels}.
+
+@@TBL_LABELS@@
+
+Reproducibility. Flows and prices are public, and the label sources are pinned to the commits above. An offline snapshot of the aggregated flow and price inputs is provided with the code, so that every table and figure can be regenerated offline and deterministically with the settings below.
+
+Settings. Point estimates use seed @@SEED_POINT@@ and @@N_SIMS@@ Monte-Carlo paths. The coefficient bootstrap uses seed @@SEED_BOOT@@, @@N_BOOT@@ replicates (200 for the retail and block-length
+analyses) and @@N_SIMS_BOOT@@ paths per replicate. The attribution bootstrap uses seed @@SEED_ATTR@@. The time-shift placebo uses seed @@TS_SEED@@ and @@TS_B@@ replicates. The event-window
+bootstraps use $B=2000$ circular time-block replicates. Every number in the manuscript is generated directly from the stored results by a build script included in the code archive.
+
+\section{Glossary}
+\label{app:glossary}
+\label{rev:minor3}
+\begin{table}[!htbp]
+\footnotesize
+\caption{Notation and definitions. Units: stress is in z-score units. Loss, exported risk and Shapley values are in z-score-hours. Shares are dimensionless.}
+\label{tab:glossary}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+\toprule
+Symbol & Definition \\
+\midrule
+$S_{i,t}$ & Stress of entity $i$ in hour $t$ (z-score of the equal-weight component mean, trailing 48-hour standardisation; zero is the trailing mean) \\
+$F_{p\to i,t}$ & USD transferred in hour $[t,t+1)$ from addresses resolved to $p$ to addresses resolved to $i$ (USD per hour per directed edge) \\
+$\rho_i$, $a_{ip}$, $c_{ip}$ & Own-lag, parent-stress and log-flow coefficients in \eqref{eq:fi} \\
+$A$ & Coefficient matrix with own lags on the diagonal, $A_{jj}=\rho_j$ \\
+$s^\ast$ & 0.95 quantile of fit-window stress of the intervened entity \\
+$S^{\mathrm{pre}}$ & Fit-window median stress (pre-crisis level) \\
+$L_j$ & Cumulative positive stress over the event window, $\sum_t\max(S_{j,t},0)$ \\
+$\OCCoVaR_q$ & $q$-quantile of $L_j$ under an intervention (Pearl's $\doop$) \\
+$\Delta\OCCoVaR_q(j\,|\,i)$ & Difference of $\OCCoVaR_q$ between $\doop(S_i=s^\ast)$ and $\doop(S_i=0)$ \\
+$\mathcal{E}(i)$ & Exported risk, $\sum_{j\ne i}\max(\Delta\OCCoVaR_q(j\,|\,i),0)$ \\
+$\OCES_q(j\,|\,i)$ & As $\Delta\OCCoVaR$ with expected shortfall in place of the quantile \\
+Full and zero abduction & Event shocks recovered from the observed path, or set to zero \\
+$\Delta_i^{CF}(j)$, share & Counterfactual loss change when $i$ is held at $S_i^{\mathrm{pre}}$, and its share of the factual loss \\
+$\tau_{ji}(t)$ & Impulse response of $j$ at $t$ to a unit distress of $i$ at the start of the window \\
+$\Lambda_i(T)$ & Sum of positive impulses over the window, used in the exported-risk bound \\
+$v$, $v_H$ & Linear propagation game and hinge game on the candidate sources (Proposition~\ref{prop:C}) \\
+$v_{\mathrm{clamp}}$, $v_{\mathrm{prop}}$ & Clamp game (every entity but the target forced: candidates in the coalition at their observed path, all others at $S^{\mathrm{pre}}$) and propagation game (unselected entities propagate), on the Bybit target \\
+$g_{p,t}$ & Gap of $p$ to its pre-crisis level, $S^{\mathrm f}_{p,t}-S^{\mathrm{pre}}_p$ (z-score units) \\
+$r_{j,t}(K)$ & Stress deviation of $j$ when the set $K$ is intervened on (Proposition~\ref{prop:B}) \\
+$\beta_k$ & Linear clamp-game coefficient of candidate $k$ (Proposition~\ref{prop:clamp}), in z-score-hours \\
+$\omega(w)$, $m(w)$ & Weight of a walk and number of distinct intermediate candidates on it (Proposition~\ref{prop:C}) \\
+$T$ & Horizon in hours: 48 (October 2025), 96 (FTX, SVB) \\
+$\pa(i)$ & Parent set of $i$ in the candidate graph \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proofs}
+\label{app:proofs}
+\begin{proof}[Proof of Proposition~\ref{prop:A}]
+(a) Both interventions satisfy the same recursion for $j\neq i$ with the same initial state and inputs. Let $D_t=S^{(s)}_t-S^{(0)}_t$. Then $D_{-1}=0$, $D_{i,t}=s$ for $t<T$, and for $j\ne i$, $D_{j,t}=\sum_pA_{jp}D_{p,t-1}$. Induction gives $D_t=s\tau^{(i)}_t$, since $\tau^{(i)}_0=e_i$ and $\tau^{(i)}_t=A\tau^{(i)}_{t-1}$ with the $i$-th coordinate reset to one.
+
+(b) Since $h(x)=\max(x,0)$ is nondecreasing and 1-Lipschitz, $h(x+d)-h(x)\in[\min(d,0),\max(d,0)]$. Applying this coordinatewise in $t$ and summing gives $L^{(s)}_j-L^{(0)}_j\in[\sum_t\min(s\tau_{ji}(t),0),\sum_t\max(s\tau_{ji}(t),0)]$ pathwise. Both bounds are deterministic. $\VaR_q$ is monotone and translation-equivariant, so it satisfies the same bounds for every law of $\kappa$. The Monte-Carlo estimator with shared draws inherits the bounds sample by sample. The argument extends to $\OCES_q$, because expected shortfall is monotone and translation-equivariant.
+
+(c1) If both paths are nonnegative for all $t$, then $h(S^{(s)}_{j,t})-h(S^{(0)}_{j,t})=S^{(s)}_{j,t}-S^{(0)}_{j,t}=s\tau_{ji}(t)$. Summing over $t$ gives $D_j=c_{ji}$ almost surely. Then $L^{(s)}_j=L^{(0)}_j+c_{ji}$, and the quantile shifts by the same constant.
+
+(c2) Let $\ell=\VaR_q(L^{(0)}_j)$ and $E=\{L^{(0)}_j\ge\ell\}$, so $P(E^c)\le q$. Since $\tau\ge0$, the summands satisfy $h(S^{(0)}+s\tau)-h(S^{(0)})\le s\tau$, so $D_j\le c_{ji}$ everywhere. On $E$, $S^{(0)}_{j,t}\ge0$ and $S^{(s)}_{j,t}\ge0$, so $D_j=c_{ji}$ on $E$ by (c1). Hence $L^{(s)}_j\le L^{(0)}_j+c_{ji}$ everywhere. Then $F_s(\ell+c_{ji})\ge P(L^{(0)}_j\le\ell)\ge q$, so $\VaR_q(L^{(s)}_j)\le\ell+c_{ji}$. For $y<\ell+c_{ji}$, the event $\{L^{(s)}_j\le y\}$ does not meet $E$, because on $E$ we have $L^{(s)}_j=L^{(0)}_j+c_{ji}\ge\ell+c_{ji}>y$. Therefore $F_s(y)\le P(E^c)\le q$. If $y^\ast=\VaR_q(L^{(s)}_j)<\ell+c_{ji}$, then $F_s\le q$ on $[y^\ast,\ell+c_{ji})$ contradicts the uniqueness of the $q$-quantile, since $F_s(y)>q$ for $y>y^\ast$ near $y^\ast$. Hence $\VaR_q(L^{(s)}_j)=\ell+c_{ji}$.
+
+Estimator. Let the $M$ baseline losses be ordered, with $k=\lfloor (M-1)q\rfloor$. Under the stated condition, every path at or above the $k$-th order statistic shifts by exactly $c_{ji}$, while every other path satisfies $L^{(s)}\le L^{(0)}+c_{ji}<L^{(0)}_{(k)}+c_{ji}$. The top $M-k$ order statistics of the intervened sample are therefore the baseline ones shifted by $c_{ji}$, and linear interpolation at $(M-1)q$ moves by $c_{ji}$. Outside the condition, the shifts are random and the baseline distribution enters.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:B}]
+Let $D=S^{\mathrm f}-S^{K}$. For $k\in K$, $D_{k,t}=S^{\mathrm f}_{k,t}-p_{k,t}=g_{k,t}$. For $j\notin K$, both paths satisfy \eqref{eq:fi} with the same $\kappa$, so $D_{j,t}=\sum_pA_{jp}D_{p,t-1}$, and $D_{\cdot,-1}=0$. Hence $D=r(K)$. Equation \eqref{eq:cfhinge} follows from $S^{\mathrm f}-r$ and the definition of the hinge loss.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:C}]
+Unroll $r_{j,t}=\sum_pA_{jp}r_{p,t-1}$ (the sum includes $p=j$, which is the self-loop) backwards from $(j,t)$. At a forced node $k\in K$ the value is $r_{k,\cdot}=g_{k,\cdot}$ and the
+unrolling stops. At an unforced node, including the target, the value is passed on through $A$. Since $r_{\cdot,-1}=0$, every contributing walk ends, going backwards, at a forced
+node $(x_0,t_0)$ with $t_0\ge0$, and carries weight $g_{x_0,t_0}\prod_sA_{x_{s+1}x_s}$. All nodes strictly between $x_0$ and $j$ are unforced, that is, $I(w)\cap K=\emptyset$.
+Conversely, every walk with $x_0\in K$ and $I(w)\cap K=\emptyset$ contributes. A walk that revisits $x_0$, including by a self-loop at $x_0$, has $x_0\in I(w)\cap K$, so
+its indicator is zero and omitting it from $\mathcal W$ changes nothing. This gives (a).
+
+For (b), the contribution of a single walk is $\omega(w)\,u_w(K)$ with $u_w(K)=\mathbf 1[x_0\in K]\prod_{b\in I(w)}\mathbf 1[b\notin K]$. For this game the Shapley value of $x_0$ is $1/(1+m)$ and of each $b\in I(w)$ is $-1/(m(m+1))$. The source is present before all intermediaries in a fraction $1/(m+1)$ of orders, which is the marginal value of $x_0$. For $b\in I(w)$, the marginal is $-1$ exactly when $x_0$ precedes $b$ and $b$ precedes the other $m-1$ intermediaries, an event of probability $1/((m+1)m)$. Summing over walks gives \eqref{eq:phi}. (c) follows from (b) by summing. (d) holds because the hinge is inactive for all $K$, so $v_H=v$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:clamp}]
+Apply Proposition~\ref{prop:B} with the intervened set $V\setminus\{j\}$ and prescribed levels $S^{\mathrm f}_k$ for $k\in K$ and $S^{\mathrm{pre}}_k$ otherwise. The reference path is the factual
+path, which satisfies \eqref{eq:fi} at $j$ with the abducted shocks. Then $g=0$ for $k\in K$ and $g=S^{\mathrm f}-S^{\mathrm{pre}}$ otherwise, so $r_{p,t-1}=g_{p,t-1}\mathbf 1[p\notin K]$ for $p\ne j$,
+and \eqref{eq:propagate} at $j$ gives (a). Let $d_t=r_{j,t}(\emptyset)-r_{j,t}(K)$. Subtracting the two recursions, the terms of non-candidate parents and of the
+parents outside $K$ cancel, and $d_0=0$, $d_t=\rho_jd_{t-1}+\sum_{k\in K}a_{jk}g_{k,t-1}$. Hence $d_t=\sum_{k\in K}a_{jk}\sum_{s<t}\rho_j^{t-1-s}g_{k,s}$, and summing over $t<T$
+gives (b). The Shapley value of an additive game is its coefficient. For (c), if both arguments of every hinge are nonnegative, $v_{\mathrm{clamp}}(K)-v_{\mathrm{clamp}}(\emptyset)=v_{\mathrm{lin}}(K)$
+for all $K$, and the Shapley value depends on these differences only.
+\end{proof}
+
+\section{Hourly analytic checks}
+\label{app:bounds}
+The analytic identities were checked on the hourly main matrix, which is the matrix used for all reported results. The Shapley values are computed
+in three ways: the closed-form walk sum, exact subset enumeration of the game, and permutation enumeration for players up to seven. The three agree
+exactly for every target checked (Bitfinex, Aave, Bybit, Crypto.com and OKX), and each value satisfies efficiency. The deviation path is the observed October event stress minus the
+fit-window pre-crisis median, so it is not synthetic. Exact subset enumeration for retail (@@ANA_P@@ players, @@ANA_NEVAL@@ evaluations) took @@ANA_TIME@@ seconds on the machine used.
+
+The stored exported risks satisfy the bounds of Proposition~\ref{prop:A}(b) for all @@H_BOUND_PAIRS@@ ordered pairs (@@H_VIOL@@ violations), and the recomputed
+risks agree with the stored ones. The spectral radius of the hourly matrix is @@H_RHO@@ and the largest spectral radius of a submatrix $A_{-i,-i}$ is @@H_RHO_SUB@@, so the infinite-horizon multipliers exist. The largest is retail's (@@H_MULT_RETAIL@@),
+followed by Binance's (@@H_MULT_BIN@@).
+
+\section{Entity-resolution validation}\label{app:resolution}
+
+Table~\ref{tab:tier0} reports the Tier-0 validation per extract. The Tier-0 rule is the deposit-sweep rule of
+Section~\ref{subsec:resolution}, with the tightened parameters used only for FTX.
+
+\begin{lrbox}{\tabbox}\footnotesize\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{@{}lllcccccc@{}}
+\toprule
+\textbf{Extract} & \textbf{Rule} & \textbf{$\tau$} & \textbf{Holdout} & \textbf{Overlap} & \textbf{Wrong root} & \textbf{Precision} & \textbf{Recall (count)} & \textbf{Recall (volume)}\\
+\midrule
+@@TBL_TIER0@@
+\bottomrule
+\end{tabular}
+\end{lrbox}
+\begin{tableorg}[tbp]
+\centering
+\caption{Tier-0 validation against the holdout deposit labels. Recall by count and by volume and the precision are for the chosen rule.}
+\label{tab:tier0}
+\fitbox
+\end{tableorg}
+
+The Tier-1 classifier and the embedding are validated against CEX-labelled addresses in the USDe window
+(8--14~October 2025). After the mint/burn sentinel is excluded, the window has @@T1_N@@ addresses, of which @@T1_NCEX@@ are CEX-labelled
+(base rate @@T1_BASE@@\%). The held-out ROC-AUC is @@T1_AUC@@, and the average precision is @@T1_AP@@. At the best-$F_1$
+threshold the classifier's precision and recall by address count are @@T1_PREC@@ and @@T1_REC@@. By USD volume, precision is
+@@T1_VPREC@@ and recall is @@T1_VREC@@. The Tier-2 cluster homogeneity is @@T2_HOM@@.
+Tier-3 label matching is the production resolver.
+
+
+\end{appendices}
+
+{\footnotesize\linespread{1.05}\selectfont
+\bibliography{references}}
+
+\end{document}

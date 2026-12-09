@@ -1,0 +1,1817 @@
+{
+  "generated": "2026-12-08",
+  "data_backend": "bigquery",
+  "spec": {
+    "specification": "main",
+    "own_lag": true,
+    "graph_window": "fit",
+    "topk_window": "fit",
+    "retail_mode": "aggregate"
+  },
+  "own_lag": true,
+  "graph_window": "fit",
+  "topk_window": "fit",
+  "episode": "oct2025",
+  "n_entities": 15,
+  "zero_stress_dropped": [],
+  "n_fit_hours": 600,
+  "n_event_hours": 48,
+  "factor_info": {
+    "assets": [
+      "BTC",
+      "ETH",
+      "BNB",
+      "stETH",
+      "ENA"
+    ],
+    "loadings": {
+      "BTC": 0.4934213688446708,
+      "ETH": 0.5148115262029463,
+      "BNB": 0.4347539910290329,
+      "stETH": 0.43676152431441373,
+      "ENA": 0.3342645410732659
+    },
+    "sign": -1,
+    "explained_pc1": 0.555176024501506,
+    "columns": [
+      "M",
+      "M_lag1",
+      "M_pos"
+    ]
+  },
+  "cinelli_hazlett": {
+    "own_lag_1__factor_0": {
+      "own_lag": true,
+      "factor": false,
+      "design": "with flows and exog",
+      "exog_columns": [],
+      "n_coefficients": 88,
+      "rv_median": 0.04749960431000416,
+      "rv_iqr": [
+        0.026725197705583043,
+        0.08324542087357382
+      ],
+      "top_by_abs_t": [
+        {
+          "edge": "MakerSky->retail",
+          "coef": 0.2755931941337925,
+          "t_stat": 5.955442912636187,
+          "robustness_value": 0.2200979700979205
+        },
+        {
+          "edge": "retail->Coinbase",
+          "coef": 0.21393876515346807,
+          "t_stat": 5.821135449234448,
+          "robustness_value": 0.21474591028516585
+        },
+        {
+          "edge": "retail->Bullish",
+          "coef": 0.14335236682669317,
+          "t_stat": 4.224791967664627,
+          "robustness_value": 0.16058521913958354
+        },
+        {
+          "edge": "Coinbase->retail",
+          "coef": 0.16272473938700588,
+          "t_stat": 3.884242244837692,
+          "robustness_value": 0.14987514303467925
+        },
+        {
+          "edge": "Binance->Kraken",
+          "coef": 0.17303236811418546,
+          "t_stat": 3.724003562402605,
+          "robustness_value": 0.143479868106981
+        },
+        {
+          "edge": "Bullish->Coinbase",
+          "coef": 0.1504439904127597,
+          "t_stat": 3.50559402545266,
+          "robustness_value": 0.13567859791171366
+        },
+        {
+          "edge": "Kraken->retail",
+          "coef": 0.13103005580510704,
+          "t_stat": 3.407597553464207,
+          "robustness_value": 0.13279767184068714
+        },
+        {
+          "edge": "Binance->Bybit",
+          "coef": 0.16878479623692869,
+          "t_stat": 3.390960543256904,
+          "robustness_value": 0.13134319250458668
+        },
+        {
+          "edge": "Bitfinex->retail",
+          "coef": 0.09547151719875394,
+          "t_stat": 3.1079727527191507,
+          "robustness_value": 0.12188095456099285
+        },
+        {
+          "edge": "Kraken->Bullish",
+          "coef": 0.1016037113892424,
+          "t_stat": 2.922197851765201,
+          "robustness_value": 0.11410697495817021
+        },
+        {
+          "edge": "retail->Copper",
+          "coef": 0.11539667832904738,
+          "t_stat": 2.844895341498368,
+          "robustness_value": 0.11002627352901456
+        },
+        {
+          "edge": "retail->Bitfinex",
+          "coef": 0.14572074341618804,
+          "t_stat": 2.80786105503686,
+          "robustness_value": 0.109547639740662
+        },
+        {
+          "edge": "MakerSky->Coinbase",
+          "coef": 0.11789368769274328,
+          "t_stat": 2.7136274678639682,
+          "robustness_value": 0.10676877693426502
+        },
+        {
+          "edge": "Copper->Kraken",
+          "coef": 0.0979727743983756,
+          "t_stat": 2.518939459743892,
+          "robustness_value": 0.09951055241341286
+        },
+        {
+          "edge": "retail->OKX",
+          "coef": 0.09610744580235499,
+          "t_stat": 2.450017641291495,
+          "robustness_value": 0.09645185475811079
+        }
+      ]
+    },
+    "own_lag_1__factor_1": {
+      "own_lag": true,
+      "factor": true,
+      "design": "with flows and exog",
+      "exog_columns": [
+        "M",
+        "M_lag1",
+        "M_pos"
+      ],
+      "n_coefficients": 88,
+      "rv_median": 0.0460430509461818,
+      "rv_iqr": [
+        0.02487295847756821,
+        0.08791830589811458
+      ],
+      "top_by_abs_t": [
+        {
+          "edge": "retail->Coinbase",
+          "coef": 0.22097394956153246,
+          "t_stat": 6.055076645562249,
+          "robustness_value": 0.22280668937098502,
+          "ch_benchmark": {
+            "bias": 0.012698970241361525,
+            "bias_over_abs_coef": 0.059357967370949116,
+            "r2_yz_given_dx": 0.02667204588459659,
+            "r2_dz_given_x": 0.007698127840424565,
+            "df": 577,
+            "se": 0.03675206787734205
+          }
+        },
+        {
+          "edge": "MakerSky->retail",
+          "coef": 0.27342818935409574,
+          "t_stat": 5.9410626276610525,
+          "robustness_value": 0.22013969937599592,
+          "ch_benchmark": {
+            "bias": 0.007527419272517214,
+            "bias_over_abs_coef": 0.027313516562615665,
+            "r2_yz_given_dx": 0.01853008895780329,
+            "r2_dz_given_x": 0.0024945088620577697,
+            "df": 571,
+            "se": 0.04627585188484292
+          }
+        },
+        {
+          "edge": "retail->Bullish",
+          "coef": 0.15163512492419987,
+          "t_stat": 4.468263384353174,
+          "robustness_value": 0.16938492288676174,
+          "ch_benchmark": {
+            "bias": 0.008698297852236758,
+            "bias_over_abs_coef": 0.06067774146172734,
+            "r2_yz_given_dx": 0.013283493433380452,
+            "r2_dz_given_x": 0.008443037197471016,
+            "df": 581,
+            "se": 0.03393122499850215
+          }
+        },
+        {
+          "edge": "Coinbase->retail",
+          "coef": 0.17260071000709476,
+          "t_stat": 4.128825635321435,
+          "robustness_value": 0.15888405246564577,
+          "ch_benchmark": {
+            "bias": 0.013063263339108159,
+            "bias_over_abs_coef": 0.08027828705276764,
+            "r2_yz_given_dx": 0.01853008895780329,
+            "r2_dz_given_x": 0.009105890905188388,
+            "df": 571,
+            "se": 0.041893560990762364
+          }
+        },
+        {
+          "edge": "Binance->Kraken",
+          "coef": 0.1656141105152179,
+          "t_stat": 3.560614478439239,
+          "robustness_value": 0.1379833940651618,
+          "ch_benchmark": {
+            "bias": 0.008064015995121746,
+            "bias_over_abs_coef": 0.046604089645240564,
+            "r2_yz_given_dx": 0.0089153073783319,
+            "r2_dz_given_x": 0.005821307625145392,
+            "df": 577,
+            "se": 0.04646407158712559
+          }
+        },
+        {
+          "edge": "Bullish->Coinbase",
+          "coef": 0.15122435552039618,
+          "t_stat": 3.5558402454347284,
+          "robustness_value": 0.1378120723907722,
+          "ch_benchmark": {
+            "bias": 0.01025832857921104,
+            "bias_over_abs_coef": 0.06818702795017739,
+            "r2_yz_given_dx": 0.026672045884596703,
+            "r2_dz_given_x": 0.0036990072553938153,
+            "df": 577,
+            "se": 0.04291540586857696
+          }
+        },
+        {
+          "edge": "Binance->Bybit",
+          "coef": 0.16802362994500583,
+          "t_stat": 3.35309585356883,
+          "robustness_value": 0.13029303512440246,
+          "ch_benchmark": {
+            "bias": 0.0045024567766261524,
+            "bias_over_abs_coef": 0.026675724810580195,
+            "r2_yz_given_dx": 0.0014531545196656956,
+            "r2_dz_given_x": 0.009631290441727804,
+            "df": 579,
+            "se": 0.049774921908945946
+          }
+        },
+        {
+          "edge": "Kraken->retail",
+          "coef": 0.12330474539373941,
+          "t_stat": 3.2196999414613416,
+          "robustness_value": 0.12627804679460128,
+          "ch_benchmark": {
+            "bias": 0.009151566288771328,
+            "bias_over_abs_coef": 0.0698432602545983,
+            "r2_yz_given_dx": 0.01853008895780329,
+            "r2_dz_given_x": 0.005324921717404361,
+            "df": 571,
+            "se": 0.038452327115888
+          }
+        },
+        {
+          "edge": "Bitfinex->retail",
+          "coef": 0.09488147312382605,
+          "t_stat": 3.10787770934605,
+          "robustness_value": 0.12217799278148579,
+          "ch_benchmark": {
+            "bias": 0.003312338716544301,
+            "bias_over_abs_coef": 0.03469452265694694,
+            "r2_yz_given_dx": 0.01853008895780329,
+            "r2_dz_given_x": 0.0010977049868267984,
+            "df": 571,
+            "se": 0.03071826067819437
+          }
+        },
+        {
+          "edge": "retail->Copper",
+          "coef": 0.11823794078213913,
+          "t_stat": 2.896885590755216,
+          "robustness_value": 0.11218425582428784,
+          "ch_benchmark": {
+            "bias": 0.003288872044945226,
+            "bias_over_abs_coef": 0.02850057811514455,
+            "r2_yz_given_dx": 0.0012724788521029234,
+            "r2_dz_given_x": 0.0086083053643,
+            "df": 595,
+            "se": 0.040562714784533875
+          }
+        },
+        {
+          "edge": "Kraken->Bullish",
+          "coef": 0.09879887680485176,
+          "t_stat": 2.8448695056068876,
+          "robustness_value": 0.11153679335908559,
+          "ch_benchmark": {
+            "bias": 0.007395953202119168,
+            "bias_over_abs_coef": 0.07279215592612923,
+            "r2_yz_given_dx": 0.013283493433380329,
+            "r2_dz_given_x": 0.0058285596321560615,
+            "df": 581,
+            "se": 0.03476962086186841
+          }
+        },
+        {
+          "edge": "retail->Bitfinex",
+          "coef": 0.1428616757332493,
+          "t_stat": 2.743430767143959,
+          "robustness_value": 0.10743655188701236,
+          "ch_benchmark": {
+            "bias": 0.012167358779827912,
+            "bias_over_abs_coef": 0.08349778140423793,
+            "r2_yz_given_dx": 0.008857266794233418,
+            "r2_dz_given_x": 0.010496938396348895,
+            "df": 585,
+            "se": 0.05189741962295034
+          }
+        },
+        {
+          "edge": "Copper->Kraken",
+          "coef": 0.10419596519562858,
+          "t_stat": 2.674555053865906,
+          "robustness_value": 0.1055764852992237,
+          "ch_benchmark": {
+            "bias": 0.007404059903666726,
+            "bias_over_abs_coef": 0.07557262667239001,
+            "r2_yz_given_dx": 0.0089153073783319,
+            "r2_dz_given_x": 0.006995257124359023,
+            "df": 577,
+            "se": 0.03889445378267916
+          }
+        },
+        {
+          "edge": "MakerSky->Coinbase",
+          "coef": 0.11331558101676632,
+          "t_stat": 2.633965305191867,
+          "robustness_value": 0.10406220696618652,
+          "ch_benchmark": {
+            "bias": 0.007998224379881498,
+            "bias_over_abs_coef": 0.06784268552805031,
+            "r2_yz_given_dx": 0.026672045884596474,
+            "r2_dz_given_x": 0.002197449898174413,
+            "df": 577,
+            "se": 0.043445052457971735
+          }
+        },
+        {
+          "edge": "Coinbase->Bitfinex",
+          "coef": 0.13783160455438567,
+          "t_stat": 2.4463835820645854,
+          "robustness_value": 0.09639455036517026,
+          "ch_benchmark": {
+            "bias": 0.011349268543515584,
+            "bias_over_abs_coef": 0.08744816953198219,
+            "r2_yz_given_dx": 0.008857266794233208,
+            "r2_dz_given_x": 0.007801906075009139,
+            "df": 585,
+            "se": 0.05622622308511214
+          }
+        }
+      ]
+    },
+    "own_lag_0__factor_0": {
+      "own_lag": false,
+      "factor": false,
+      "design": "with flows and exog",
+      "exog_columns": [],
+      "n_coefficients": 88,
+      "rv_median": 0.047484162403759536,
+      "rv_iqr": [
+        0.03034281300987464,
+        0.0855038871987952
+      ],
+      "top_by_abs_t": [
+        {
+          "edge": "MakerSky->retail",
+          "coef": 0.27190825485306985,
+          "t_stat": 6.059283426973305,
+          "robustness_value": 0.2232825503369834
+        },
+        {
+          "edge": "retail->Coinbase",
+          "coef": 0.2135213775926463,
+          "t_stat": 5.657565161885407,
+          "robustness_value": 0.20925841646994392
+        },
+        {
+          "edge": "retail->Bullish",
+          "coef": 0.14850132490745796,
+          "t_stat": 4.3375618353019725,
+          "robustness_value": 0.16435919520773193
+        },
+        {
+          "edge": "Binance->Kraken",
+          "coef": 0.18234471066177751,
+          "t_stat": 3.9339410837006796,
+          "robustness_value": 0.15078966224421406
+        },
+        {
+          "edge": "Coinbase->retail",
+          "coef": 0.16279787324985615,
+          "t_stat": 3.8890724529491774,
+          "robustness_value": 0.14992581982346656
+        },
+        {
+          "edge": "Binance->Bybit",
+          "coef": 0.17381779929234933,
+          "t_stat": 3.4664763954632503,
+          "robustness_value": 0.13395086333149117
+        },
+        {
+          "edge": "Kraken->retail",
+          "coef": 0.13217256597865312,
+          "t_stat": 3.454006435113989,
+          "robustness_value": 0.13436683042143427
+        },
+        {
+          "edge": "Bitfinex->Bullish",
+          "coef": 0.08788862219899576,
+          "t_stat": 3.2502871385714625,
+          "robustness_value": 0.12595817095750705
+        },
+        {
+          "edge": "Bitfinex->retail",
+          "coef": 0.09483343068610761,
+          "t_stat": 3.095741355349642,
+          "robustness_value": 0.12133296775914683
+        },
+        {
+          "edge": "MakerSky->Coinbase",
+          "coef": 0.13547177751947678,
+          "t_stat": 3.0442016963132215,
+          "robustness_value": 0.11885903517167082
+        },
+        {
+          "edge": "Bullish->Coinbase",
+          "coef": 0.13271730654596012,
+          "t_stat": 3.0194348196789713,
+          "robustness_value": 0.11795264670134287
+        },
+        {
+          "edge": "Kraken->Bullish",
+          "coef": 0.10202933398417677,
+          "t_stat": 2.9056621163901974,
+          "robustness_value": 0.1134084494897212
+        },
+        {
+          "edge": "retail->Copper",
+          "coef": 0.11183172799419587,
+          "t_stat": 2.726253252703495,
+          "robustness_value": 0.10561034251370906
+        },
+        {
+          "edge": "retail->Bitfinex",
+          "coef": 0.14138078964629844,
+          "t_stat": 2.691646366918537,
+          "robustness_value": 0.10518088470111563
+        },
+        {
+          "edge": "Coinbase->Bitfinex",
+          "coef": 0.15190767370145497,
+          "t_stat": 2.6821935565875163,
+          "robustness_value": 0.10483193384545147
+        }
+      ]
+    },
+    "own_lag_0__factor_1": {
+      "own_lag": false,
+      "factor": true,
+      "design": "with flows and exog",
+      "exog_columns": [
+        "M",
+        "M_lag1",
+        "M_pos"
+      ],
+      "n_coefficients": 88,
+      "rv_median": 0.04823752875861098,
+      "rv_iqr": [
+        0.029502152671158174,
+        0.089049381679843
+      ],
+      "top_by_abs_t": [
+        {
+          "edge": "MakerSky->retail",
+          "coef": 0.2697933508654835,
+          "t_stat": 6.039183092857173,
+          "robustness_value": 0.22314719516743398,
+          "ch_benchmark": {
+            "bias": 0.009777562984809477,
+            "bias_over_abs_coef": 0.03595905166649949,
+            "r2_yz_given_dx": 0.018526053752741096,
+            "r2_dz_given_x": 0.004460039885480754,
+            "df": 572,
+            "se": 0.04487465525092493
+          }
+        },
+        {
+          "edge": "retail->Coinbase",
+          "coef": 0.21993672857845434,
+          "t_stat": 5.849440807007867,
+          "robustness_value": 0.2159933155012498,
+          "ch_benchmark": {
+            "bias": 0.0113466320081714,
+            "bias_over_abs_coef": 0.05314049645098356,
+            "r2_yz_given_dx": 0.020205579037417504,
+            "r2_dz_given_x": 0.007680030351275026,
+            "df": 578,
+            "se": 0.03774086050853163
+          }
+        },
+        {
+          "edge": "retail->Bullish",
+          "coef": 0.1566401794097107,
+          "t_stat": 4.573924949537563,
+          "robustness_value": 0.1728761291719621,
+          "ch_benchmark": {
+            "bias": 0.00877091750032329,
+            "bias_over_abs_coef": 0.05906289055528027,
+            "r2_yz_given_dx": 0.013074029488897859,
+            "r2_dz_given_x": 0.008551815650687553,
+            "df": 582,
+            "se": 0.034236128623886135
+          }
+        },
+        {
+          "edge": "Coinbase->retail",
+          "coef": 0.17275989756540733,
+          "t_stat": 4.136137407786614,
+          "robustness_value": 0.15901327931488854,
+          "ch_benchmark": {
+            "bias": 0.012988842927659549,
+            "bias_over_abs_coef": 0.07978508974573818,
+            "r2_yz_given_dx": 0.018526053752740888,
+            "r2_dz_given_x": 0.00900385639687929,
+            "df": 572,
+            "se": 0.04186033436492099
+          }
+        },
+        {
+          "edge": "Binance->Kraken",
+          "coef": 0.1739388590082823,
+          "t_stat": 3.7488714391984694,
+          "robustness_value": 0.14459476717887276,
+          "ch_benchmark": {
+            "bias": 0.0090019944570695,
+            "bias_over_abs_coef": 0.04936800428374647,
+            "r2_yz_given_dx": 0.009805041365996718,
+            "r2_dz_given_x": 0.006611329147442428,
+            "df": 578,
+            "se": 0.046351662819069495
+          }
+        },
+        {
+          "edge": "Binance->Bybit",
+          "coef": 0.1733705506809178,
+          "t_stat": 3.4348259681756605,
+          "robustness_value": 0.1331350918630609,
+          "ch_benchmark": {
+            "bias": 0.004649822764844564,
+            "bias_over_abs_coef": 0.026751131263743184,
+            "r2_yz_given_dx": 0.0015447583349241156,
+            "r2_dz_given_x": 0.009506570159385823,
+            "df": 580,
+            "se": 0.05014250191342245
+          }
+        },
+        {
+          "edge": "Kraken->retail",
+          "coef": 0.1244233570137806,
+          "t_stat": 3.264045783797106,
+          "robustness_value": 0.12779377508893836,
+          "ch_benchmark": {
+            "bias": 0.009450441686216974,
+            "bias_over_abs_coef": 0.07150078093919318,
+            "r2_yz_given_dx": 0.018526053752741096,
+            "r2_dz_given_x": 0.005722640405448251,
+            "df": 572,
+            "se": 0.03826645041391916
+          }
+        },
+        {
+          "edge": "Bitfinex->Bullish",
+          "coef": 0.08470421961463605,
+          "t_stat": 3.1333638552145255,
+          "robustness_value": 0.12201549159260007,
+          "ch_benchmark": {
+            "bias": 0.006452160759892467,
+            "bias_over_abs_coef": 0.07341292420404101,
+            "r2_yz_given_dx": 0.013074029488897859,
+            "r2_dz_given_x": 0.00742708646697357,
+            "df": 582,
+            "se": 0.02704026396807015
+          }
+        },
+        {
+          "edge": "Bitfinex->retail",
+          "coef": 0.09423837896652691,
+          "t_stat": 3.0954344063978807,
+          "robustness_value": 0.12162044331394961,
+          "ch_benchmark": {
+            "bias": 0.003233132201366502,
+            "bias_over_abs_coef": 0.034092747441243444,
+            "r2_yz_given_dx": 0.018526053752740683,
+            "r2_dz_given_x": 0.0010500696650463733,
+            "df": 572,
+            "se": 0.030633512235197603
+          }
+        },
+        {
+          "edge": "Bullish->Coinbase",
+          "coef": 0.1319676218057771,
+          "t_stat": 3.020287337007667,
+          "robustness_value": 0.11827192721138227,
+          "ch_benchmark": {
+            "bias": 0.00865516202742292,
+            "bias_over_abs_coef": 0.06521502170800315,
+            "r2_yz_given_dx": 0.020205579037417397,
+            "r2_dz_given_x": 0.0033090853177672503,
+            "df": 578,
+            "se": 0.04395435386814226
+          }
+        },
+        {
+          "edge": "MakerSky->Coinbase",
+          "coef": 0.13223412004063573,
+          "t_stat": 2.9912619669414893,
+          "robustness_value": 0.11720609325890029,
+          "ch_benchmark": {
+            "bias": 0.006661244439704436,
+            "bias_over_abs_coef": 0.04917071704286629,
+            "r2_yz_given_dx": 0.020205579037417397,
+            "r2_dz_given_x": 0.0019148219507536615,
+            "df": 578,
+            "se": 0.04450157743606286
+          }
+        },
+        {
+          "edge": "Kraken->Bullish",
+          "coef": 0.09950528964732769,
+          "t_stat": 2.8368533583857674,
+          "robustness_value": 0.11115057242340842,
+          "ch_benchmark": {
+            "bias": 0.007403205246955862,
+            "bias_over_abs_coef": 0.07255957632835273,
+            "r2_yz_given_dx": 0.013074029488897975,
+            "r2_dz_given_x": 0.005807879148522476,
+            "df": 582,
+            "se": 0.03511397055034439
+          }
+        },
+        {
+          "edge": "Coinbase->Bitfinex",
+          "coef": 0.1597437376553325,
+          "t_stat": 2.818239531723195,
+          "robustness_value": 0.11010642470838931,
+          "ch_benchmark": {
+            "bias": 0.012095138698030068,
+            "bias_over_abs_coef": 0.07962164387956279,
+            "r2_yz_given_dx": 0.010688973325838385,
+            "r2_dz_given_x": 0.0072286655042201374,
+            "df": 586,
+            "se": 0.056635612045359995
+          }
+        },
+        {
+          "edge": "retail->Copper",
+          "coef": 0.11465130358254731,
+          "t_stat": 2.7782057435021805,
+          "robustness_value": 0.10776475490327375,
+          "ch_benchmark": {
+            "bias": 0.003769976847369809,
+            "bias_over_abs_coef": 0.0337111561717572,
+            "r2_yz_given_dx": 0.001634125469380534,
+            "r2_dz_given_x": 0.008598007453861727,
+            "df": 596,
+            "se": 0.04102030062075037
+          }
+        },
+        {
+          "edge": "Copper->Kraken",
+          "coef": 0.10581270712742787,
+          "t_stat": 2.7108943493797235,
+          "robustness_value": 0.10684218736708155,
+          "ch_benchmark": {
+            "bias": 0.007670589611165238,
+            "bias_over_abs_coef": 0.07726171549870953,
+            "r2_yz_given_dx": 0.009805041365996345,
+            "r2_dz_given_x": 0.006782822705177018,
+            "df": 578,
+            "se": 0.03899033727083573
+          }
+        }
+      ]
+    }
+  },
+  "factor_sensitivity": {
+    "ranking_no_factor": {
+      "factor": false,
+      "entities": {
+        "Aave": {
+          "exported_risk": 2.8355631182817227,
+          "rank_point": 14,
+          "exported_risk_ci95": [
+            0.0574346924255746,
+            13.15088856948516
+          ],
+          "rank_ci95": [
+            10.0,
+            15.0
+          ],
+          "p_top3": 0.0
+        },
+        "Binance": {
+          "exported_risk": 25.621632571605073,
+          "rank_point": 7,
+          "exported_risk_ci95": [
+            12.100862327101174,
+            56.55723337012426
+          ],
+          "rank_ci95": [
+            2.0,
+            10.0
+          ],
+          "p_top3": 0.16333333333333333
+        },
+        "Bitfinex": {
+          "exported_risk": 32.35246085324198,
+          "rank_point": 4,
+          "exported_risk_ci95": [
+            13.977416090086587,
+            51.973017311601886
+          ],
+          "rank_ci95": [
+            2.0,
+            10.0
+          ],
+          "p_top3": 0.35
+        },
+        "Bullish": {
+          "exported_risk": 18.46145798982148,
+          "rank_point": 8,
+          "exported_risk_ci95": [
+            5.69982481571509,
+            30.73810246387719
+          ],
+          "rank_ci95": [
+            5.0,
+            12.0
+          ],
+          "p_top3": 0.006666666666666667
+        },
+        "Bybit": {
+          "exported_risk": 16.401334039813587,
+          "rank_point": 10,
+          "exported_risk_ci95": [
+            4.741331033723136,
+            30.25779903615229
+          ],
+          "rank_ci95": [
+            6.0,
+            13.0
+          ],
+          "p_top3": 0.0033333333333333335
+        },
+        "Coinbase": {
+          "exported_risk": 34.129392035303994,
+          "rank_point": 3,
+          "exported_risk_ci95": [
+            13.86056027654922,
+            63.55727774904026
+          ],
+          "rank_ci95": [
+            1.0,
+            8.0
+          ],
+          "p_top3": 0.44
+        },
+        "Copper": {
+          "exported_risk": 5.49282089502222,
+          "rank_point": 12,
+          "exported_risk_ci95": [
+            1.661977711179184,
+            16.526023965120768
+          ],
+          "rank_ci95": [
+            8.0,
+            15.0
+          ],
+          "p_top3": 0.0
+        },
+        "Crypto.com": {
+          "exported_risk": 29.280878787795675,
+          "rank_point": 6,
+          "exported_risk_ci95": [
+            9.764548678583145,
+            55.31425844681893
+          ],
+          "rank_ci95": [
+            2.0,
+            10.0
+          ],
+          "p_top3": 0.25333333333333335
+        },
+        "Ethena": {
+          "exported_risk": 0.7434985344745542,
+          "rank_point": 15,
+          "exported_risk_ci95": [
+            0.0,
+            11.569143452671657
+          ],
+          "rank_ci95": [
+            11.0,
+            15.0
+          ],
+          "p_top3": 0.0
+        },
+        "HTX": {
+          "exported_risk": 8.903493885388787,
+          "rank_point": 11,
+          "exported_risk_ci95": [
+            2.765487309351783,
+            22.208793996822475
+          ],
+          "rank_ci95": [
+            6.0,
+            14.0
+          ],
+          "p_top3": 0.006666666666666667
+        },
+        "Kraken": {
+          "exported_risk": 31.08197135155377,
+          "rank_point": 5,
+          "exported_risk_ci95": [
+            16.93358923151721,
+            53.5886013901828
+          ],
+          "rank_ci95": [
+            2.0,
+            10.0
+          ],
+          "p_top3": 0.36
+        },
+        "Lido": {
+          "exported_risk": 3.7992774989095075,
+          "rank_point": 13,
+          "exported_risk_ci95": [
+            0.00020777730664871545,
+            18.5070233655672
+          ],
+          "rank_ci95": [
+            9.0,
+            15.0
+          ],
+          "p_top3": 0.0
+        },
+        "MakerSky": {
+          "exported_risk": 34.488528660613,
+          "rank_point": 2,
+          "exported_risk_ci95": [
+            17.883115123451688,
+            55.468340492888046
+          ],
+          "rank_ci95": [
+            2.0,
+            7.0
+          ],
+          "p_top3": 0.4166666666666667
+        },
+        "OKX": {
+          "exported_risk": 16.52533887837495,
+          "rank_point": 9,
+          "exported_risk_ci95": [
+            3.836875319504459,
+            30.65646325882362
+          ],
+          "rank_ci95": [
+            5.0,
+            13.0
+          ],
+          "p_top3": 0.0033333333333333335
+        },
+        "retail": {
+          "exported_risk": 55.93780534167418,
+          "rank_point": 1,
+          "exported_risk_ci95": [
+            37.43655456800759,
+            92.33862107678245
+          ],
+          "rank_ci95": [
+            1.0,
+            2.0
+          ],
+          "p_top3": 0.9966666666666667
+        }
+      },
+      "top6_order": [
+        "retail",
+        "MakerSky",
+        "Coinbase",
+        "Bitfinex",
+        "Kraken",
+        "Crypto.com"
+      ],
+      "spearman_vs_point": {
+        "mean": 0.8867366211145425,
+        "q025": 0.7374107142857141,
+        "q975": 0.9642857142857141
+      },
+      "B": 300,
+      "n_sims": 500,
+      "seed_boot": 20251010,
+      "block_len": 24,
+      "point_n_sims": 2000,
+      "point_seed": 7
+    },
+    "ranking_factor": {
+      "factor": true,
+      "entities": {
+        "Aave": {
+          "exported_risk": 2.8805165446027416,
+          "rank_point": 14,
+          "exported_risk_ci95": [
+            0.056036587497463854,
+            13.972116498558423
+          ],
+          "rank_ci95": [
+            10.0,
+            15.0
+          ],
+          "p_top3": 0.0
+        },
+        "Binance": {
+          "exported_risk": 26.72531870037235,
+          "rank_point": 7,
+          "exported_risk_ci95": [
+            12.354555083804891,
+            54.29879418509437
+          ],
+          "rank_ci95": [
+            2.0,
+            10.0
+          ],
+          "p_top3": 0.13333333333333333
+        },
+        "Bitfinex": {
+          "exported_risk": 33.59874970936152,
+          "rank_point": 4,
+          "exported_risk_ci95": [
+            14.62380404770485,
+            52.367746003754505
+          ],
+          "rank_ci95": [
+            2.0,
+            10.0
+          ],
+          "p_top3": 0.2866666666666667
+        },
+        "Bullish": {
+          "exported_risk": 19.523325733691127,
+          "rank_point": 8,
+          "exported_risk_ci95": [
+            5.721600982625762,
+            32.23447283128168
+          ],
+          "rank_ci95": [
+            4.0,
+            13.0
+          ],
+          "p_top3": 0.006666666666666667
+        },
+        "Bybit": {
+          "exported_risk": 17.531747958160985,
+          "rank_point": 9,
+          "exported_risk_ci95": [
+            5.199026974484663,
+            33.28130401048679
+          ],
+          "rank_ci95": [
+            6.0,
+            13.0
+          ],
+          "p_top3": 0.0033333333333333335
+        },
+        "Coinbase": {
+          "exported_risk": 41.137636200930494,
+          "rank_point": 2,
+          "exported_risk_ci95": [
+            17.36233907878206,
+            68.51120380895944
+          ],
+          "rank_ci95": [
+            1.0,
+            8.0
+          ],
+          "p_top3": 0.62
+        },
+        "Copper": {
+          "exported_risk": 7.6096791330576785,
+          "rank_point": 12,
+          "exported_risk_ci95": [
+            2.494565212351929,
+            22.011634988688467
+          ],
+          "rank_ci95": [
+            8.0,
+            15.0
+          ],
+          "p_top3": 0.0
+        },
+        "Crypto.com": {
+          "exported_risk": 31.4431532932311,
+          "rank_point": 6,
+          "exported_risk_ci95": [
+            10.493683873446221,
+            57.704556237823574
+          ],
+          "rank_ci95": [
+            2.0,
+            10.0
+          ],
+          "p_top3": 0.21
+        },
+        "Ethena": {
+          "exported_risk": 0.9066656763364911,
+          "rank_point": 15,
+          "exported_risk_ci95": [
+            0.0,
+            17.85494540677905
+          ],
+          "rank_ci95": [
+            9.0,
+            15.0
+          ],
+          "p_top3": 0.0
+        },
+        "HTX": {
+          "exported_risk": 8.354799817158092,
+          "rank_point": 11,
+          "exported_risk_ci95": [
+            2.679503898721733,
+            24.332733920795565
+          ],
+          "rank_ci95": [
+            7.0,
+            14.0
+          ],
+          "p_top3": 0.0033333333333333335
+        },
+        "Kraken": {
+          "exported_risk": 32.66793225804102,
+          "rank_point": 5,
+          "exported_risk_ci95": [
+            16.974397726143884,
+            55.8458620642261
+          ],
+          "rank_ci95": [
+            2.0,
+            9.0
+          ],
+          "p_top3": 0.3
+        },
+        "Lido": {
+          "exported_risk": 3.6345922552879273,
+          "rank_point": 13,
+          "exported_risk_ci95": [
+            8.717888054126109e-05,
+            19.867199838170826
+          ],
+          "rank_ci95": [
+            9.0,
+            15.0
+          ],
+          "p_top3": 0.0
+        },
+        "MakerSky": {
+          "exported_risk": 37.22232807633611,
+          "rank_point": 3,
+          "exported_risk_ci95": [
+            20.299255427556968,
+            60.18662960377682
+          ],
+          "rank_ci95": [
+            2.0,
+            7.0
+          ],
+          "p_top3": 0.43666666666666665
+        },
+        "OKX": {
+          "exported_risk": 16.17066380456238,
+          "rank_point": 10,
+          "exported_risk_ci95": [
+            3.1431937998994353,
+            32.56849407148363
+          ],
+          "rank_ci95": [
+            6.0,
+            13.0
+          ],
+          "p_top3": 0.0
+        },
+        "retail": {
+          "exported_risk": 59.27156002235042,
+          "rank_point": 1,
+          "exported_risk_ci95": [
+            38.75517802321964,
+            98.71417181399868
+          ],
+          "rank_ci95": [
+            1.0,
+            2.0
+          ],
+          "p_top3": 1.0
+        }
+      },
+      "top6_order": [
+        "retail",
+        "Coinbase",
+        "MakerSky",
+        "Bitfinex",
+        "Kraken",
+        "Crypto.com"
+      ],
+      "spearman_vs_point": {
+        "mean": 0.8903531036480363,
+        "q025": 0.7464285714285712,
+        "q975": 0.9625892857142855
+      },
+      "B": 300,
+      "n_sims": 500,
+      "seed_boot": 20251010,
+      "block_len": 24,
+      "point_n_sims": 2000,
+      "point_seed": 7
+    },
+    "spearman_point_no_factor_vs_factor": 0.9928571428571428,
+    "spearman_draws_ci95": [
+      0.9409821428571428,
+      1.0
+    ],
+    "attribution_no_factor": {
+      "factor": false,
+      "top_channels": [
+        {
+          "i": "MakerSky",
+          "j": "retail",
+          "share": 0.1555286931307194,
+          "attribution": 2.2603169734389983,
+          "share_ci95": [
+            0.10858659140264551,
+            0.2094290830466584
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "Kraken",
+          "j": "retail",
+          "share": 0.14223913650250192,
+          "attribution": 2.0671782682163435,
+          "share_ci95": [
+            0.06886681558662505,
+            0.19546970512310705
+          ],
+          "p_positive": 0.9966666666666667
+        },
+        {
+          "i": "retail",
+          "j": "Bullish",
+          "share": 0.1409315306159419,
+          "attribution": 1.2924643767240909,
+          "share_ci95": [
+            0.07650019322456451,
+            0.19514342893378117
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "Coinbase",
+          "j": "retail",
+          "share": 0.10497605571741231,
+          "attribution": 1.525629488465615,
+          "share_ci95": [
+            0.05170078690566382,
+            0.1307766852057077
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "retail",
+          "j": "Coinbase",
+          "share": 0.09139919078193606,
+          "attribution": 1.1248303810828624,
+          "share_ci95": [
+            0.05557908126800097,
+            0.14056975550153833
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "retail",
+          "share": 0.09060856378283015,
+          "attribution": 1.3168250213812733,
+          "share_ci95": [
+            0.02172172862274545,
+            0.15193048728621503
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Binance",
+          "share": 0.08770745975539256,
+          "attribution": 1.6541440473170255,
+          "share_ci95": [
+            0.013355529498628293,
+            0.15947772371337762
+          ],
+          "p_positive": 0.99
+        },
+        {
+          "i": "MakerSky",
+          "j": "Coinbase",
+          "share": 0.08174466477627534,
+          "attribution": 1.0060141850835862,
+          "share_ci95": [
+            0.04836430756371041,
+            0.12063505873531521
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Bullish",
+          "share": 0.07873331776475231,
+          "attribution": 0.7220528154877606,
+          "share_ci95": [
+            0.013915228063336425,
+            0.13903474755950732
+          ],
+          "p_positive": 0.9866666666666667
+        },
+        {
+          "i": "retail",
+          "j": "OKX",
+          "share": 0.07491845737136177,
+          "attribution": 0.7972038460535433,
+          "share_ci95": [
+            0.030268137263896933,
+            0.10545336792746413
+          ],
+          "p_positive": 1.0
+        }
+      ],
+      "max_share_point": 0.1555286931307194,
+      "max_share_ci95": [
+        0.12900560242552156,
+        0.21673625583736833
+      ],
+      "B": 300,
+      "seed_attr": 20251011,
+      "block_len": 24,
+      "pairs": [
+        [
+          "MakerSky",
+          "retail"
+        ],
+        [
+          "Kraken",
+          "retail"
+        ],
+        [
+          "retail",
+          "Bullish"
+        ],
+        [
+          "Coinbase",
+          "retail"
+        ],
+        [
+          "retail",
+          "Coinbase"
+        ],
+        [
+          "Bitfinex",
+          "retail"
+        ],
+        [
+          "Crypto.com",
+          "Binance"
+        ],
+        [
+          "MakerSky",
+          "Coinbase"
+        ],
+        [
+          "Crypto.com",
+          "Bullish"
+        ],
+        [
+          "retail",
+          "OKX"
+        ]
+      ]
+    },
+    "attribution_factor": {
+      "factor": true,
+      "top_channels": [
+        {
+          "i": "MakerSky",
+          "j": "retail",
+          "share": 0.15459664409435048,
+          "attribution": 2.2467713940698495,
+          "share_ci95": [
+            0.10573750526996341,
+            0.20505087531072758
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "retail",
+          "j": "Bullish",
+          "share": 0.14549736176667183,
+          "attribution": 1.3343370086799382,
+          "share_ci95": [
+            0.07996556948432751,
+            0.19867295815119237
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "Kraken",
+          "j": "retail",
+          "share": 0.13534903723716954,
+          "attribution": 1.9670436370777615,
+          "share_ci95": [
+            0.058099973199032595,
+            0.18776681431004144
+          ],
+          "p_positive": 0.9966666666666667
+        },
+        {
+          "i": "Coinbase",
+          "j": "retail",
+          "share": 0.10556854691883788,
+          "attribution": 1.534240233481455,
+          "share_ci95": [
+            0.055442730539583505,
+            0.13113877380435524
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "retail",
+          "j": "Coinbase",
+          "share": 0.09337639892487831,
+          "attribution": 1.1491634607291807,
+          "share_ci95": [
+            0.05881782897222208,
+            0.14095883998920453
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "Bitfinex",
+          "j": "retail",
+          "share": 0.08923301582051384,
+          "attribution": 1.2968340194354795,
+          "share_ci95": [
+            0.025427479178095968,
+            0.14864173328662675
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "Crypto.com",
+          "j": "Binance",
+          "share": 0.08401971947746079,
+          "attribution": 1.5845940495653572,
+          "share_ci95": [
+            0.010169124402737824,
+            0.15622484817496574
+          ],
+          "p_positive": 0.9866666666666667
+        },
+        {
+          "i": "MakerSky",
+          "j": "Coinbase",
+          "share": 0.08093405146299734,
+          "attribution": 0.9960381396253641,
+          "share_ci95": [
+            0.04665752100784305,
+            0.11883502835906355
+          ],
+          "p_positive": 1.0
+        },
+        {
+          "i": "retail",
+          "j": "Copper",
+          "share": 0.07641356949607245,
+          "attribution": 0.7504682300720926,
+          "share_ci95": [
+            0.023454760268628572,
+            0.13014479241037166
+          ],
+          "p_positive": 0.9966666666666667
+        },
+        {
+          "i": "MakerSky",
+          "j": "Bullish",
+          "share": 0.07440580147895454,
+          "attribution": 0.6823657375525247,
+          "share_ci95": [
+            0.030904100355863724,
+            0.13104284754526424
+          ],
+          "p_positive": 1.0
+        }
+      ],
+      "max_share_point": 0.15459664409435048,
+      "max_share_ci95": [
+        0.12361479250852404,
+        0.21399975778194302
+      ],
+      "B": 300,
+      "seed_attr": 20251011,
+      "block_len": 24,
+      "pairs": [
+        [
+          "MakerSky",
+          "retail"
+        ],
+        [
+          "retail",
+          "Bullish"
+        ],
+        [
+          "Kraken",
+          "retail"
+        ],
+        [
+          "Coinbase",
+          "retail"
+        ],
+        [
+          "retail",
+          "Coinbase"
+        ],
+        [
+          "Bitfinex",
+          "retail"
+        ],
+        [
+          "Crypto.com",
+          "Binance"
+        ],
+        [
+          "MakerSky",
+          "Coinbase"
+        ],
+        [
+          "retail",
+          "Copper"
+        ],
+        [
+          "MakerSky",
+          "Bullish"
+        ]
+      ]
+    },
+    "channels_only_no_factor": [
+      "Crypto.com->Bullish",
+      "retail->OKX"
+    ],
+    "channels_only_factor": [
+      "MakerSky->Bullish",
+      "retail->Copper"
+    ],
+    "max_share_shift_point": -0.000932049036368926,
+    "nodes": [
+      "Aave",
+      "Binance",
+      "Bitfinex",
+      "Bullish",
+      "Bybit",
+      "Coinbase",
+      "Copper",
+      "Crypto.com",
+      "Ethena",
+      "HTX",
+      "Kraken",
+      "Lido",
+      "MakerSky",
+      "OKX",
+      "retail"
+    ]
+  },
+  "oos": {
+    "no_factor": {
+      "models": [
+        "mean",
+        "ar",
+        "network",
+        "ar_network"
+      ],
+      "pooled_r2_os": {
+        "ar": 0.17063594244923597,
+        "network": -0.005636592636989457,
+        "ar_network": 0.15910089031507169
+      },
+      "gains": {
+        "ar_network|ar": {
+          "gain": -0.013908309661054163,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              -0.05261041822345321,
+              0.02803666828605197
+            ],
+            "12": [
+              -0.039462668335898836,
+              0.02614801463565872
+            ],
+            "24": [
+              -0.038972542773440116,
+              0.014773274569486405
+            ],
+            "48": null
+          }
+        },
+        "ar_network|mean": {
+          "gain": 0.15910089031507169,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              0.048228867400404225,
+              0.23139442049613212
+            ],
+            "12": [
+              0.03681202105679999,
+              0.23380739577295495
+            ],
+            "24": [
+              0.04281267053121073,
+              0.21880664652174248
+            ],
+            "48": null
+          }
+        },
+        "ar|mean": {
+          "gain": 0.17063594244923597,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              0.05957393536187467,
+              0.24874785049453632
+            ],
+            "12": [
+              0.05702896164186798,
+              0.24595514614610683
+            ],
+            "24": [
+              0.06134294954720855,
+              0.22792791959555608
+            ],
+            "48": null
+          }
+        }
+      },
+      "n_cells": 720,
+      "n_event_hours": 48
+    },
+    "factor": {
+      "models": [
+        "mean",
+        "ar",
+        "network",
+        "ar_network",
+        "ar_factor",
+        "ar_network_factor"
+      ],
+      "pooled_r2_os": {
+        "ar": 0.17063594244923597,
+        "network": -0.005636592636989457,
+        "ar_network": 0.15910089031507169,
+        "ar_factor": 0.12657799664517344,
+        "ar_network_factor": 0.11060940065400904
+      },
+      "gains": {
+        "ar_network|ar": {
+          "gain": -0.013908309661054163,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              -0.05261041822345321,
+              0.02803666828605197
+            ],
+            "12": [
+              -0.039462668335898836,
+              0.02614801463565872
+            ],
+            "24": [
+              -0.038972542773440116,
+              0.014773274569486405
+            ],
+            "48": null
+          }
+        },
+        "ar_network|mean": {
+          "gain": 0.15910089031507169,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              0.048228867400404225,
+              0.23139442049613212
+            ],
+            "12": [
+              0.03681202105679999,
+              0.23380739577295495
+            ],
+            "24": [
+              0.04281267053121073,
+              0.21880664652174248
+            ],
+            "48": null
+          }
+        },
+        "ar|mean": {
+          "gain": 0.17063594244923597,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              0.05957393536187467,
+              0.24874785049453632
+            ],
+            "12": [
+              0.05702896164186798,
+              0.24595514614610683
+            ],
+            "24": [
+              0.06134294954720855,
+              0.22792791959555608
+            ],
+            "48": null
+          }
+        },
+        "ar_factor|ar": {
+          "gain": -0.05312256469634358,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              -0.0977774238219535,
+              -0.015003226943032862
+            ],
+            "12": [
+              -0.08797926989559807,
+              -0.019662706241002675
+            ],
+            "24": [
+              -0.07505482614811554,
+              -0.02708885592260768
+            ],
+            "48": null
+          }
+        },
+        "ar_network_factor|ar_factor": {
+          "gain": -0.018282795635819582,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              -0.05885334587262636,
+              0.03855393972182503
+            ],
+            "12": [
+              -0.05568301984164508,
+              0.03491045800603768
+            ],
+            "24": [
+              -0.04961533376086043,
+              0.030661791586172882
+            ],
+            "48": null
+          }
+        },
+        "ar_network_factor|ar": {
+          "gain": -0.07237658932615698,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              -0.13500134737965067,
+              -0.005354264986561326
+            ],
+            "12": [
+              -0.11860770142394648,
+              -0.009875010420622114
+            ],
+            "24": [
+              -0.11425120481892286,
+              -0.004662564423325133
+            ],
+            "48": null
+          }
+        },
+        "ar_factor|mean": {
+          "gain": 0.12657799664517344,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              0.018079602874545415,
+              0.19717332666711693
+            ],
+            "12": [
+              0.013251913843022545,
+              0.19642520790226953
+            ],
+            "24": [
+              0.02480637472682641,
+              0.18042560238083583
+            ],
+            "48": null
+          }
+        },
+        "ar_network_factor|mean": {
+          "gain": 0.11060940065400904,
+          "n_blocks": {
+            "6": 8,
+            "12": 4,
+            "24": 2,
+            "48": 1
+          },
+          "ci95": {
+            "6": [
+              0.01431205138095109,
+              0.17795842324228292
+            ],
+            "12": [
+              0.010632283426724181,
+              0.1736672180842227
+            ],
+            "24": [
+              0.01748962904406633,
+              0.15702609535111714
+            ],
+            "48": null
+          }
+        }
+      },
+      "n_cells": 720,
+      "n_event_hours": 48
+    }
+  },
+  "F2": {
+    "status": "not run",
+    "reason": "the SCM and the OOS models take one exogenous table shared by all entities; F2 (leave-one-out lagged mean stress) needs an entity-specific column (vein/factors.leave_one_out_mean_lag)"
+  }
+}

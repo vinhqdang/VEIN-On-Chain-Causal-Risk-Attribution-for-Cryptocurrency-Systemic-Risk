@@ -1,0 +1,3510 @@
+{
+  "generated": "2026-12-08",
+  "data_backend": "bigquery",
+  "spec": {
+    "specification": "main",
+    "own_lag": true,
+    "graph_window": "fit",
+    "topk_window": "fit",
+    "retail_mode": "aggregate"
+  },
+  "own_lag": true,
+  "graph_window": "fit",
+  "topk_window": "fit",
+  "B": 200,
+  "n_sims_boot": 500,
+  "n_sims_point": 2000,
+  "seed_point": 7,
+  "seed_boot": 20251010,
+  "seed_attr": 20251011,
+  "episodes": {
+    "oct2025": {
+      "conservation": {
+        "status": "computed",
+        "rows": 182954,
+        "aggregate_retail_volume": 825805029646.6243,
+        "split_retail_volume": 825805029646.6243,
+        "max_abs_diff_usd": 3.5762786865234375e-07,
+        "max_rel_diff": 6.614436317264538e-15,
+        "n_tx_mismatch_rows": 0,
+        "conserved": true
+      },
+      "variants": {
+        "aggregate": {
+          "n_entities": 15,
+          "n_fit_hours": 600,
+          "out_degree": {
+            "Aave": 2,
+            "Binance": 9,
+            "Bitfinex": 6,
+            "Bullish": 4,
+            "Bybit": 7,
+            "Coinbase": 7,
+            "Copper": 7,
+            "Crypto.com": 7,
+            "Ethena": 3,
+            "HTX": 6,
+            "Kraken": 8,
+            "Lido": 1,
+            "MakerSky": 2,
+            "OKX": 6,
+            "retail": 13
+          },
+          "n_event_hours": 48,
+          "n_edges": 88,
+          "zero_stress_dropped": [],
+          "retail_nodes": [
+            "retail"
+          ],
+          "retail_fit_gross_usd": {
+            "retail": 349720853767.6471
+          },
+          "exported_risk_point": {
+            "Aave": 2.8355631182817227,
+            "Binance": 25.621632571605073,
+            "Bitfinex": 32.35246085324198,
+            "Bullish": 18.46145798982148,
+            "Bybit": 16.401334039813587,
+            "Coinbase": 34.129392035303994,
+            "Copper": 5.49282089502222,
+            "Crypto.com": 29.280878787795675,
+            "Ethena": 0.7434985344745542,
+            "HTX": 8.903493885388787,
+            "Kraken": 31.08197135155377,
+            "Lido": 3.7992774989095075,
+            "MakerSky": 34.488528660613,
+            "OKX": 16.52533887837495,
+            "retail": 55.93780534167418
+          },
+          "rank_point": {
+            "retail": 1,
+            "MakerSky": 2,
+            "Coinbase": 3,
+            "Bitfinex": 4,
+            "Kraken": 5,
+            "Crypto.com": 6,
+            "Binance": 7,
+            "Bullish": 8,
+            "OKX": 9,
+            "Bybit": 10,
+            "HTX": 11,
+            "Copper": 12,
+            "Lido": 13,
+            "Aave": 14,
+            "Ethena": 15
+          },
+          "max_share_point": 0.1555286931307194,
+          "max_share_ci95": [
+            0.13107244985891833,
+            0.21215352732258455
+          ],
+          "top_channels": [
+            {
+              "i": "MakerSky",
+              "j": "retail",
+              "share": 0.1555286931307194,
+              "share_ci95": [
+                0.10794106776652065,
+                0.20542342839532046
+              ]
+            },
+            {
+              "i": "Kraken",
+              "j": "retail",
+              "share": 0.14223913650250192,
+              "share_ci95": [
+                0.06627266260483793,
+                0.1880866735623384
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "Bullish",
+              "share": 0.1409315306159419,
+              "share_ci95": [
+                0.07755003499618912,
+                0.19425306092481606
+              ]
+            },
+            {
+              "i": "Coinbase",
+              "j": "retail",
+              "share": 0.10497605571741231,
+              "share_ci95": [
+                0.051950488154221874,
+                0.13006203352512502
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "Coinbase",
+              "share": 0.09139919078193606,
+              "share_ci95": [
+                0.05692873428824476,
+                0.1409359223102266
+              ]
+            },
+            {
+              "i": "Bitfinex",
+              "j": "retail",
+              "share": 0.09060856378283015,
+              "share_ci95": [
+                0.027239937263125253,
+                0.14334431844779175
+              ]
+            },
+            {
+              "i": "Crypto.com",
+              "j": "Binance",
+              "share": 0.08770745975539256,
+              "share_ci95": [
+                0.010156714404813524,
+                0.1592686101641635
+              ]
+            },
+            {
+              "i": "MakerSky",
+              "j": "Coinbase",
+              "share": 0.08174466477627534,
+              "share_ci95": [
+                0.04753557350965854,
+                0.11997420551292669
+              ]
+            },
+            {
+              "i": "Crypto.com",
+              "j": "Bullish",
+              "share": 0.07873331776475231,
+              "share_ci95": [
+                0.011194596371678491,
+                0.13693351305532864
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "OKX",
+              "share": 0.07491845737136177,
+              "share_ci95": [
+                0.029492006853645603,
+                0.10438538798087584
+              ]
+            }
+          ]
+        },
+        "exclude": {
+          "n_entities": 14,
+          "n_fit_hours": 600,
+          "out_degree": {
+            "Aave": 1,
+            "Binance": 8,
+            "Bitfinex": 5,
+            "Bullish": 3,
+            "Bybit": 6,
+            "Coinbase": 6,
+            "Copper": 6,
+            "Crypto.com": 6,
+            "Ethena": 2,
+            "HTX": 5,
+            "Kraken": 7,
+            "Lido": 1,
+            "MakerSky": 1,
+            "OKX": 5
+          },
+          "n_event_hours": 48,
+          "n_edges": 62,
+          "zero_stress_dropped": [],
+          "retail_nodes": [],
+          "retail_fit_gross_usd": {},
+          "exported_risk_point": {
+            "Aave": 1.2424835066097266,
+            "Binance": 21.114698572610664,
+            "Bitfinex": 13.47297324428444,
+            "Bullish": 11.799419264974105,
+            "Bybit": 10.978534218283574,
+            "Coinbase": 15.78017701165983,
+            "Copper": 4.921712479021814,
+            "Crypto.com": 19.79838752304282,
+            "Ethena": 1.6465806607431048,
+            "HTX": 4.940278176460268,
+            "Kraken": 19.69874366681682,
+            "Lido": 3.755791595212365,
+            "MakerSky": 2.436448250261627,
+            "OKX": 9.197545536374431
+          },
+          "rank_point": {
+            "Binance": 1,
+            "Crypto.com": 2,
+            "Kraken": 3,
+            "Coinbase": 4,
+            "Bitfinex": 5,
+            "Bullish": 6,
+            "Bybit": 7,
+            "OKX": 8,
+            "HTX": 9,
+            "Copper": 10,
+            "Lido": 11,
+            "MakerSky": 12,
+            "Ethena": 13,
+            "Aave": 14
+          },
+          "max_share_point": 0.0758943852932654,
+          "max_share_ci95": [
+            0.0751620068686609,
+            0.14808971443349317
+          ],
+          "top_channels": [
+            {
+              "i": "Crypto.com",
+              "j": "Binance",
+              "share": 0.0758943852932654,
+              "share_ci95": [
+                -0.006964889787911413,
+                0.14808971443349317
+              ]
+            },
+            {
+              "i": "Kraken",
+              "j": "Bitfinex",
+              "share": 0.06986372856172593,
+              "share_ci95": [
+                -0.07234583664208358,
+                0.1314349689071946
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "Bybit",
+              "share": 0.06920847198470233,
+              "share_ci95": [
+                0.034361859775532376,
+                0.089914246768575
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "OKX",
+              "share": 0.06427758300157406,
+              "share_ci95": [
+                -0.004436049631926158,
+                0.11055564592583353
+              ]
+            },
+            {
+              "i": "Crypto.com",
+              "j": "Bullish",
+              "share": 0.06417961673525813,
+              "share_ci95": [
+                -0.0091124697708369,
+                0.12348625323448227
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "Bullish",
+              "share": 0.054695516491511664,
+              "share_ci95": [
+                0.023675212971058797,
+                0.09575719492110688
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "Binance",
+              "share": 0.05126062892802397,
+              "share_ci95": [
+                0.017259449028523506,
+                0.08191793178624648
+              ]
+            },
+            {
+              "i": "Bitfinex",
+              "j": "Bullish",
+              "share": 0.05029786965272286,
+              "share_ci95": [
+                0.006514220498462987,
+                0.08929851999529158
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "Bullish",
+              "share": 0.04934487523806256,
+              "share_ci95": [
+                -0.040771911379717425,
+                0.10421632264795025
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "Coinbase",
+              "share": 0.0398264135167246,
+              "share_ci95": [
+                -0.016966584034548576,
+                0.08528984258439742
+              ]
+            }
+          ]
+        },
+        "exclude_remeasured": {
+          "n_entities": 14,
+          "n_fit_hours": 600,
+          "out_degree": {
+            "Aave": 1,
+            "Binance": 8,
+            "Bitfinex": 5,
+            "Bullish": 3,
+            "Bybit": 6,
+            "Coinbase": 6,
+            "Copper": 6,
+            "Crypto.com": 6,
+            "Ethena": 2,
+            "HTX": 5,
+            "Kraken": 7,
+            "Lido": 1,
+            "MakerSky": 1,
+            "OKX": 5
+          },
+          "n_event_hours": 48,
+          "n_edges": 62,
+          "zero_stress_dropped": [],
+          "retail_nodes": [],
+          "retail_fit_gross_usd": {},
+          "exported_risk_point": {
+            "Aave": 0.3063573257059957,
+            "Binance": 36.56390645044448,
+            "Bitfinex": 0.769914901996426,
+            "Bullish": 13.165488082207279,
+            "Bybit": 6.164956727275083,
+            "Coinbase": 5.112278077303106,
+            "Copper": 8.061789129758228,
+            "Crypto.com": 6.703664322842791,
+            "Ethena": 0.004006065059360964,
+            "HTX": 0.5541826314482883,
+            "Kraken": 12.313952428085432,
+            "Lido": 0.890038192893762,
+            "MakerSky": 0.017618266009311156,
+            "OKX": 3.7671162574949904
+          },
+          "rank_point": {
+            "Binance": 1,
+            "Bullish": 2,
+            "Kraken": 3,
+            "Copper": 4,
+            "Crypto.com": 5,
+            "Bybit": 6,
+            "Coinbase": 7,
+            "OKX": 8,
+            "Lido": 9,
+            "Bitfinex": 10,
+            "HTX": 11,
+            "Aave": 12,
+            "MakerSky": 13,
+            "Ethena": 14
+          },
+          "max_share_point": 0.23695630155237474,
+          "max_share_ci95": [
+            0.19204410333595323,
+            0.5976724706857028
+          ],
+          "top_channels": [
+            {
+              "i": "Binance",
+              "j": "Kraken",
+              "share": 0.23695630155237474,
+              "share_ci95": [
+                0.13041588800593273,
+                0.35551678353235455
+              ]
+            },
+            {
+              "i": "Kraken",
+              "j": "OKX",
+              "share": 0.19787416493792953,
+              "share_ci95": [
+                -0.7717362133373147,
+                0.3062313085434086
+              ]
+            },
+            {
+              "i": "Kraken",
+              "j": "Bitfinex",
+              "share": 0.17682510903363288,
+              "share_ci95": [
+                -2.2559869240035115,
+                0.2758163383856062
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "Bybit",
+              "share": 0.1704588790051687,
+              "share_ci95": [
+                -0.03229010103480642,
+                0.24242999155572365
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "Bullish",
+              "share": 0.09806763633783888,
+              "share_ci95": [
+                0.03488956203866801,
+                0.14628307653784267
+              ]
+            },
+            {
+              "i": "Crypto.com",
+              "j": "Coinbase",
+              "share": 0.0748573661192271,
+              "share_ci95": [
+                -0.0364765683286041,
+                0.17403406916834827
+              ]
+            },
+            {
+              "i": "Crypto.com",
+              "j": "OKX",
+              "share": 0.07122595761542301,
+              "share_ci95": [
+                -0.17468066322744147,
+                0.09261780035810945
+              ]
+            },
+            {
+              "i": "Crypto.com",
+              "j": "Kraken",
+              "share": 0.059985764371955574,
+              "share_ci95": [
+                -0.045298839071524655,
+                0.14988919856488903
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "Crypto.com",
+              "share": 0.055605034930032625,
+              "share_ci95": [
+                -0.02333174484803156,
+                0.10841616221917923
+              ]
+            },
+            {
+              "i": "Crypto.com",
+              "j": "Binance",
+              "share": 0.047573628064312264,
+              "share_ci95": [
+                -0.022666449365052594,
+                0.09385826868246988
+              ]
+            }
+          ]
+        },
+        "split": {
+          "n_entities": 18,
+          "n_fit_hours": 600,
+          "out_degree": {
+            "Aave": 4,
+            "Binance": 11,
+            "Bitfinex": 8,
+            "Bullish": 6,
+            "Bybit": 9,
+            "Coinbase": 9,
+            "Copper": 8,
+            "Crypto.com": 9,
+            "Ethena": 3,
+            "HTX": 7,
+            "Kraken": 10,
+            "Lido": 1,
+            "MakerSky": 3,
+            "OKX": 8,
+            "retail_large": 14,
+            "retail_mintburn": 6,
+            "retail_named": 11,
+            "retail_small": 12
+          },
+          "n_event_hours": 48,
+          "n_edges": 139,
+          "zero_stress_dropped": [
+            "retail_other"
+          ],
+          "retail_nodes": [
+            "retail_large",
+            "retail_mintburn",
+            "retail_named",
+            "retail_small"
+          ],
+          "retail_fit_gross_usd": {
+            "retail_large": 364812608872.8565,
+            "retail_mintburn": 1616949996.23079,
+            "retail_named": 22028481678.120872,
+            "retail_small": 4062127906.5337524
+          },
+          "exported_risk_point": {
+            "Aave": 2.34951408305146,
+            "Binance": 29.335786588136095,
+            "Bitfinex": 36.09058535205057,
+            "Bullish": 14.147437897106144,
+            "Bybit": 18.17634892768432,
+            "Coinbase": 29.619545943356652,
+            "Copper": 3.5471873540182344,
+            "Crypto.com": 38.288181011641996,
+            "Ethena": 0.9693287470860561,
+            "HTX": 7.490578178907697,
+            "Kraken": 49.11329508470984,
+            "Lido": 3.7276574115000187,
+            "MakerSky": 33.82472732595498,
+            "OKX": 20.269636744419593,
+            "retail_large": 54.55733737042641,
+            "retail_mintburn": 25.234603139946994,
+            "retail_named": 41.27391366444809,
+            "retail_small": 35.271266251648456
+          },
+          "rank_point": {
+            "retail_large": 1,
+            "Kraken": 2,
+            "retail_named": 3,
+            "Crypto.com": 4,
+            "Bitfinex": 5,
+            "retail_small": 6,
+            "MakerSky": 7,
+            "Coinbase": 8,
+            "Binance": 9,
+            "retail_mintburn": 10,
+            "OKX": 11,
+            "Bybit": 12,
+            "Bullish": 13,
+            "HTX": 14,
+            "Lido": 15,
+            "Copper": 16,
+            "Aave": 17,
+            "Ethena": 18
+          },
+          "max_share_point": 0.16559013658029603,
+          "max_share_ci95": [
+            0.14704056961038403,
+            0.2702344630683428
+          ],
+          "top_channels": [
+            {
+              "i": "MakerSky",
+              "j": "retail_large",
+              "share": 0.16559013658029603,
+              "share_ci95": [
+                0.12353779110478687,
+                0.19875383577586098
+              ]
+            },
+            {
+              "i": "retail_named",
+              "j": "retail_large",
+              "share": 0.16229109444537357,
+              "share_ci95": [
+                0.059068575335624235,
+                0.25691382625905423
+              ]
+            },
+            {
+              "i": "retail_large",
+              "j": "Bullish",
+              "share": 0.14809407292749552,
+              "share_ci95": [
+                0.07795684687432326,
+                0.2137547233383744
+              ]
+            },
+            {
+              "i": "Kraken",
+              "j": "retail_large",
+              "share": 0.14307509334364904,
+              "share_ci95": [
+                0.07068377185273922,
+                0.19228502440672712
+              ]
+            },
+            {
+              "i": "retail_named",
+              "j": "Bitfinex",
+              "share": 0.11665484709936821,
+              "share_ci95": [
+                0.017721773958814354,
+                0.14986517951771558
+              ]
+            },
+            {
+              "i": "retail_small",
+              "j": "OKX",
+              "share": 0.10337966331222054,
+              "share_ci95": [
+                0.04864155916316113,
+                0.17428689446831294
+              ]
+            },
+            {
+              "i": "retail_named",
+              "j": "Aave",
+              "share": 0.10208363912995004,
+              "share_ci95": [
+                -0.07476243206506679,
+                0.26775461288081837
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "retail_named",
+              "share": 0.09874224538323702,
+              "share_ci95": [
+                0.02729167544053188,
+                0.14316451287135765
+              ]
+            },
+            {
+              "i": "Bitfinex",
+              "j": "retail_large",
+              "share": 0.09453293735041171,
+              "share_ci95": [
+                0.033193291028172846,
+                0.14801761036347644
+              ]
+            },
+            {
+              "i": "Kraken",
+              "j": "retail_small",
+              "share": 0.09259509088523628,
+              "share_ci95": [
+                0.007762007751187188,
+                0.1350057102107794
+              ]
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "exclude_vs_aggregate": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bullish",
+            "Bybit",
+            "Coinbase",
+            "Copper",
+            "Crypto.com",
+            "Ethena",
+            "HTX",
+            "Kraken",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 14,
+          "stress_panel": {
+            "hours_compared": 960,
+            "max_abs_diff": 0.0,
+            "identical": true,
+            "fit_window_corr_median": 1.0,
+            "fit_window_corr_min": 0.9999999999999999
+          },
+          "n_edges": {
+            "aggregate": 88,
+            "variant": 62
+          },
+          "spearman_point": 0.6175824175824175,
+          "spearman_boot_ci95": [
+            0.4945054945054946,
+            0.8638461538461539
+          ],
+          "top3_point": {
+            "aggregate": [
+              "MakerSky",
+              "Coinbase",
+              "Bitfinex"
+            ],
+            "variant": [
+              "Binance",
+              "Crypto.com",
+              "Kraken"
+            ],
+            "overlap": 0
+          },
+          "p_top3_aggregate": {
+            "Aave": 0.0,
+            "Binance": 0.25,
+            "Bitfinex": 0.56,
+            "Bullish": 0.01,
+            "Bybit": 0.005,
+            "Coinbase": 0.635,
+            "Copper": 0.0,
+            "Crypto.com": 0.38,
+            "Ethena": 0.0,
+            "HTX": 0.005,
+            "Kraken": 0.54,
+            "Lido": 0.0,
+            "MakerSky": 0.605,
+            "OKX": 0.01
+          },
+          "p_top3_variant": {
+            "Aave": 0.0,
+            "Binance": 0.74,
+            "Bitfinex": 0.23,
+            "Bullish": 0.04,
+            "Bybit": 0.03,
+            "Coinbase": 0.445,
+            "Copper": 0.02,
+            "Crypto.com": 0.67,
+            "Ethena": 0.01,
+            "HTX": 0.035,
+            "Kraken": 0.685,
+            "Lido": 0.035,
+            "MakerSky": 0.0,
+            "OKX": 0.06
+          },
+          "max_share": {
+            "aggregate": 0.1555286931307194,
+            "aggregate_ci95": [
+              0.13107244985891833,
+              0.21215352732258455
+            ],
+            "variant": 0.0758943852932654,
+            "variant_ci95": [
+              0.0751620068686609,
+              0.14808971443349317
+            ]
+          },
+          "changed_channels": {
+            "only_aggregate_top10": [
+              "Bitfinex->retail",
+              "Coinbase->retail",
+              "Kraken->retail",
+              "MakerSky->Coinbase",
+              "MakerSky->retail",
+              "retail->Bullish",
+              "retail->Coinbase",
+              "retail->OKX"
+            ],
+            "only_variant_top10": [
+              "Binance->Bullish",
+              "Binance->Bybit",
+              "Binance->OKX",
+              "Bitfinex->Bullish",
+              "Bybit->Binance",
+              "Bybit->Bullish",
+              "Bybit->Coinbase",
+              "Kraken->Bitfinex"
+            ],
+            "shared_top10": [
+              "Crypto.com->Binance",
+              "Crypto.com->Bullish"
+            ]
+          }
+        },
+        "aggregate_restricted_vs_exclude": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bullish",
+            "Bybit",
+            "Coinbase",
+            "Copper",
+            "Crypto.com",
+            "Ethena",
+            "HTX",
+            "Kraken",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 14,
+          "exported_restricted": {
+            "Aave": 2.047136943417641,
+            "Binance": 23.661737191204818,
+            "Bitfinex": 22.836475186404133,
+            "Bullish": 14.483071489825878,
+            "Bybit": 13.714322809790136,
+            "Coinbase": 24.337970918541227,
+            "Copper": 5.49282089502222,
+            "Crypto.com": 25.13218644770653,
+            "Ethena": 0.7434985344745542,
+            "HTX": 6.618620920379872,
+            "Kraken": 22.975044891675967,
+            "Lido": 3.7419632315569267,
+            "MakerSky": 19.524880505688525,
+            "OKX": 13.628922279219957,
+            "retail": 55.93780534167418
+          },
+          "spearman_point": 0.8813186813186813,
+          "top3_restricted": [
+            "Crypto.com",
+            "Coinbase",
+            "Binance"
+          ],
+          "top3_variant": [
+            "Binance",
+            "Crypto.com",
+            "Kraken"
+          ],
+          "top3_overlap": 2
+        },
+        "exclude_remeasured_vs_aggregate": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bullish",
+            "Bybit",
+            "Coinbase",
+            "Copper",
+            "Crypto.com",
+            "Ethena",
+            "HTX",
+            "Kraken",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 14,
+          "stress_panel": {
+            "hours_compared": 960,
+            "max_abs_diff": 7.077816681343332,
+            "identical": false,
+            "fit_window_corr_median": 0.22562533470753185,
+            "fit_window_corr_min": 0.05433169436929563
+          },
+          "n_edges": {
+            "aggregate": 88,
+            "variant": 62
+          },
+          "spearman_point": 0.2571428571428571,
+          "spearman_boot_ci95": [
+            0.054945054945054944,
+            0.6604328777384477
+          ],
+          "top3_point": {
+            "aggregate": [
+              "MakerSky",
+              "Coinbase",
+              "Bitfinex"
+            ],
+            "variant": [
+              "Binance",
+              "Bullish",
+              "Kraken"
+            ],
+            "overlap": 0
+          },
+          "p_top3_aggregate": {
+            "Aave": 0.0,
+            "Binance": 0.25,
+            "Bitfinex": 0.56,
+            "Bullish": 0.01,
+            "Bybit": 0.005,
+            "Coinbase": 0.635,
+            "Copper": 0.0,
+            "Crypto.com": 0.38,
+            "Ethena": 0.0,
+            "HTX": 0.005,
+            "Kraken": 0.54,
+            "Lido": 0.0,
+            "MakerSky": 0.605,
+            "OKX": 0.01
+          },
+          "p_top3_variant": {
+            "Aave": 0.0,
+            "Binance": 1.0,
+            "Bitfinex": 0.0,
+            "Bullish": 0.56,
+            "Bybit": 0.04,
+            "Coinbase": 0.035,
+            "Copper": 0.325,
+            "Crypto.com": 0.17,
+            "Ethena": 0.0,
+            "HTX": 0.0,
+            "Kraken": 0.79,
+            "Lido": 0.045,
+            "MakerSky": 0.0,
+            "OKX": 0.035
+          },
+          "max_share": {
+            "aggregate": 0.1555286931307194,
+            "aggregate_ci95": [
+              0.13107244985891833,
+              0.21215352732258455
+            ],
+            "variant": 0.23695630155237474,
+            "variant_ci95": [
+              0.19204410333595323,
+              0.5976724706857028
+            ]
+          },
+          "changed_channels": {
+            "only_aggregate_top10": [
+              "Bitfinex->retail",
+              "Coinbase->retail",
+              "Crypto.com->Bullish",
+              "Kraken->retail",
+              "MakerSky->Coinbase",
+              "MakerSky->retail",
+              "retail->Bullish",
+              "retail->Coinbase",
+              "retail->OKX"
+            ],
+            "only_variant_top10": [
+              "Binance->Bullish",
+              "Binance->Bybit",
+              "Binance->Crypto.com",
+              "Binance->Kraken",
+              "Crypto.com->Coinbase",
+              "Crypto.com->Kraken",
+              "Crypto.com->OKX",
+              "Kraken->Bitfinex",
+              "Kraken->OKX"
+            ],
+            "shared_top10": [
+              "Crypto.com->Binance"
+            ]
+          }
+        },
+        "aggregate_restricted_vs_exclude_remeasured": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bullish",
+            "Bybit",
+            "Coinbase",
+            "Copper",
+            "Crypto.com",
+            "Ethena",
+            "HTX",
+            "Kraken",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 14,
+          "exported_restricted": {
+            "Aave": 2.047136943417641,
+            "Binance": 23.661737191204818,
+            "Bitfinex": 22.836475186404133,
+            "Bullish": 14.483071489825878,
+            "Bybit": 13.714322809790136,
+            "Coinbase": 24.337970918541227,
+            "Copper": 5.49282089502222,
+            "Crypto.com": 25.13218644770653,
+            "Ethena": 0.7434985344745542,
+            "HTX": 6.618620920379872,
+            "Kraken": 22.975044891675967,
+            "Lido": 3.7419632315569267,
+            "MakerSky": 19.524880505688525,
+            "OKX": 13.628922279219957,
+            "retail": 55.93780534167418
+          },
+          "spearman_point": 0.5384615384615385,
+          "top3_restricted": [
+            "Crypto.com",
+            "Coinbase",
+            "Binance"
+          ],
+          "top3_variant": [
+            "Binance",
+            "Bullish",
+            "Kraken"
+          ],
+          "top3_overlap": 1
+        },
+        "split_vs_aggregate": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bullish",
+            "Bybit",
+            "Coinbase",
+            "Copper",
+            "Crypto.com",
+            "Ethena",
+            "HTX",
+            "Kraken",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 14,
+          "stress_panel": {
+            "hours_compared": 960,
+            "max_abs_diff": 0.000560005562174698,
+            "identical": false,
+            "fit_window_corr_median": 0.9999999999996461,
+            "fit_window_corr_min": 0.9999999994028128
+          },
+          "n_edges": {
+            "aggregate": 88,
+            "variant": 139
+          },
+          "spearman_point": 0.9032967032967033,
+          "spearman_boot_ci95": [
+            0.8416483516483516,
+            0.9825274725274725
+          ],
+          "top3_point": {
+            "aggregate": [
+              "MakerSky",
+              "Coinbase",
+              "Bitfinex"
+            ],
+            "variant": [
+              "Kraken",
+              "Crypto.com",
+              "Bitfinex"
+            ],
+            "overlap": 1
+          },
+          "p_top3_aggregate": {
+            "Aave": 0.0,
+            "Binance": 0.25,
+            "Bitfinex": 0.56,
+            "Bullish": 0.01,
+            "Bybit": 0.005,
+            "Coinbase": 0.635,
+            "Copper": 0.0,
+            "Crypto.com": 0.38,
+            "Ethena": 0.0,
+            "HTX": 0.005,
+            "Kraken": 0.54,
+            "Lido": 0.0,
+            "MakerSky": 0.605,
+            "OKX": 0.01
+          },
+          "p_top3_variant": {
+            "Aave": 0.0,
+            "Binance": 0.275,
+            "Bitfinex": 0.495,
+            "Bullish": 0.0,
+            "Bybit": 0.005,
+            "Coinbase": 0.34,
+            "Copper": 0.0,
+            "Crypto.com": 0.535,
+            "Ethena": 0.0,
+            "HTX": 0.0,
+            "Kraken": 0.85,
+            "Lido": 0.005,
+            "MakerSky": 0.46,
+            "OKX": 0.035
+          },
+          "max_share": {
+            "aggregate": 0.1555286931307194,
+            "aggregate_ci95": [
+              0.13107244985891833,
+              0.21215352732258455
+            ],
+            "variant": 0.16559013658029603,
+            "variant_ci95": [
+              0.14704056961038403,
+              0.2702344630683428
+            ]
+          },
+          "changed_channels": {
+            "only_aggregate_top10": [
+              "Bitfinex->retail",
+              "Coinbase->retail",
+              "Crypto.com->Binance",
+              "Crypto.com->Bullish",
+              "Kraken->retail",
+              "MakerSky->Coinbase",
+              "MakerSky->retail",
+              "retail->Bullish",
+              "retail->Coinbase",
+              "retail->OKX"
+            ],
+            "only_variant_top10": [
+              "Bitfinex->retail_large",
+              "Bybit->retail_named",
+              "Kraken->retail_large",
+              "Kraken->retail_small",
+              "MakerSky->retail_large",
+              "retail_large->Bullish",
+              "retail_named->Aave",
+              "retail_named->Bitfinex",
+              "retail_named->retail_large",
+              "retail_small->OKX"
+            ],
+            "shared_top10": []
+          }
+        },
+        "aggregate_restricted_vs_split": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bullish",
+            "Bybit",
+            "Coinbase",
+            "Copper",
+            "Crypto.com",
+            "Ethena",
+            "HTX",
+            "Kraken",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 14,
+          "exported_restricted": {
+            "Aave": 2.047136943417641,
+            "Binance": 23.661737191204818,
+            "Bitfinex": 22.836475186404133,
+            "Bullish": 14.483071489825878,
+            "Bybit": 13.714322809790136,
+            "Coinbase": 24.337970918541227,
+            "Copper": 5.49282089502222,
+            "Crypto.com": 25.13218644770653,
+            "Ethena": 0.7434985344745542,
+            "HTX": 6.618620920379872,
+            "Kraken": 22.975044891675967,
+            "Lido": 3.7419632315569267,
+            "MakerSky": 19.524880505688525,
+            "OKX": 13.628922279219957,
+            "retail": 55.93780534167418
+          },
+          "spearman_point": 0.8989010989010989,
+          "top3_restricted": [
+            "Crypto.com",
+            "Coinbase",
+            "Binance"
+          ],
+          "top3_variant": [
+            "Kraken",
+            "Crypto.com",
+            "Bitfinex"
+          ],
+          "top3_overlap": 1
+        }
+      },
+      "out_degree_correlation": {
+        "aggregate": {
+          "all_nodes": 0.4905429361584376,
+          "common_named": 0.3710018297021696
+        },
+        "exclude": {
+          "all_nodes": 0.8207949364542305,
+          "common_named": 0.8207949364542305
+        },
+        "exclude_remeasured": {
+          "all_nodes": 0.74678883562639,
+          "common_named": 0.74678883562639
+        },
+        "split": {
+          "all_nodes": 0.7151128447491614,
+          "common_named": 0.6060235754416089
+        }
+      }
+    },
+    "ftx": {
+      "conservation": {
+        "status": "computed",
+        "rows": 174135,
+        "aggregate_retail_volume": 276078105469.1926,
+        "split_retail_volume": 276078105469.1926,
+        "max_abs_diff_usd": 2.384185791015625e-07,
+        "max_rel_diff": 1.0006920246071496e-15,
+        "n_tx_mismatch_rows": 0,
+        "conserved": true
+      },
+      "variants": {
+        "aggregate": {
+          "n_entities": 14,
+          "n_fit_hours": 912,
+          "out_degree": {
+            "Aave": 2,
+            "Binance": 9,
+            "Bitfinex": 6,
+            "Coinbase": 6,
+            "Crypto.com": 5,
+            "FTX": 8,
+            "FalconX": 2,
+            "HTX": 5,
+            "Kraken": 6,
+            "KuCoin": 6,
+            "Lido": 1,
+            "MakerSky": 2,
+            "OKX": 4,
+            "retail": 12
+          },
+          "n_event_hours": 96,
+          "n_edges": 74,
+          "zero_stress_dropped": [
+            "Ethena"
+          ],
+          "retail_nodes": [
+            "retail"
+          ],
+          "retail_fit_gross_usd": {
+            "retail": 112688963715.63474
+          },
+          "exported_risk_point": {
+            "Aave": 16.09762550658179,
+            "Binance": 55.137145077445346,
+            "Bitfinex": 2.501423634441146,
+            "Coinbase": 38.968871630416174,
+            "Crypto.com": 6.445428247016938,
+            "FTX": 90.50858142483894,
+            "FalconX": 4.557855959340586,
+            "HTX": 4.884043267815034,
+            "Kraken": 15.953460182388824,
+            "KuCoin": 41.68111342261582,
+            "Lido": 0.0,
+            "MakerSky": 3.497581550581671,
+            "OKX": 23.22885732960767,
+            "retail": 102.40571005436885
+          },
+          "rank_point": {
+            "retail": 1,
+            "FTX": 2,
+            "Binance": 3,
+            "KuCoin": 4,
+            "Coinbase": 5,
+            "OKX": 6,
+            "Aave": 7,
+            "Kraken": 8,
+            "Crypto.com": 9,
+            "HTX": 10,
+            "FalconX": 11,
+            "MakerSky": 12,
+            "Bitfinex": 13,
+            "Lido": 14
+          },
+          "max_share_point": 0.11659085172266803,
+          "max_share_ci95": [
+            0.10833815537163534,
+            0.16639865999489428
+          ],
+          "top_channels": [
+            {
+              "i": "retail",
+              "j": "Coinbase",
+              "share": 0.11659085172266803,
+              "share_ci95": [
+                0.0499468300148924,
+                0.16025466662543492
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "Kraken",
+              "share": 0.11337900821230673,
+              "share_ci95": [
+                0.059644345439743444,
+                0.15505752180792698
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "Bitfinex",
+              "share": 0.09980416405165289,
+              "share_ci95": [
+                -0.014119242554722624,
+                0.15502837954033108
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "Kraken",
+              "share": 0.09110015753172587,
+              "share_ci95": [
+                0.04233879845057953,
+                0.1399798377913853
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "Aave",
+              "share": 0.08798989881351625,
+              "share_ci95": [
+                0.03197141887347776,
+                0.14101371335161733
+              ]
+            },
+            {
+              "i": "Coinbase",
+              "j": "retail",
+              "share": 0.08006844723380031,
+              "share_ci95": [
+                0.03479887992852394,
+                0.1118455323021427
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "FTX",
+              "share": 0.07501423884498737,
+              "share_ci95": [
+                0.04088923597807003,
+                0.10789067562371484
+              ]
+            },
+            {
+              "i": "Aave",
+              "j": "Binance",
+              "share": 0.07130402039192736,
+              "share_ci95": [
+                0.0061317646018592764,
+                0.11791706370798088
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "HTX",
+              "share": 0.06880984175640499,
+              "share_ci95": [
+                0.007231812552508223,
+                0.1367450337363466
+              ]
+            },
+            {
+              "i": "KuCoin",
+              "j": "Binance",
+              "share": 0.0685305870706512,
+              "share_ci95": [
+                0.008387275488064137,
+                0.12210735152257218
+              ]
+            }
+          ]
+        },
+        "exclude": {
+          "n_entities": 13,
+          "n_fit_hours": 912,
+          "out_degree": {
+            "Aave": 1,
+            "Binance": 8,
+            "Bitfinex": 5,
+            "Coinbase": 5,
+            "Crypto.com": 4,
+            "FTX": 7,
+            "FalconX": 1,
+            "HTX": 4,
+            "Kraken": 5,
+            "KuCoin": 5,
+            "Lido": 1,
+            "MakerSky": 1,
+            "OKX": 3
+          },
+          "n_event_hours": 96,
+          "n_edges": 50,
+          "zero_stress_dropped": [
+            "Ethena"
+          ],
+          "retail_nodes": [],
+          "retail_fit_gross_usd": {},
+          "exported_risk_point": {
+            "Aave": 7.419149327951509,
+            "Binance": 32.435607410575656,
+            "Bitfinex": 1.0294360047515703,
+            "Coinbase": 8.102800684651026,
+            "Crypto.com": 1.5702146350909523,
+            "FTX": 51.117708492591895,
+            "FalconX": 1.4311152231738333,
+            "HTX": 4.953712085321516,
+            "Kraken": 13.237061877673813,
+            "KuCoin": 24.446197116050403,
+            "Lido": 0.0,
+            "MakerSky": 2.8685828426101487,
+            "OKX": 5.781718409571976
+          },
+          "rank_point": {
+            "FTX": 1,
+            "Binance": 2,
+            "KuCoin": 3,
+            "Kraken": 4,
+            "Coinbase": 5,
+            "Aave": 6,
+            "OKX": 7,
+            "HTX": 8,
+            "MakerSky": 9,
+            "Crypto.com": 10,
+            "FalconX": 11,
+            "Bitfinex": 12,
+            "Lido": 13
+          },
+          "max_share_point": 0.08399647800149557,
+          "max_share_ci95": [
+            0.06330661351999484,
+            0.13817729148897628
+          ],
+          "top_channels": [
+            {
+              "i": "Binance",
+              "j": "Kraken",
+              "share": 0.08399647800149557,
+              "share_ci95": [
+                0.03937879418949035,
+                0.12840687863923408
+              ]
+            },
+            {
+              "i": "Aave",
+              "j": "Binance",
+              "share": 0.06782764960589469,
+              "share_ci95": [
+                0.0028240346313429723,
+                0.11524342515279987
+              ]
+            },
+            {
+              "i": "KuCoin",
+              "j": "Binance",
+              "share": 0.064924943045497,
+              "share_ci95": [
+                0.006543674968629745,
+                0.12297641902975673
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "HTX",
+              "share": 0.061368838270583294,
+              "share_ci95": [
+                -0.003899430738344852,
+                0.13601863271850462
+              ]
+            },
+            {
+              "i": "Kraken",
+              "j": "Bitfinex",
+              "share": 0.04519921904955842,
+              "share_ci95": [
+                -0.05450804187206989,
+                0.11299311915946285
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "Coinbase",
+              "share": 0.045139682475884034,
+              "share_ci95": [
+                0.005733477306586333,
+                0.08357215771561874
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "Bitfinex",
+              "share": 0.0400298947421161,
+              "share_ci95": [
+                -0.09823089704251518,
+                0.10210333458521104
+              ]
+            },
+            {
+              "i": "MakerSky",
+              "j": "Coinbase",
+              "share": 0.030164953602032366,
+              "share_ci95": [
+                -0.06444041945690653,
+                0.0909404980595949
+              ]
+            },
+            {
+              "i": "KuCoin",
+              "j": "Kraken",
+              "share": 0.02976189445932875,
+              "share_ci95": [
+                0.002506418186725281,
+                0.047837136923824915
+              ]
+            },
+            {
+              "i": "Kraken",
+              "j": "FTX",
+              "share": 0.029736542145872753,
+              "share_ci95": [
+                0.00939684094153636,
+                0.052340527830913544
+              ]
+            }
+          ]
+        },
+        "exclude_remeasured": {
+          "n_entities": 13,
+          "n_fit_hours": 912,
+          "out_degree": {
+            "Aave": 1,
+            "Binance": 8,
+            "Bitfinex": 5,
+            "Coinbase": 5,
+            "Crypto.com": 4,
+            "FTX": 7,
+            "FalconX": 1,
+            "HTX": 4,
+            "Kraken": 5,
+            "KuCoin": 5,
+            "Lido": 1,
+            "MakerSky": 1,
+            "OKX": 3
+          },
+          "n_event_hours": 96,
+          "n_edges": 50,
+          "zero_stress_dropped": [
+            "Ethena"
+          ],
+          "retail_nodes": [],
+          "retail_fit_gross_usd": {},
+          "exported_risk_point": {
+            "Aave": 0.049657827596250925,
+            "Binance": 0.6351406355992637,
+            "Bitfinex": 0.7565160715650414,
+            "Coinbase": 2.2739304867432963,
+            "Crypto.com": 0.011473489144446347,
+            "FTX": 3.481804431263532,
+            "FalconX": 0.0059989443486436755,
+            "HTX": 0.7225418077860262,
+            "Kraken": 0.85012261048767,
+            "KuCoin": 9.591059743366413,
+            "Lido": 0.0021578711665526384,
+            "MakerSky": 0.011054183711365795,
+            "OKX": 0.37694917633071157
+          },
+          "rank_point": {
+            "KuCoin": 1,
+            "FTX": 2,
+            "Coinbase": 3,
+            "Kraken": 4,
+            "Bitfinex": 5,
+            "HTX": 6,
+            "Binance": 7,
+            "OKX": 8,
+            "Aave": 9,
+            "Crypto.com": 10,
+            "MakerSky": 11,
+            "FalconX": 12,
+            "Lido": 13
+          },
+          "max_share_point": 0.05778538186583285,
+          "max_share_ci95": [
+            0.02768789876395467,
+            0.09118232048300158
+          ],
+          "top_channels": [
+            {
+              "i": "Bitfinex",
+              "j": "FTX",
+              "share": 0.05778538186583285,
+              "share_ci95": [
+                -0.04047009757065039,
+                0.08003061484534654
+              ]
+            },
+            {
+              "i": "OKX",
+              "j": "Binance",
+              "share": 0.03366258893703605,
+              "share_ci95": [
+                -0.02605620395571051,
+                0.09075886679034131
+              ]
+            },
+            {
+              "i": "HTX",
+              "j": "Binance",
+              "share": 0.022194525118842172,
+              "share_ci95": [
+                -0.02142599394015294,
+                0.03894480576420107
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "OKX",
+              "share": 0.020841962594249086,
+              "share_ci95": [
+                -0.026641409210141014,
+                0.06533881456101857
+              ]
+            },
+            {
+              "i": "KuCoin",
+              "j": "Binance",
+              "share": 0.019178978963365477,
+              "share_ci95": [
+                -0.037021232863160995,
+                0.04693206886078363
+              ]
+            },
+            {
+              "i": "OKX",
+              "j": "Crypto.com",
+              "share": 0.005955418668690454,
+              "share_ci95": [
+                -0.005542403170419125,
+                0.01876722082204944
+              ]
+            },
+            {
+              "i": "FTX",
+              "j": "KuCoin",
+              "share": 0.005847189515508358,
+              "share_ci95": [
+                -0.00010192403830047475,
+                0.012332626331335863
+              ]
+            },
+            {
+              "i": "Kraken",
+              "j": "Coinbase",
+              "share": 0.005053711926687515,
+              "share_ci95": [
+                -0.024762001222981785,
+                0.004666993309256559
+              ]
+            },
+            {
+              "i": "FTX",
+              "j": "HTX",
+              "share": 0.003399907302792166,
+              "share_ci95": [
+                -0.004077421146231351,
+                0.006361909070546602
+              ]
+            },
+            {
+              "i": "KuCoin",
+              "j": "Kraken",
+              "share": 0.0033882665760919055,
+              "share_ci95": [
+                -0.04714666428415217,
+                0.01603587211013227
+              ]
+            }
+          ]
+        },
+        "split": {
+          "n_entities": 16,
+          "n_fit_hours": 912,
+          "out_degree": {
+            "Aave": 3,
+            "Binance": 11,
+            "Bitfinex": 8,
+            "Coinbase": 8,
+            "Crypto.com": 6,
+            "FTX": 10,
+            "FalconX": 3,
+            "HTX": 6,
+            "Kraken": 8,
+            "KuCoin": 8,
+            "Lido": 1,
+            "MakerSky": 3,
+            "OKX": 6,
+            "retail_large": 13,
+            "retail_named": 11,
+            "retail_small": 13
+          },
+          "n_event_hours": 96,
+          "n_edges": 118,
+          "zero_stress_dropped": [
+            "Ethena",
+            "retail_other"
+          ],
+          "retail_nodes": [
+            "retail_large",
+            "retail_named",
+            "retail_small"
+          ],
+          "retail_fit_gross_usd": {
+            "retail_large": 114197398621.0969,
+            "retail_named": 5122839358.2204685,
+            "retail_small": 3107669195.7440915
+          },
+          "exported_risk_point": {
+            "Aave": 18.239918200553745,
+            "Binance": 71.98593262860582,
+            "Bitfinex": 4.72718432099294,
+            "Coinbase": 49.9851513358146,
+            "Crypto.com": 13.642340147934508,
+            "FTX": 122.14245350281706,
+            "FalconX": 6.847780114950076,
+            "HTX": 2.7318480805598675,
+            "Kraken": 28.22499122709346,
+            "KuCoin": 55.38991824475939,
+            "Lido": 0.0,
+            "MakerSky": 11.362704173928837,
+            "OKX": 38.10937556399181,
+            "retail_large": 105.69266816468357,
+            "retail_named": 36.831736387784034,
+            "retail_small": 50.70175518611062
+          },
+          "rank_point": {
+            "FTX": 1,
+            "retail_large": 2,
+            "Binance": 3,
+            "KuCoin": 4,
+            "retail_small": 5,
+            "Coinbase": 6,
+            "OKX": 7,
+            "retail_named": 8,
+            "Kraken": 9,
+            "Aave": 10,
+            "Crypto.com": 11,
+            "MakerSky": 12,
+            "FalconX": 13,
+            "Bitfinex": 14,
+            "HTX": 15,
+            "Lido": 16
+          },
+          "max_share_point": 0.10438337648523023,
+          "max_share_ci95": [
+            0.10146454429118812,
+            0.16430105165782716
+          ],
+          "top_channels": [
+            {
+              "i": "retail_small",
+              "j": "retail_named",
+              "share": 0.10438337648523023,
+              "share_ci95": [
+                0.049620662914995436,
+                0.16223336576101502
+              ]
+            },
+            {
+              "i": "retail_small",
+              "j": "Kraken",
+              "share": 0.10199760093147742,
+              "share_ci95": [
+                0.04019967596442155,
+                0.14448127882988848
+              ]
+            },
+            {
+              "i": "retail_large",
+              "j": "Aave",
+              "share": 0.08862158227106572,
+              "share_ci95": [
+                0.0384173264808313,
+                0.14122283642628622
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "retail_small",
+              "share": 0.08552925351706418,
+              "share_ci95": [
+                0.027151705710674198,
+                0.13870515045540865
+              ]
+            },
+            {
+              "i": "retail_small",
+              "j": "Binance",
+              "share": 0.07841453781696732,
+              "share_ci95": [
+                0.02319222475659867,
+                0.13982393709285465
+              ]
+            },
+            {
+              "i": "retail_large",
+              "j": "Coinbase",
+              "share": 0.07580959658517197,
+              "share_ci95": [
+                0.037825126606166944,
+                0.10627810665475067
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "Kraken",
+              "share": 0.07473442370764491,
+              "share_ci95": [
+                0.019959610507003716,
+                0.1200772359695508
+              ]
+            },
+            {
+              "i": "retail_large",
+              "j": "Bitfinex",
+              "share": 0.07451250383496322,
+              "share_ci95": [
+                -0.022927791070269266,
+                0.12185282520081905
+              ]
+            },
+            {
+              "i": "retail_large",
+              "j": "Kraken",
+              "share": 0.07439099337177928,
+              "share_ci95": [
+                0.009521663518163486,
+                0.12455879652875114
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "retail_named",
+              "share": 0.0689092853554475,
+              "share_ci95": [
+                0.021324098803686752,
+                0.11578962021769341
+              ]
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "exclude_vs_aggregate": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Coinbase",
+            "Crypto.com",
+            "FTX",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "stress_panel": {
+            "hours_compared": 1104,
+            "max_abs_diff": 0.0,
+            "identical": true,
+            "fit_window_corr_median": 0.9999999999999999,
+            "fit_window_corr_min": 0.9999999999999998
+          },
+          "n_edges": {
+            "aggregate": 74,
+            "variant": 50
+          },
+          "spearman_point": 0.9340659340659341,
+          "spearman_boot_ci95": [
+            0.713243574607211,
+            0.9725274725274725
+          ],
+          "top3_point": {
+            "aggregate": [
+              "FTX",
+              "Binance",
+              "KuCoin"
+            ],
+            "variant": [
+              "FTX",
+              "Binance",
+              "KuCoin"
+            ],
+            "overlap": 3
+          },
+          "p_top3_aggregate": {
+            "Aave": 0.02,
+            "Binance": 0.87,
+            "Bitfinex": 0.0,
+            "Coinbase": 0.415,
+            "Crypto.com": 0.0,
+            "FTX": 1.0,
+            "FalconX": 0.0,
+            "HTX": 0.0,
+            "Kraken": 0.045,
+            "KuCoin": 0.63,
+            "Lido": 0.0,
+            "MakerSky": 0.0,
+            "OKX": 0.02
+          },
+          "p_top3_variant": {
+            "Aave": 0.01,
+            "Binance": 0.955,
+            "Bitfinex": 0.0,
+            "Coinbase": 0.06,
+            "Crypto.com": 0.0,
+            "FTX": 1.0,
+            "FalconX": 0.0,
+            "HTX": 0.005,
+            "Kraken": 0.195,
+            "KuCoin": 0.76,
+            "Lido": 0.0,
+            "MakerSky": 0.005,
+            "OKX": 0.01
+          },
+          "max_share": {
+            "aggregate": 0.11659085172266803,
+            "aggregate_ci95": [
+              0.10833815537163534,
+              0.16639865999489428
+            ],
+            "variant": 0.08399647800149557,
+            "variant_ci95": [
+              0.06330661351999484,
+              0.13817729148897628
+            ]
+          },
+          "changed_channels": {
+            "only_aggregate_top10": [
+              "Coinbase->retail",
+              "retail->Aave",
+              "retail->Bitfinex",
+              "retail->Coinbase",
+              "retail->FTX",
+              "retail->Kraken"
+            ],
+            "only_variant_top10": [
+              "Binance->Bitfinex",
+              "Binance->Coinbase",
+              "Kraken->Bitfinex",
+              "Kraken->FTX",
+              "KuCoin->Kraken",
+              "MakerSky->Coinbase"
+            ],
+            "shared_top10": [
+              "Aave->Binance",
+              "Binance->HTX",
+              "Binance->Kraken",
+              "KuCoin->Binance"
+            ]
+          }
+        },
+        "aggregate_restricted_vs_exclude": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Coinbase",
+            "Crypto.com",
+            "FTX",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "exported_restricted": {
+            "Aave": 10.853443037617861,
+            "Binance": 44.80949657568961,
+            "Bitfinex": 1.6421077845054484,
+            "Coinbase": 20.656380371668888,
+            "Crypto.com": 3.2082540638784884,
+            "FTX": 73.24335042737762,
+            "FalconX": 2.8686951397699403,
+            "HTX": 4.710525545231267,
+            "Kraken": 14.139710305386558,
+            "KuCoin": 33.20145758322077,
+            "Lido": 0.0,
+            "MakerSky": 3.497581550581671,
+            "OKX": 13.519561021014141,
+            "retail": 102.40571005436885
+          },
+          "spearman_point": 0.989010989010989,
+          "top3_restricted": [
+            "FTX",
+            "Binance",
+            "KuCoin"
+          ],
+          "top3_variant": [
+            "FTX",
+            "Binance",
+            "KuCoin"
+          ],
+          "top3_overlap": 3
+        },
+        "exclude_remeasured_vs_aggregate": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Coinbase",
+            "Crypto.com",
+            "FTX",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "stress_panel": {
+            "hours_compared": 1104,
+            "max_abs_diff": 9.14338507219203,
+            "identical": false,
+            "fit_window_corr_median": 0.2497626915769246,
+            "fit_window_corr_min": 0.07036793757726231
+          },
+          "n_edges": {
+            "aggregate": 74,
+            "variant": 50
+          },
+          "spearman_point": 0.6593406593406593,
+          "spearman_boot_ci95": [
+            0.24162087912087912,
+            0.8406593406593407
+          ],
+          "top3_point": {
+            "aggregate": [
+              "FTX",
+              "Binance",
+              "KuCoin"
+            ],
+            "variant": [
+              "KuCoin",
+              "FTX",
+              "Coinbase"
+            ],
+            "overlap": 2
+          },
+          "p_top3_aggregate": {
+            "Aave": 0.02,
+            "Binance": 0.87,
+            "Bitfinex": 0.0,
+            "Coinbase": 0.415,
+            "Crypto.com": 0.0,
+            "FTX": 1.0,
+            "FalconX": 0.0,
+            "HTX": 0.0,
+            "Kraken": 0.045,
+            "KuCoin": 0.63,
+            "Lido": 0.0,
+            "MakerSky": 0.0,
+            "OKX": 0.02
+          },
+          "p_top3_variant": {
+            "Aave": 0.02,
+            "Binance": 0.035,
+            "Bitfinex": 0.015,
+            "Coinbase": 0.74,
+            "Crypto.com": 0.0,
+            "FTX": 0.9,
+            "FalconX": 0.0,
+            "HTX": 0.045,
+            "Kraken": 0.1,
+            "KuCoin": 0.99,
+            "Lido": 0.095,
+            "MakerSky": 0.055,
+            "OKX": 0.005
+          },
+          "max_share": {
+            "aggregate": 0.11659085172266803,
+            "aggregate_ci95": [
+              0.10833815537163534,
+              0.16639865999489428
+            ],
+            "variant": 0.05778538186583285,
+            "variant_ci95": [
+              0.02768789876395467,
+              0.09118232048300158
+            ]
+          },
+          "changed_channels": {
+            "only_aggregate_top10": [
+              "Aave->Binance",
+              "Binance->HTX",
+              "Binance->Kraken",
+              "Coinbase->retail",
+              "retail->Aave",
+              "retail->Bitfinex",
+              "retail->Coinbase",
+              "retail->FTX",
+              "retail->Kraken"
+            ],
+            "only_variant_top10": [
+              "Binance->OKX",
+              "Bitfinex->FTX",
+              "FTX->HTX",
+              "FTX->KuCoin",
+              "HTX->Binance",
+              "Kraken->Coinbase",
+              "KuCoin->Kraken",
+              "OKX->Binance",
+              "OKX->Crypto.com"
+            ],
+            "shared_top10": [
+              "KuCoin->Binance"
+            ]
+          }
+        },
+        "aggregate_restricted_vs_exclude_remeasured": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Coinbase",
+            "Crypto.com",
+            "FTX",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "exported_restricted": {
+            "Aave": 10.853443037617861,
+            "Binance": 44.80949657568961,
+            "Bitfinex": 1.6421077845054484,
+            "Coinbase": 20.656380371668888,
+            "Crypto.com": 3.2082540638784884,
+            "FTX": 73.24335042737762,
+            "FalconX": 2.8686951397699403,
+            "HTX": 4.710525545231267,
+            "Kraken": 14.139710305386558,
+            "KuCoin": 33.20145758322077,
+            "Lido": 0.0,
+            "MakerSky": 3.497581550581671,
+            "OKX": 13.519561021014141,
+            "retail": 102.40571005436885
+          },
+          "spearman_point": 0.7307692307692307,
+          "top3_restricted": [
+            "FTX",
+            "Binance",
+            "KuCoin"
+          ],
+          "top3_variant": [
+            "KuCoin",
+            "FTX",
+            "Coinbase"
+          ],
+          "top3_overlap": 2
+        },
+        "split_vs_aggregate": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Coinbase",
+            "Crypto.com",
+            "FTX",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "stress_panel": {
+            "hours_compared": 1104,
+            "max_abs_diff": 0.007569526630600176,
+            "identical": false,
+            "fit_window_corr_median": 0.9999999998407277,
+            "fit_window_corr_min": 0.9999998287524732
+          },
+          "n_edges": {
+            "aggregate": 74,
+            "variant": 118
+          },
+          "spearman_point": 0.9560439560439561,
+          "spearman_boot_ci95": [
+            0.8241354095109708,
+            0.9889665104719553
+          ],
+          "top3_point": {
+            "aggregate": [
+              "FTX",
+              "Binance",
+              "KuCoin"
+            ],
+            "variant": [
+              "FTX",
+              "Binance",
+              "KuCoin"
+            ],
+            "overlap": 3
+          },
+          "p_top3_aggregate": {
+            "Aave": 0.02,
+            "Binance": 0.87,
+            "Bitfinex": 0.0,
+            "Coinbase": 0.415,
+            "Crypto.com": 0.0,
+            "FTX": 1.0,
+            "FalconX": 0.0,
+            "HTX": 0.0,
+            "Kraken": 0.045,
+            "KuCoin": 0.63,
+            "Lido": 0.0,
+            "MakerSky": 0.0,
+            "OKX": 0.02
+          },
+          "p_top3_variant": {
+            "Aave": 0.0,
+            "Binance": 0.855,
+            "Bitfinex": 0.005,
+            "Coinbase": 0.35,
+            "Crypto.com": 0.0,
+            "FTX": 0.995,
+            "FalconX": 0.0,
+            "HTX": 0.0,
+            "Kraken": 0.085,
+            "KuCoin": 0.635,
+            "Lido": 0.0,
+            "MakerSky": 0.0,
+            "OKX": 0.075
+          },
+          "max_share": {
+            "aggregate": 0.11659085172266803,
+            "aggregate_ci95": [
+              0.10833815537163534,
+              0.16639865999489428
+            ],
+            "variant": 0.10438337648523023,
+            "variant_ci95": [
+              0.10146454429118812,
+              0.16430105165782716
+            ]
+          },
+          "changed_channels": {
+            "only_aggregate_top10": [
+              "Aave->Binance",
+              "Binance->HTX",
+              "Coinbase->retail",
+              "KuCoin->Binance",
+              "retail->Aave",
+              "retail->Bitfinex",
+              "retail->Coinbase",
+              "retail->FTX",
+              "retail->Kraken"
+            ],
+            "only_variant_top10": [
+              "Binance->retail_named",
+              "Binance->retail_small",
+              "retail_large->Aave",
+              "retail_large->Bitfinex",
+              "retail_large->Coinbase",
+              "retail_large->Kraken",
+              "retail_small->Binance",
+              "retail_small->Kraken",
+              "retail_small->retail_named"
+            ],
+            "shared_top10": [
+              "Binance->Kraken"
+            ]
+          }
+        },
+        "aggregate_restricted_vs_split": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Coinbase",
+            "Crypto.com",
+            "FTX",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "exported_restricted": {
+            "Aave": 10.853443037617861,
+            "Binance": 44.80949657568961,
+            "Bitfinex": 1.6421077845054484,
+            "Coinbase": 20.656380371668888,
+            "Crypto.com": 3.2082540638784884,
+            "FTX": 73.24335042737762,
+            "FalconX": 2.8686951397699403,
+            "HTX": 4.710525545231267,
+            "Kraken": 14.139710305386558,
+            "KuCoin": 33.20145758322077,
+            "Lido": 0.0,
+            "MakerSky": 3.497581550581671,
+            "OKX": 13.519561021014141,
+            "retail": 102.40571005436885
+          },
+          "spearman_point": 0.9340659340659341,
+          "top3_restricted": [
+            "FTX",
+            "Binance",
+            "KuCoin"
+          ],
+          "top3_variant": [
+            "FTX",
+            "Binance",
+            "KuCoin"
+          ],
+          "top3_overlap": 3
+        }
+      },
+      "out_degree_correlation": {
+        "aggregate": {
+          "all_nodes": 0.7509434625296927,
+          "common_named": 0.6873891599191423
+        },
+        "exclude": {
+          "all_nodes": 0.6877150391976056,
+          "common_named": 0.6877150391976056
+        },
+        "exclude_remeasured": {
+          "all_nodes": 0.8037492639181891,
+          "common_named": 0.8037492639181891
+        },
+        "split": {
+          "all_nodes": 0.7597861247987621,
+          "common_named": 0.7326298454906925
+        }
+      }
+    },
+    "svb": {
+      "conservation": {
+        "status": "computed",
+        "rows": 172521,
+        "aggregate_retail_volume": 332393304369.5012,
+        "split_retail_volume": 332393304369.5012,
+        "max_abs_diff_usd": 3.5762786865234375e-07,
+        "max_rel_diff": 7.857468187229066e-16,
+        "n_tx_mismatch_rows": 0,
+        "conserved": true
+      },
+      "variants": {
+        "aggregate": {
+          "n_entities": 14,
+          "n_fit_hours": 888,
+          "out_degree": {
+            "Aave": 1,
+            "Binance": 10,
+            "Bitfinex": 7,
+            "Bybit": 6,
+            "Coinbase": 6,
+            "Crypto.com": 4,
+            "FalconX": 3,
+            "HTX": 6,
+            "Kraken": 7,
+            "KuCoin": 7,
+            "Lido": 1,
+            "MakerSky": 1,
+            "OKX": 8,
+            "retail": 12
+          },
+          "n_event_hours": 96,
+          "n_edges": 79,
+          "zero_stress_dropped": [
+            "Ethena"
+          ],
+          "retail_nodes": [
+            "retail"
+          ],
+          "retail_fit_gross_usd": {
+            "retail": 143357467160.30353
+          },
+          "exported_risk_point": {
+            "Aave": 0.0,
+            "Binance": 67.52418022658428,
+            "Bitfinex": 11.89995153769485,
+            "Bybit": 32.769549714709186,
+            "Coinbase": 50.25494914372673,
+            "Crypto.com": 27.21269218541336,
+            "FalconX": 20.552987461495682,
+            "HTX": 19.022312999172613,
+            "Kraken": 21.645169570456712,
+            "KuCoin": 24.905053965337846,
+            "Lido": 19.50208191459437,
+            "MakerSky": 7.544788617721746,
+            "OKX": 44.262690922164715,
+            "retail": 113.88584419300011
+          },
+          "rank_point": {
+            "retail": 1,
+            "Binance": 2,
+            "Coinbase": 3,
+            "OKX": 4,
+            "Bybit": 5,
+            "Crypto.com": 6,
+            "KuCoin": 7,
+            "Kraken": 8,
+            "FalconX": 9,
+            "Lido": 10,
+            "HTX": 11,
+            "Bitfinex": 12,
+            "MakerSky": 13,
+            "Aave": 14
+          },
+          "max_share_point": 0.1347518447884044,
+          "max_share_ci95": [
+            0.10993788486696714,
+            0.21116650273864274
+          ],
+          "top_channels": [
+            {
+              "i": "Coinbase",
+              "j": "retail",
+              "share": 0.1347518447884044,
+              "share_ci95": [
+                0.06327643050698568,
+                0.18540244652959398
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "HTX",
+              "share": 0.12209430509335155,
+              "share_ci95": [
+                0.05322476707574364,
+                0.17021778436096835
+              ]
+            },
+            {
+              "i": "OKX",
+              "j": "Bybit",
+              "share": 0.0899311102471729,
+              "share_ci95": [
+                0.046899150852360585,
+                0.12725380127726132
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "OKX",
+              "share": 0.08875543249660742,
+              "share_ci95": [
+                0.03341493315341012,
+                0.1353275662530139
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "retail",
+              "share": 0.07939742796949432,
+              "share_ci95": [
+                0.02407022418903773,
+                0.13431120950226627
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "KuCoin",
+              "share": 0.07862185779541786,
+              "share_ci95": [
+                0.034735159412935646,
+                0.1264430164060104
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "Binance",
+              "share": 0.06857601210100896,
+              "share_ci95": [
+                0.0007420537879132086,
+                0.12223330433159585
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "Kraken",
+              "share": 0.0684444636424083,
+              "share_ci95": [
+                0.028714623418157212,
+                0.1218833684134645
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "HTX",
+              "share": 0.06815290700886692,
+              "share_ci95": [
+                0.011786720127683493,
+                0.12115072721354864
+              ]
+            },
+            {
+              "i": "retail",
+              "j": "Coinbase",
+              "share": 0.06802419318579071,
+              "share_ci95": [
+                0.0501682654599387,
+                0.08473299120239274
+              ]
+            }
+          ]
+        },
+        "exclude": {
+          "n_entities": 13,
+          "n_fit_hours": 888,
+          "out_degree": {
+            "Aave": 0,
+            "Binance": 9,
+            "Bitfinex": 6,
+            "Bybit": 5,
+            "Coinbase": 5,
+            "Crypto.com": 3,
+            "FalconX": 2,
+            "HTX": 5,
+            "Kraken": 6,
+            "KuCoin": 6,
+            "Lido": 1,
+            "MakerSky": 0,
+            "OKX": 7
+          },
+          "n_event_hours": 96,
+          "n_edges": 55,
+          "zero_stress_dropped": [
+            "Ethena"
+          ],
+          "retail_nodes": [],
+          "retail_fit_gross_usd": {},
+          "exported_risk_point": {
+            "Aave": 0.0,
+            "Binance": 39.63587252323006,
+            "Bitfinex": 4.677906538711426,
+            "Bybit": 33.66856387683703,
+            "Coinbase": 8.036540878271765,
+            "Crypto.com": 21.57379186025099,
+            "FalconX": 11.390171270642277,
+            "HTX": 13.868965877300766,
+            "Kraken": 19.885130197237714,
+            "KuCoin": 18.15619117940637,
+            "Lido": 20.19854139422265,
+            "MakerSky": 0.0,
+            "OKX": 40.65097264778335
+          },
+          "rank_point": {
+            "OKX": 1,
+            "Binance": 2,
+            "Bybit": 3,
+            "Crypto.com": 4,
+            "Lido": 5,
+            "Kraken": 6,
+            "KuCoin": 7,
+            "HTX": 8,
+            "FalconX": 9,
+            "Coinbase": 10,
+            "Bitfinex": 11,
+            "Aave": 12,
+            "MakerSky": 13
+          },
+          "max_share_point": 0.1208423627110731,
+          "max_share_ci95": [
+            0.08827908145347835,
+            0.16449206388226076
+          ],
+          "top_channels": [
+            {
+              "i": "Bybit",
+              "j": "HTX",
+              "share": 0.1208423627110731,
+              "share_ci95": [
+                0.0571327976195389,
+                0.16449206388226076
+              ]
+            },
+            {
+              "i": "OKX",
+              "j": "Bybit",
+              "share": 0.0883425195031084,
+              "share_ci95": [
+                0.048114944451058024,
+                0.12472795435079577
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "OKX",
+              "share": 0.08715560385440625,
+              "share_ci95": [
+                0.036056727507796246,
+                0.12663073389504512
+              ]
+            },
+            {
+              "i": "KuCoin",
+              "j": "Bybit",
+              "share": 0.060565763281357314,
+              "share_ci95": [
+                0.00947394616644704,
+                0.09288405485263022
+              ]
+            },
+            {
+              "i": "Lido",
+              "j": "Aave",
+              "share": 0.060183961198866945,
+              "share_ci95": [
+                -0.011594989030370186,
+                0.1171698593886739
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "FalconX",
+              "share": 0.058864363151567595,
+              "share_ci95": [
+                0.031250516700897756,
+                0.07451158962090962
+              ]
+            },
+            {
+              "i": "OKX",
+              "j": "Kraken",
+              "share": 0.05764196956481374,
+              "share_ci95": [
+                0.027180206748552524,
+                0.08072646396499424
+              ]
+            },
+            {
+              "i": "FalconX",
+              "j": "Coinbase",
+              "share": 0.057158202779490255,
+              "share_ci95": [
+                -0.013625541323078756,
+                0.11951056193943183
+              ]
+            },
+            {
+              "i": "OKX",
+              "j": "HTX",
+              "share": 0.049927102793208486,
+              "share_ci95": [
+                0.016550056207284787,
+                0.0659217281947533
+              ]
+            },
+            {
+              "i": "Binance",
+              "j": "OKX",
+              "share": 0.046207939513795745,
+              "share_ci95": [
+                0.016665352143844996,
+                0.07563694170894367
+              ]
+            }
+          ]
+        },
+        "exclude_remeasured": {
+          "n_entities": 13,
+          "n_fit_hours": 888,
+          "out_degree": {
+            "Aave": 0,
+            "Binance": 9,
+            "Bitfinex": 6,
+            "Bybit": 5,
+            "Coinbase": 5,
+            "Crypto.com": 3,
+            "FalconX": 2,
+            "HTX": 5,
+            "Kraken": 6,
+            "KuCoin": 6,
+            "Lido": 1,
+            "MakerSky": 0,
+            "OKX": 7
+          },
+          "n_event_hours": 96,
+          "n_edges": 55,
+          "zero_stress_dropped": [
+            "Ethena"
+          ],
+          "retail_nodes": [],
+          "retail_fit_gross_usd": {},
+          "exported_risk_point": {
+            "Aave": 0.0,
+            "Binance": 1.799901903750527,
+            "Bitfinex": 0.4535386441054321,
+            "Bybit": 21.41701335603728,
+            "Coinbase": 2.31421316306297,
+            "Crypto.com": 4.168747784884431,
+            "FalconX": 4.587116005870449,
+            "HTX": 5.574877841653869,
+            "Kraken": 16.975317369703703,
+            "KuCoin": 20.932558459609133,
+            "Lido": 31.128725674908537,
+            "MakerSky": 0.0,
+            "OKX": 21.881918685076702
+          },
+          "rank_point": {
+            "Lido": 1,
+            "OKX": 2,
+            "Bybit": 3,
+            "KuCoin": 4,
+            "Kraken": 5,
+            "HTX": 6,
+            "FalconX": 7,
+            "Crypto.com": 8,
+            "Coinbase": 9,
+            "Binance": 10,
+            "Bitfinex": 11,
+            "Aave": 12,
+            "MakerSky": 13
+          },
+          "max_share_point": 0.09540983985520916,
+          "max_share_ci95": [
+            0.051015180984115394,
+            0.1639433036380132
+          ],
+          "top_channels": [
+            {
+              "i": "Bitfinex",
+              "j": "Kraken",
+              "share": 0.09540983985520916,
+              "share_ci95": [
+                -0.021552828183600322,
+                0.1628075865752841
+              ]
+            },
+            {
+              "i": "Lido",
+              "j": "Aave",
+              "share": 0.036580397757163256,
+              "share_ci95": [
+                -0.08239036866146957,
+                0.1295700456736357
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "KuCoin",
+              "share": 0.03414561645277963,
+              "share_ci95": [
+                -0.00825457081059526,
+                0.08063453759884708
+              ]
+            },
+            {
+              "i": "OKX",
+              "j": "Bybit",
+              "share": 0.031335228624023555,
+              "share_ci95": [
+                0.009390285434473587,
+                0.052088341777181996
+              ]
+            },
+            {
+              "i": "FalconX",
+              "j": "Coinbase",
+              "share": 0.024979227401743215,
+              "share_ci95": [
+                -0.010922308902276547,
+                0.05101971618919631
+              ]
+            },
+            {
+              "i": "OKX",
+              "j": "KuCoin",
+              "share": 0.024758984443083665,
+              "share_ci95": [
+                -0.019270370852697248,
+                0.0592322291090283
+              ]
+            },
+            {
+              "i": "KuCoin",
+              "j": "Coinbase",
+              "share": 0.023504765003485972,
+              "share_ci95": [
+                -0.04559996297283003,
+                0.05986957916840579
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "Binance",
+              "share": 0.021910742798901213,
+              "share_ci95": [
+                -0.03041966239463402,
+                0.06817390886118142
+              ]
+            },
+            {
+              "i": "KuCoin",
+              "j": "OKX",
+              "share": 0.021616447684836712,
+              "share_ci95": [
+                0.0012776494647066903,
+                0.034257580275814214
+              ]
+            },
+            {
+              "i": "OKX",
+              "j": "HTX",
+              "share": 0.01599084643492541,
+              "share_ci95": [
+                -0.09129801364252968,
+                0.06377039512565676
+              ]
+            }
+          ]
+        },
+        "split": {
+          "n_entities": 16,
+          "n_fit_hours": 888,
+          "out_degree": {
+            "Aave": 2,
+            "Binance": 12,
+            "Bitfinex": 9,
+            "Bybit": 8,
+            "Coinbase": 8,
+            "Crypto.com": 6,
+            "FalconX": 3,
+            "HTX": 8,
+            "Kraken": 9,
+            "KuCoin": 9,
+            "Lido": 1,
+            "MakerSky": 2,
+            "OKX": 10,
+            "retail_large": 13,
+            "retail_named": 12,
+            "retail_small": 13
+          },
+          "n_event_hours": 96,
+          "n_edges": 125,
+          "zero_stress_dropped": [
+            "Ethena",
+            "retail_other"
+          ],
+          "retail_nodes": [
+            "retail_large",
+            "retail_named",
+            "retail_small"
+          ],
+          "retail_fit_gross_usd": {
+            "retail_large": 145016779528.915,
+            "retail_named": 6281252658.07379,
+            "retail_small": 3776747337.953818
+          },
+          "exported_risk_point": {
+            "Aave": 0.015550904076029326,
+            "Binance": 78.18963602578219,
+            "Bitfinex": 11.784662493549511,
+            "Bybit": 42.25479591893159,
+            "Coinbase": 56.851735191855056,
+            "Crypto.com": 33.95018488617505,
+            "FalconX": 20.942538784806608,
+            "HTX": 23.031470759758022,
+            "Kraken": 34.8450580234355,
+            "KuCoin": 42.439841982222745,
+            "Lido": 19.029923697251455,
+            "MakerSky": 8.66022988845901,
+            "OKX": 63.41191232021947,
+            "retail_large": 112.26069639226158,
+            "retail_named": 49.876494151792336,
+            "retail_small": 69.22173726168634
+          },
+          "rank_point": {
+            "retail_large": 1,
+            "Binance": 2,
+            "retail_small": 3,
+            "OKX": 4,
+            "Coinbase": 5,
+            "retail_named": 6,
+            "KuCoin": 7,
+            "Bybit": 8,
+            "Kraken": 9,
+            "Crypto.com": 10,
+            "HTX": 11,
+            "FalconX": 12,
+            "Lido": 13,
+            "Bitfinex": 14,
+            "MakerSky": 15,
+            "Aave": 16
+          },
+          "max_share_point": 0.1274292346604623,
+          "max_share_ci95": [
+            0.11062765318761059,
+            0.23658786091891154
+          ],
+          "top_channels": [
+            {
+              "i": "retail_small",
+              "j": "Kraken",
+              "share": 0.1274292346604623,
+              "share_ci95": [
+                0.06644173455187186,
+                0.16572658308150515
+              ]
+            },
+            {
+              "i": "Coinbase",
+              "j": "retail_large",
+              "share": 0.11314400157894221,
+              "share_ci95": [
+                0.05270606061838004,
+                0.16934971475891084
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "HTX",
+              "share": 0.11099475808193582,
+              "share_ci95": [
+                0.043527548132224564,
+                0.15914362073296778
+              ]
+            },
+            {
+              "i": "retail_small",
+              "j": "FalconX",
+              "share": 0.09469002850305332,
+              "share_ci95": [
+                0.04559318019503034,
+                0.12935440017454292
+              ]
+            },
+            {
+              "i": "retail_small",
+              "j": "KuCoin",
+              "share": 0.09124885848319302,
+              "share_ci95": [
+                0.03624111827833008,
+                0.13108140551312533
+              ]
+            },
+            {
+              "i": "retail_small",
+              "j": "Binance",
+              "share": 0.08665864408626646,
+              "share_ci95": [
+                -0.011754662325335972,
+                0.1578127486712482
+              ]
+            },
+            {
+              "i": "Bybit",
+              "j": "OKX",
+              "share": 0.08609823062803125,
+              "share_ci95": [
+                0.03026639147375306,
+                0.1308809390501153
+              ]
+            },
+            {
+              "i": "OKX",
+              "j": "Bybit",
+              "share": 0.08554226323413189,
+              "share_ci95": [
+                0.04249738829299119,
+                0.12361725894222604
+              ]
+            },
+            {
+              "i": "retail_large",
+              "j": "Aave",
+              "share": 0.07849000480749693,
+              "share_ci95": [
+                -0.07434373706794174,
+                0.2365761678924113
+              ]
+            },
+            {
+              "i": "retail_small",
+              "j": "HTX",
+              "share": 0.07809047854327615,
+              "share_ci95": [
+                0.01866418820487075,
+                0.09391931310996107
+              ]
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "exclude_vs_aggregate": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bybit",
+            "Coinbase",
+            "Crypto.com",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "stress_panel": {
+            "hours_compared": 1032,
+            "max_abs_diff": 0.0,
+            "identical": true,
+            "fit_window_corr_median": 1.0,
+            "fit_window_corr_min": 0.9999999999999999
+          },
+          "n_edges": {
+            "aggregate": 79,
+            "variant": 55
+          },
+          "spearman_point": 0.7400282103995811,
+          "spearman_boot_ci95": [
+            0.5693953117005699,
+            0.9463557783548546
+          ],
+          "top3_point": {
+            "aggregate": [
+              "Binance",
+              "Coinbase",
+              "OKX"
+            ],
+            "variant": [
+              "OKX",
+              "Binance",
+              "Bybit"
+            ],
+            "overlap": 2
+          },
+          "p_top3_aggregate": {
+            "Aave": 0.0,
+            "Binance": 0.965,
+            "Bitfinex": 0.0,
+            "Bybit": 0.225,
+            "Coinbase": 0.75,
+            "Crypto.com": 0.06,
+            "FalconX": 0.05,
+            "HTX": 0.015,
+            "Kraken": 0.01,
+            "KuCoin": 0.105,
+            "Lido": 0.13,
+            "MakerSky": 0.01,
+            "OKX": 0.68
+          },
+          "p_top3_variant": {
+            "Aave": 0.0,
+            "Binance": 0.83,
+            "Bitfinex": 0.0,
+            "Bybit": 0.68,
+            "Coinbase": 0.035,
+            "Crypto.com": 0.095,
+            "FalconX": 0.015,
+            "HTX": 0.01,
+            "Kraken": 0.125,
+            "KuCoin": 0.115,
+            "Lido": 0.235,
+            "MakerSky": 0.0,
+            "OKX": 0.86
+          },
+          "max_share": {
+            "aggregate": 0.1347518447884044,
+            "aggregate_ci95": [
+              0.10993788486696714,
+              0.21116650273864274
+            ],
+            "variant": 0.1208423627110731,
+            "variant_ci95": [
+              0.08827908145347835,
+              0.16449206388226076
+            ]
+          },
+          "changed_channels": {
+            "only_aggregate_top10": [
+              "Binance->retail",
+              "Coinbase->retail",
+              "retail->Binance",
+              "retail->Coinbase",
+              "retail->HTX",
+              "retail->Kraken",
+              "retail->KuCoin"
+            ],
+            "only_variant_top10": [
+              "Binance->FalconX",
+              "Binance->OKX",
+              "FalconX->Coinbase",
+              "KuCoin->Bybit",
+              "Lido->Aave",
+              "OKX->HTX",
+              "OKX->Kraken"
+            ],
+            "shared_top10": [
+              "Bybit->HTX",
+              "Bybit->OKX",
+              "OKX->Bybit"
+            ]
+          }
+        },
+        "aggregate_restricted_vs_exclude": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bybit",
+            "Coinbase",
+            "Crypto.com",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "exported_restricted": {
+            "Aave": 0.0,
+            "Binance": 57.63277449502317,
+            "Bitfinex": 7.434618777947346,
+            "Bybit": 31.320869670166445,
+            "Coinbase": 28.20570257202707,
+            "Crypto.com": 23.71000477980092,
+            "FalconX": 15.714985820058303,
+            "HTX": 14.914183121537874,
+            "Kraken": 18.797001890967362,
+            "KuCoin": 18.403452668944748,
+            "Lido": 19.50208191459437,
+            "MakerSky": 3.9858444493155964,
+            "OKX": 38.28665167848863,
+            "retail": 113.88584419300011
+          },
+          "spearman_point": 0.8720778538909562,
+          "top3_restricted": [
+            "Binance",
+            "OKX",
+            "Bybit"
+          ],
+          "top3_variant": [
+            "OKX",
+            "Binance",
+            "Bybit"
+          ],
+          "top3_overlap": 3
+        },
+        "exclude_remeasured_vs_aggregate": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bybit",
+            "Coinbase",
+            "Crypto.com",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "stress_panel": {
+            "hours_compared": 1032,
+            "max_abs_diff": 7.790818889295776,
+            "identical": false,
+            "fit_window_corr_median": 0.24234067566762907,
+            "fit_window_corr_min": 0.02722129003257009
+          },
+          "n_edges": {
+            "aggregate": 79,
+            "variant": 55
+          },
+          "spearman_point": 0.3658875538406851,
+          "spearman_boot_ci95": [
+            0.2224211182557849,
+            0.724320446963987
+          ],
+          "top3_point": {
+            "aggregate": [
+              "Binance",
+              "Coinbase",
+              "OKX"
+            ],
+            "variant": [
+              "Lido",
+              "OKX",
+              "Bybit"
+            ],
+            "overlap": 1
+          },
+          "p_top3_aggregate": {
+            "Aave": 0.0,
+            "Binance": 0.965,
+            "Bitfinex": 0.0,
+            "Bybit": 0.225,
+            "Coinbase": 0.75,
+            "Crypto.com": 0.06,
+            "FalconX": 0.05,
+            "HTX": 0.015,
+            "Kraken": 0.01,
+            "KuCoin": 0.105,
+            "Lido": 0.13,
+            "MakerSky": 0.01,
+            "OKX": 0.68
+          },
+          "p_top3_variant": {
+            "Aave": 0.0,
+            "Binance": 0.015,
+            "Bitfinex": 0.0,
+            "Bybit": 0.655,
+            "Coinbase": 0.0,
+            "Crypto.com": 0.0,
+            "FalconX": 0.005,
+            "HTX": 0.015,
+            "Kraken": 0.46,
+            "KuCoin": 0.585,
+            "Lido": 0.545,
+            "MakerSky": 0.0,
+            "OKX": 0.72
+          },
+          "max_share": {
+            "aggregate": 0.1347518447884044,
+            "aggregate_ci95": [
+              0.10993788486696714,
+              0.21116650273864274
+            ],
+            "variant": 0.09540983985520916,
+            "variant_ci95": [
+              0.051015180984115394,
+              0.1639433036380132
+            ]
+          },
+          "changed_channels": {
+            "only_aggregate_top10": [
+              "Binance->retail",
+              "Bybit->HTX",
+              "Bybit->OKX",
+              "Coinbase->retail",
+              "retail->Binance",
+              "retail->Coinbase",
+              "retail->HTX",
+              "retail->Kraken",
+              "retail->KuCoin"
+            ],
+            "only_variant_top10": [
+              "Bitfinex->Kraken",
+              "Bybit->Binance",
+              "Bybit->KuCoin",
+              "FalconX->Coinbase",
+              "KuCoin->Coinbase",
+              "KuCoin->OKX",
+              "Lido->Aave",
+              "OKX->HTX",
+              "OKX->KuCoin"
+            ],
+            "shared_top10": [
+              "OKX->Bybit"
+            ]
+          }
+        },
+        "aggregate_restricted_vs_exclude_remeasured": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bybit",
+            "Coinbase",
+            "Crypto.com",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "exported_restricted": {
+            "Aave": 0.0,
+            "Binance": 57.63277449502317,
+            "Bitfinex": 7.434618777947346,
+            "Bybit": 31.320869670166445,
+            "Coinbase": 28.20570257202707,
+            "Crypto.com": 23.71000477980092,
+            "FalconX": 15.714985820058303,
+            "HTX": 14.914183121537874,
+            "Kraken": 18.797001890967362,
+            "KuCoin": 18.403452668944748,
+            "Lido": 19.50208191459437,
+            "MakerSky": 3.9858444493155964,
+            "OKX": 38.28665167848863,
+            "retail": 113.88584419300011
+          },
+          "spearman_point": 0.5034392658108675,
+          "top3_restricted": [
+            "Binance",
+            "OKX",
+            "Bybit"
+          ],
+          "top3_variant": [
+            "Lido",
+            "OKX",
+            "Bybit"
+          ],
+          "top3_overlap": 2
+        },
+        "split_vs_aggregate": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bybit",
+            "Coinbase",
+            "Crypto.com",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "stress_panel": {
+            "hours_compared": 1032,
+            "max_abs_diff": 0.001473565140539257,
+            "identical": false,
+            "fit_window_corr_median": 0.999999999930535,
+            "fit_window_corr_min": 0.9999999912779868
+          },
+          "n_edges": {
+            "aggregate": 79,
+            "variant": 125
+          },
+          "spearman_point": 0.9505494505494506,
+          "spearman_boot_ci95": [
+            0.8020604395604396,
+            0.989010989010989
+          ],
+          "top3_point": {
+            "aggregate": [
+              "Binance",
+              "Coinbase",
+              "OKX"
+            ],
+            "variant": [
+              "Binance",
+              "OKX",
+              "Coinbase"
+            ],
+            "overlap": 3
+          },
+          "p_top3_aggregate": {
+            "Aave": 0.0,
+            "Binance": 0.965,
+            "Bitfinex": 0.0,
+            "Bybit": 0.225,
+            "Coinbase": 0.75,
+            "Crypto.com": 0.06,
+            "FalconX": 0.05,
+            "HTX": 0.015,
+            "Kraken": 0.01,
+            "KuCoin": 0.105,
+            "Lido": 0.13,
+            "MakerSky": 0.01,
+            "OKX": 0.68
+          },
+          "p_top3_variant": {
+            "Aave": 0.0,
+            "Binance": 0.945,
+            "Bitfinex": 0.0,
+            "Bybit": 0.195,
+            "Coinbase": 0.64,
+            "Crypto.com": 0.045,
+            "FalconX": 0.005,
+            "HTX": 0.005,
+            "Kraken": 0.045,
+            "KuCoin": 0.3,
+            "Lido": 0.03,
+            "MakerSky": 0.005,
+            "OKX": 0.785
+          },
+          "max_share": {
+            "aggregate": 0.1347518447884044,
+            "aggregate_ci95": [
+              0.10993788486696714,
+              0.21116650273864274
+            ],
+            "variant": 0.1274292346604623,
+            "variant_ci95": [
+              0.11062765318761059,
+              0.23658786091891154
+            ]
+          },
+          "changed_channels": {
+            "only_aggregate_top10": [
+              "Binance->retail",
+              "Coinbase->retail",
+              "retail->Binance",
+              "retail->Coinbase",
+              "retail->HTX",
+              "retail->Kraken",
+              "retail->KuCoin"
+            ],
+            "only_variant_top10": [
+              "Coinbase->retail_large",
+              "retail_large->Aave",
+              "retail_small->Binance",
+              "retail_small->FalconX",
+              "retail_small->HTX",
+              "retail_small->Kraken",
+              "retail_small->KuCoin"
+            ],
+            "shared_top10": [
+              "Bybit->HTX",
+              "Bybit->OKX",
+              "OKX->Bybit"
+            ]
+          }
+        },
+        "aggregate_restricted_vs_split": {
+          "common_named": [
+            "Aave",
+            "Binance",
+            "Bitfinex",
+            "Bybit",
+            "Coinbase",
+            "Crypto.com",
+            "FalconX",
+            "HTX",
+            "Kraken",
+            "KuCoin",
+            "Lido",
+            "MakerSky",
+            "OKX"
+          ],
+          "n_common": 13,
+          "exported_restricted": {
+            "Aave": 0.0,
+            "Binance": 57.63277449502317,
+            "Bitfinex": 7.434618777947346,
+            "Bybit": 31.320869670166445,
+            "Coinbase": 28.20570257202707,
+            "Crypto.com": 23.71000477980092,
+            "FalconX": 15.714985820058303,
+            "HTX": 14.914183121537874,
+            "Kraken": 18.797001890967362,
+            "KuCoin": 18.403452668944748,
+            "Lido": 19.50208191459437,
+            "MakerSky": 3.9858444493155964,
+            "OKX": 38.28665167848863,
+            "retail": 113.88584419300011
+          },
+          "spearman_point": 0.8736263736263737,
+          "top3_restricted": [
+            "Binance",
+            "OKX",
+            "Bybit"
+          ],
+          "top3_variant": [
+            "Binance",
+            "OKX",
+            "Coinbase"
+          ],
+          "top3_overlap": 2
+        }
+      },
+      "out_degree_correlation": {
+        "aggregate": {
+          "all_nodes": 0.6971669265774925,
+          "common_named": 0.620198841821398
+        },
+        "exclude": {
+          "all_nodes": 0.5766374659019563,
+          "common_named": 0.5766374659019563
+        },
+        "exclude_remeasured": {
+          "all_nodes": 0.2702117593840085,
+          "common_named": 0.2702117593840085
+        },
+        "split": {
+          "all_nodes": 0.8347201157744654,
+          "common_named": 0.7483201018091836
+        }
+      }
+    }
+  }
+}
